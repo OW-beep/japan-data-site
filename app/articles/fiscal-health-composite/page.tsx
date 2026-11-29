@@ -10,7 +10,7 @@ import RakutenGifts from "@/components/RakutenGifts";
 
 export const metadata = {
   alternates: { canonical: "/articles/fiscal-health-composite" },
-  title: "自治体・財政健全度スコア｜4指標を統合した独自ランキング",
+  title: "財政健全度ランキング｜1位は愛知県飛島村、4指標で測る自治体の財政の強さ",
   description:
     "財政力指数・経常収支比率・自主財源比率・実質公債費比率の4つの財政指標をZスコアで統合し、独自の「財政健全度スコア」を算出。愛知県飛島村が全国1位、夕張市が2位以下を大きく引き離す最下位という結果になりました。",
 };

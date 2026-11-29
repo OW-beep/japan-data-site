@@ -85,7 +85,7 @@ export const ALL_ARTICLE_ENTRIES: ArticleEntry[] = [
   { slug: "young-family-attractiveness-index", date: "2026-08-15", title: "子育て世代吸引力指数", desc: "保育所定員・20代純移動率・婚姻率を組み合わせた独自の「子育て世代吸引力指数」を算出。" },
   { slug: "living-infrastructure-index", date: "2026-08-15", title: "生活基盤充実度指数", desc: "人口あたりの商業集積(小売・飲食店)、公民館数、空き家率を組み合わせた独自の「生活基盤充実度指数」を算出。" },
   { slug: "industry-diversity-index", date: "2026-08-15", title: "産業構造の多様性指数", desc: "第1次・第2次・第3次産業の就業者比率からハーフィンダール指数(産業集中度)を算出。" },
-  { slug: "fiscal-health-composite", date: "2026-08-15", title: "自治体・財政健全度スコア", desc: "財政力指数・経常収支比率・自主財源比率・実質公債費比率の4つの財政指標をZスコアで統合し、独自の「財政健全度スコア」を算出。" },
+  { slug: "fiscal-health-composite", date: "2026-08-15", title: "財政健全度ランキング｜1位は愛知県飛島村、4指標で測る自治体の財政の強さ", desc: "財政力指数・経常収支比率・自主財源比率・実質公債費比率の4つの財政指標をZスコアで統合し、独自の「財政健全度スコア」を算出。1位は愛知県飛島村です。" },
   { slug: "elderly-support-composite", date: "2026-08-15", title: "高齢者支援体制スコア", desc: "高齢化率が近い自治体同士でも、医師数・老人ホーム定員・独居高齢者率を組み合わせた独自スコアで比較すると、支援体制には大きな差があることが…" },
   { slug: "education-expense-analysis", date: "2026-08-11", title: "教育費ランキング分析", desc: "住民一人あたりの教育費をランキング分析。" },
   { slug: "debt-service-ratio-analysis", date: "2026-08-11", title: "実質公債費比率ランキング分析", desc: "過去の借金返済の重さを示す実質公債費比率をランキング分析。" },

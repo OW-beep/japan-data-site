@@ -6,11 +6,11 @@ const PATH = "/en/biggest-cities";
 
 export const metadata = {
   alternates: { canonical: PATH },
-  title: "Japan's Biggest Cities in 2025: A Data Guide to the Top 14 | Japan Municipal Data",
+  title: "Japan's Biggest Cities in 2025, Ranked: Yokohama (3.75 Million) Is No. 1 | Japan Municipal Data",
   description:
     "Yokohama (3.75 million) is Japan's largest city — because Tokyo's 23 wards, 9.94 million people, count separately. The top 14 municipalities in the 2025 census with growth and ageing compared: Fukuoka is booming, Kitakyushu is the oldest big city in Japan.",
   openGraph: {
-    title: "Japan's Biggest Cities in 2025",
+    title: "Japan's Biggest Cities in 2025, Ranked",
     description:
       "The top 14 municipalities ranked by 2025 census population — with the growers, the shrinkers, and the oldest big city in Japan.",
     images: ["/images/og-default.png"],
