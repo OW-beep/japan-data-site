@@ -92,6 +92,35 @@ export default function Page() {
       </div>
 
       <div style={box}>
+        <h2>この記事の答え(要点)</h2>
+        <ul style={ul}>
+          <li>
+            動物・生き物の漢字がつく<strong>市は{withAnimalShi.length}市</strong>
+            (市区町村全体では{withAnimal.length})。人口の多い順では、
+            {withAnimalShi
+              .slice(0, 5)
+              .map((x) => `${x.name}(${x.hits.join("・")})`)
+              .join("、")}
+            などが代表例です
+          </li>
+          <li>
+            日本一長い地名は<strong>{longest[0].name}({longest[0].name.length}文字)</strong>。
+            日本一短い地名は{shortest[0].name.length}文字で、{shortestNames.length}の自治体が該当します
+          </li>
+          <li>
+            「同じ名前の自治体」を探している場合は、25組・57市町村をまとめた
+            <Link prefetch={false} href="/articles/duplicate-municipality-names" style={link}>
+              同じ名前の自治体は25組・57市町村
+            </Link>
+            の記事をご覧ください
+          </li>
+        </ul>
+        <p>
+          以下、動物の名前がつく市の一覧(人口順)と、長い・短い地名を詳しく紹介します。
+        </p>
+      </div>
+
+      <div style={box}>
         <h2>動物の名前がつく市は{withAnimalShi.length}市</h2>
         <p>
           生き物を表す漢字が名前に入っている「市」を、人口の多い順に並べました(町村は次の項目に含まれます)。

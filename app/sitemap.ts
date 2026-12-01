@@ -38,6 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/en/highest-towns",
     "/en/names-trivia",
     "/en/tokyo-wards",
+    "/en/water-bills",
     "/ranking",
     "/ranking/population",
     "/ranking/birth-rate",

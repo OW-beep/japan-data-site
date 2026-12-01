@@ -1,3 +1,5 @@
+import { getMunicipalities2025 } from "@/lib/city2025";
+
 type Props = {
   city: {
     name: string;
@@ -23,9 +25,23 @@ type Props = {
   };
 };
 
-const AVG_POPULATION = 65000;
-const AVG_AREA = 198;
-const AVG_DENSITY = 1720;
+// 全国平均は、CityFurusato の順位表と同じくモジュール読み込み時に
+// 実データ(本サイト収録の自治体)から計算する。
+// 算出根拠(2025年国勢調査人口・収録1,740自治体で再計算した検証値と一致):
+// 人口平均70,674人、面積平均214.6km²、人口密度平均1,061人/km²。
+const MUNICIPALITIES = getMunicipalities2025();
+const TOTAL_MUNICIPALITIES = MUNICIPALITIES.length;
+const AVG_POPULATION = Math.round(
+  MUNICIPALITIES.reduce((s, c) => s + c.population, 0) / TOTAL_MUNICIPALITIES
+);
+const AREA_LIST = MUNICIPALITIES.filter((c) => c.area != null);
+const AVG_AREA =
+  AREA_LIST.reduce((s, c) => s + (c.area ?? 0), 0) / AREA_LIST.length;
+const DENSITY_LIST = MUNICIPALITIES.filter((c) => c.populationDensity != null);
+const AVG_DENSITY = Math.round(
+  DENSITY_LIST.reduce((s, c) => s + (c.populationDensity ?? 0), 0) /
+    DENSITY_LIST.length
+);
 
 export default function CityHighlights({
   city,
@@ -39,24 +55,44 @@ export default function CityHighlights({
 
   comments.push(
     ranking && ranking.national.population > 0
-      ? `${city.name}は全国の実在する自治体(約1,741)の中で人口${rankText(
+      ? `${city.name}は本サイトが収録する全国${TOTAL_MUNICIPALITIES.toLocaleString()}自治体の中で人口${rankText(
           ranking?.national.population
         )}です。`
       : `${city.name}は政令指定都市の区のため、全国ランキングの対象外です(内訳として掲載しています)。`
   );
 
-  if (city.population > AVG_POPULATION) {
+  // 人口規模の表現は全国平均との比率で段階化する
+  // (一律に「やや小さい」と書くと、平均の1割未満の自治体でも同じ文になっていた)
+  const popRatio = AVG_POPULATION > 0 ? city.population / AVG_POPULATION : 0;
+
+  if (popRatio >= 2) {
 
     comments.push(
-      `人口は全国平均の約${(
-        city.population / AVG_POPULATION
-      ).toFixed(1)}倍となっています。`
+      `人口は全国平均の約${popRatio.toFixed(1)}倍と、大きく上回っています。`
+    );
+
+  } else if (popRatio >= 1.2) {
+
+    comments.push(
+      `人口は全国平均の約${popRatio.toFixed(1)}倍と、全国平均を上回っています。`
+    );
+
+  } else if (popRatio >= 0.8) {
+
+    comments.push(
+      "人口規模は全国平均と同程度です。"
+    );
+
+  } else if (popRatio >= 0.3) {
+
+    comments.push(
+      `人口規模は全国平均より小さい自治体です（全国平均の約${Math.round(popRatio * 100)}%）。`
     );
 
   } else {
 
     comments.push(
-      "人口規模は全国平均よりやや小さい自治体です。"
+      `人口規模は全国平均よりかなり小さい自治体です（全国平均の約${Math.round(popRatio * 100)}%）。`
     );
 
   }
@@ -97,9 +133,9 @@ export default function CityHighlights({
         : city.childPopulation / city.population * 100;
 
     comments.push(
-      `子ども人口は約${city.childPopulation.toLocaleString()}人（人口の約${rate.toFixed(
+      `子ども人口（人数）は約${city.childPopulation.toLocaleString()}人（人口の約${rate.toFixed(
         1
-      )}%）で、全国${rankText(ranking?.national.child)}です。`
+      )}%）で、人数では全国${rankText(ranking?.national.child)}です。`
     );
 
   }

@@ -43,7 +43,7 @@ export default function CitySummary({ city }: Props) {
         {cityName}は{pref}に位置する自治体です。
         人口は
         <strong>{city.population.toLocaleString()}人</strong>
-        で、地域の中心都市として暮らし・産業・行政サービスを支えています。
+        です。
       </p>
 
       {city.area && (

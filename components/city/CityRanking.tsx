@@ -46,6 +46,12 @@ export default function CityRanking({
           items={prefecture}
         />
       </div>
+
+      <p style={{ fontSize: 13, color: "#6b7280", lineHeight: 1.8, marginTop: 14 }}>
+        ※「子ども人口（人数）」は15歳未満人口の人数での順位です。人口に占める割合での順位は
+        「子ども人口割合」として、本文の「数字で読む」や「ひと目で分かる全国ポジション」で示しており、
+        人数での順位とは異なります。
+      </p>
     </section>
   );
 }

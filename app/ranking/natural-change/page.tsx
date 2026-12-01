@@ -41,7 +41,7 @@ export default function Page() {
         👶 自然増減率ランキング（出生数-死亡数）
       </h1>
 
-      <DataAsOf text="出生数・死亡数:2023年(人口動態調査)、人口:令和7年国勢調査(確定値)" />
+      <DataAsOf text="出生数・死亡数:2024年(人口動態調査)、人口:令和7年国勢調査(確定値)" />
 
       <a
         href="/articles/natural-change"
@@ -72,7 +72,8 @@ export default function Page() {
           分かれます。
         </p>
         <p style={{ margin: "0 0 10px" }}>
-          人口10万人以上の市に限ると、自然増は都心3区だけです。
+          人口10万人以上の自治体で自然増なのは、東京都中央区・
+          港区と沖縄県宜野湾市の3自治体だけです。
           つまり、人口が増えている都市のほとんどは、自然減を
           <a href="/ranking/decline" style={{ color: "#2563eb" }}>
             社会増減(転入超過)
@@ -94,7 +95,10 @@ export default function Page() {
           name: `例：${ranking[0].name}`,
           value: Number(ranking[0].naturalRate.toFixed(1)),
         }}
-      source={dataSources["natural-change"]}
+      source={{
+        ...dataSources["natural-change"],
+        dataYear: "出生数・死亡数は2024年、人口は令和7年国勢調査(確定値)",
+      }}
       />
 
       <NaturalChangeSummary

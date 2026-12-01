@@ -43,9 +43,17 @@ export type Insight = {
 
 let cache: Map<string, Insight> | null = null;
 
-function rankMap(rows: AgeRow[], value: (r: AgeRow) => number | null, desc = true) {
+function rankMap(
+  rows: AgeRow[],
+  value: (r: AgeRow) => number | null,
+  desc = true,
+  round?: (v: number) => number
+) {
   const list = rows
-    .map((r) => ({ code: r.code, v: value(r) }))
+    .map((r) => {
+      const raw = value(r);
+      return { code: r.code, v: raw == null ? null : round ? round(raw) : raw };
+    })
     .filter((x): x is { code: string; v: number } => x.v != null && Number.isFinite(x.v))
     .sort((a, b) => (desc ? b.v - a.v : a.v - b.v));
   const m = new Map<string, number>();
@@ -61,11 +69,15 @@ function build(): Map<string, Insight> {
   const change = (r: AgeRow) => (r.population > 0 ? ((r.pop - r.population) / r.population) * 100 : null);
   const density = (r: AgeRow) => (r.area && r.area > 0 ? r.pop / r.area : null);
 
+  // 順位付けの丸めは順位表(lib/getCityRanking.ts・lib/city2025.ts)とそろえる:
+  // 高齢化率・子ども割合・増減率は0.1単位、人口密度は整数に丸めてから順位付けする。
+  // (未丸めで順位付けすると、順位表と1〜4位ずれる自治体があった)
+  const round01 = (v: number) => Math.round(v * 10) / 10;
   const pop = rankMap(rows, (r) => r.pop);
-  const chg = rankMap(rows, change);
-  const eld = rankMap(rows, (r) => r.elderlyRate);
-  const chd = rankMap(rows, (r) => r.childRate);
-  const den = rankMap(rows, density);
+  const chg = rankMap(rows, change, true, round01);
+  const eld = rankMap(rows, (r) => r.elderlyRate, true, round01);
+  const chd = rankMap(rows, (r) => r.childRate, true, round01);
+  const den = rankMap(rows, density, true, (v) => Math.round(v));
   const fin = rankMap(rows, (r) => r.financeIndex);
 
   // 都道府県ごとの合算

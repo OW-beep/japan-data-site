@@ -51,6 +51,23 @@ export default function Page() {
   const designated = shi.filter((x) => isDesignatedCity(x.name));
   const smallestDesignated = [...designated].sort((a, b) => a.population - b.population)[0];
 
+  // 「人口○万人はどれくらい？」という規模感の疑問に答えるための帯域別集計
+  const bandDefs = [
+    { label: "100万人以上", min: 1_000_000, max: Infinity, note: "政令指定都市でも届かない市がある、日本最大級の規模" },
+    { label: "50万〜100万人", min: 500_000, max: 1_000_000, note: "政令指定都市の人口要件(50万人以上)を満たす規模" },
+    { label: "30万〜50万人", min: 300_000, max: 500_000, note: "中核市の要件(20万人)を大きく上回り、県内最大級の都市が多い規模" },
+    { label: "20万〜30万人", min: 200_000, max: 300_000, note: "中核市の人口要件ラインに届く規模" },
+    { label: "10万〜20万人", min: 100_000, max: 200_000, note: "地方の中心都市クラスの規模" },
+    { label: "5万〜10万人", min: 50_000, max: 100_000, note: "市の人口要件(原則5万人以上)を満たす規模" },
+    { label: "5万人未満", min: 0, max: 50_000, note: "市制施行後に人口が減った市や、合併で誕生した市" },
+  ];
+  const bands = bandDefs.map((b) => {
+    const inBand = shi.filter((x) => x.population >= b.min && x.population < b.max);
+    const examples = [...inBand].sort((a, z) => z.population - a.population).slice(0, 2);
+    return { ...b, count: inBand.length, examples };
+  });
+  const over300k = c(300_000).length;
+
   const faq = [
     {
       q: "人口100万人以上の市はいくつありますか？",
@@ -69,6 +86,10 @@ export default function Page() {
       a: `${smallestShi.name}で、人口は${smallestShi.population.toLocaleString()}人です(${label})。市になるには原則5万人以上が必要ですが、市制施行後に人口が減少した市や、合併特例で誕生した市は、5万人未満でも市として存続しています。`,
     },
     {
+      q: "人口30万人の市は、どれくらいの規模ですか？",
+      a: `全国${shi.length}市のうち、人口30万人以上は${over300k}市(約${((over300k / shi.length) * 100).toFixed(0)}%)しかありません。中核市の人口要件(20万人)を大きく上回り、県内最大級の都市が多い規模です。他の規模との比較は、この記事の「規模感の目安」の表で確認できます。`,
+    },
+    {
       q: "人口10万人以上の市には、日本の人口の何割が住んでいますか？",
       a: `約${bigShare.toFixed(0)}%です。市の数では人口10万人以上は全体の${((c(100_000).length / shi.length) * 100).toFixed(0)}%しかありませんが、人口では日本全体の約${bigShare.toFixed(0)}%が集中しています。`,
     },
@@ -84,7 +105,7 @@ export default function Page() {
       path="/articles/city-population-tiers"
       tags={["population"]}
       publishedAt={releaseDate("/articles/city-population-tiers", "2026-10-15")}
-      updatedAt="2026-11-16"
+      updatedAt="2026-11-29"
       dataNote={`${label}(総務省統計局)。「市」のみ集計し、東京都特別区は含めていません。`}
       top3={[
         { rank: 1, name: "人口100万人以上", value: `${c(1_000_000).length}市` },
@@ -130,6 +151,42 @@ export default function Page() {
             特別区部を1つの都市として数える「100万人都市一覧」では、人口100万人以上は{c(1_000_000).length + 1}都市になります。
           </p>
         )}
+      </div>
+
+      <div style={box}>
+        <h2>人口○万人はどれくらい？規模感の目安</h2>
+        <p>
+          「人口30万人の市」と言われても、大きいのか小さいのかは分かりにくいものです。
+          全国{shi.length}市の中で、その規模の市がいくつあるかで見ると位置づけがつかめます。
+          たとえば人口30万人以上は{over300k}市(全体の約{((over300k / shi.length) * 100).toFixed(0)}%)で、
+          中核市の要件(人口20万人以上)を大きく上回る規模です。
+        </p>
+        <div style={{ overflowX: "auto" }}>
+          <table style={tbl}>
+            <thead>
+              <tr>
+                <th style={th}>人口規模</th>
+                <th style={thR}>市の数</th>
+                <th style={th}>代表例(人口順)</th>
+                <th style={th}>位置づけ</th>
+              </tr>
+            </thead>
+            <tbody>
+              {bands.map((b) => (
+                <tr key={b.label}>
+                  <td style={td}>{b.label}</td>
+                  <td style={tdR}>{b.count}市</td>
+                  <td style={td}>{b.examples.map((x) => shortName(x.name)).join("・")}</td>
+                  <td style={td}>{b.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p style={{ marginTop: 12, fontSize: 14, color: "#6b7280" }}>
+          市の人口の中央値は約{(median / 10000).toFixed(1)}万人です。「○万人」という数字を見たら、
+          まず中央値と比べてみると規模感がつかめます。
+        </p>
       </div>
 
       <div style={box}>

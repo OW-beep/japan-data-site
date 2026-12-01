@@ -283,11 +283,20 @@ export default function Page() {
           第三の要因による見かけ上の関係なのかを、一歩立ち
           止まって検証することが大切だと、今回の分析はあらためて
           示しています。
+          各自治体の受入額そのものの順位は、
+          <Link prefetch={false} href="/ranking/furusato-nozei" style={link}>
+            ふるさと納税 受入額ランキング
+          </Link>
+          にまとめています。
         </p>
 
         <p>
           <Link prefetch={false} href="/ranking/vacant-house" style={link}>
             空き家率ランキングを見る
+          </Link>
+          {" ｜ "}
+          <Link prefetch={false} href="/ranking/furusato-nozei" style={link}>
+            ふるさと納税 受入額ランキングを見る
           </Link>
           {" ｜ "}
           <Link prefetch={false} href="/articles/furusato-nozei-analysis" style={link}>

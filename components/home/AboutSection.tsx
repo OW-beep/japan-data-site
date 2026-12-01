@@ -97,6 +97,30 @@ export default function AboutSection() {
         ))}
       </div>
 
+      <p
+        style={{
+          fontSize: 13,
+          color: "#6b7280",
+          lineHeight: 1.7,
+          margin: 0,
+          marginBottom: 12,
+        }}
+      >
+        運営：Openwave（個人運営）｜運営者の経歴やサイトの目的は
+        <Link prefetch={false}
+          href="/about"
+          style={{
+            color: "#2563eb",
+            fontWeight: 700,
+            textDecoration: "none",
+            whiteSpace: "nowrap",
+          }}
+        >
+          運営者情報 →
+        </Link>
+        をご覧ください
+      </p>
+
       <div
         style={{
           display: "flex",

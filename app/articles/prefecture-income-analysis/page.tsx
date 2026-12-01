@@ -80,7 +80,7 @@ export default function Page() {
   const faq = [
     {
       q: "都道府県別の推計年収が最も高いのはどこですか？",
-      a: `東京都(推計${(top10Income[0].income / 100).toFixed(1)}万円)です。神奈川県・大阪府・栃木県・愛知県が続きます。`,
+      a: `東京都(推計${(top10Income[0].income / 10).toFixed(1)}万円)です。神奈川県・大阪府・栃木県・愛知県が続きます。`,
     },
     {
       q: "年収が高い都道府県ほど、出生率も高いのですか？",
@@ -111,15 +111,15 @@ export default function Page() {
         2
       )})という傾向が見えた一方、静岡県は「稼げて治安も良い」数少ない例外でした。ただし交通事故発生件数は全国ワースト1位という、指標によって顔が変わる結果になっています。`}
       heroLabel="推計年収 全国1位"
-      heroValue={`${top10Income[0].pref} ${(top10Income[0].income / 100).toFixed(1)}万円`}
+      heroValue={`${top10Income[0].pref} ${(top10Income[0].income / 10).toFixed(1)}万円`}
       rankingLink="/ranking/income"
       path="/articles/prefecture-income-analysis"
       tags={["finance"]}
       publishedAt="2026-09-02"
       top3={[
-        { rank: 1, name: top10Income[0].pref, value: `${(top10Income[0].income / 100).toFixed(1)}万円` },
-        { rank: 2, name: top10Income[1].pref, value: `${(top10Income[1].income / 100).toFixed(1)}万円` },
-        { rank: 3, name: top10Income[2].pref, value: `${(top10Income[2].income / 100).toFixed(1)}万円` },
+        { rank: 1, name: top10Income[0].pref, value: `${(top10Income[0].income / 10).toFixed(1)}万円` },
+        { rank: 2, name: top10Income[1].pref, value: `${(top10Income[1].income / 10).toFixed(1)}万円` },
+        { rank: 3, name: top10Income[2].pref, value: `${(top10Income[2].income / 10).toFixed(1)}万円` },
       ]}
     >
       <div style={box}>

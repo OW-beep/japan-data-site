@@ -17,7 +17,7 @@ type Props = {
   }[];
 };
 
-const TOTAL_MUNICIPALITIES = 1741;
+const TOTAL_MUNICIPALITIES = 1740;
 
 function percentileText(rank: number) {
   if (!rank || rank <= 0) return null;

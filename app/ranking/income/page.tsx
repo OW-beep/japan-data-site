@@ -92,7 +92,7 @@ export default function IncomeRankingPage() {
             unitLabel="都道府県"
             items={ranking.map((r) => ({
               name: r.pref,
-              displayValue: `${((r.stats.income ?? 0) / 100).toFixed(1)}万円`,
+              displayValue: `${((r.stats.income ?? 0) / 10).toFixed(1)}万円`,
             }))}
             topNote="厚生労働省「賃金構造基本統計調査」ベースの推計年収が全国で最も高いことを示します。"
           />
@@ -111,7 +111,7 @@ export default function IncomeRankingPage() {
                   <td style={td}>{i + 1}</td>
                   <td style={td}>{r.pref}</td>
                   <td style={td}>
-                    {((r.stats.income ?? 0) / 100).toFixed(1)}万円
+                    {((r.stats.income ?? 0) / 10).toFixed(1)}万円
                   </td>
                 </tr>
               ))}

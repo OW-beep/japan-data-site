@@ -41,6 +41,18 @@ export default function CityWards({ cityFullName }: Props) {
         全国ランキングの対象には含めていませんが、市内の内訳としてこちらに掲載しています。
       </p>
 
+      <p
+        style={{
+          color: "#6b7280",
+          fontSize: 14,
+          lineHeight: 1.8,
+          marginBottom: 20,
+        }}
+      >
+        ※区の人口は2020年国勢調査の値です（市の合計は2025年国勢調査の人口です）。
+        面積・人口密度はデータがない区があるため「-」表示です。
+      </p>
+
       <div
         style={{
           background: "#fff",

@@ -9,6 +9,7 @@
  * 標高500m以上の土地の割合)を示す。
  */
 import { PREFECTURE_TILE_LAYOUT } from "@/components/PrefectureTileMap";
+import { getMunicipalities2025 } from "@/lib/city2025";
 import citiesData from "@/data/cities.json";
 import elevationData from "@/data/elevation.json";
 
@@ -48,11 +49,15 @@ const REGION: Record<string, string> = {
   沖縄県: "沖縄",
 };
 
-type CityRow = { code: string; area: number | null; populationDensity: number | null };
-const ROWS = citiesData as unknown as CityRow[];
+// 面積・人口密度の順位は、順位表(lib/getCityRanking.ts)と同じ母数・同じ基準で数える。
+// ・母数: 政令市の区と東京都特別区部の集計行を除いた、本サイト収録の1,740自治体
+//   (従来は cities.json 全行を使っており、特別区部を含む1,741母数で1位ずれていた)
+// ・人口密度: 表示値と同じ令和7年国勢調査ベースの値(lib/city2025.ts が
+//   2025年人口÷面積で整数に丸めた populationDensity。従来は2020年値で順位付けしていた)
+const MUNICIPALITIES_2025 = getMunicipalities2025();
 
 function rankOf(code: string, key: "area" | "populationDensity"): { rank: number; total: number } | null {
-  const valid = ROWS.filter((r) => r[key] != null && (r[key] as number) > 0);
+  const valid = MUNICIPALITIES_2025.filter((r) => r[key] != null && (r[key] as number) > 0);
   const me = valid.find((r) => r.code === code);
   if (!me) return null;
   const rank = valid.filter((r) => (r[key] as number) > (me[key] as number)).length + 1;

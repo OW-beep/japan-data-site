@@ -29,6 +29,7 @@ import CityProfileAnalysis from "@/components/city/CityProfileAnalysis";
 import CityStrengths from "@/components/city/CityStrengths";
 import CityFurusato from "@/components/city/CityFurusato";
 import { getCityInsight } from "@/lib/cityInsight";
+import { isDesignatedCityWard } from "@/lib/municipalities";
 import { isCityIndexable, CITY_INDEX_MIN_POP } from "@/lib/indexPolicy";
 
 type Props = {
@@ -113,9 +114,14 @@ export default async function Page({
   const pref = city.name.split(" ")[0];
   const cityName = city.name.replace(pref, "").trim();
 
+  // 政令指定都市の区は自治体ではないので、「他の自治体」の一覧からは除く
+  // (判定は lib/municipalities.ts の isDesignatedCityWard: 名前が3語に分かれる行)。
+  // あわせて東京都特別区部の集計行も除く。
   const nearbyCities = allCities
   .filter((c) => c.name.startsWith(pref))
   .filter((c) => c.code !== city.code)
+  .filter((c) => !isDesignatedCityWard(c.name))
+  .filter((c) => c.name.trim() !== "東京都 特別区部")
   .sort((a, b) => b.population - a.population)
   .slice(0, 8)
   .map((c) => ({

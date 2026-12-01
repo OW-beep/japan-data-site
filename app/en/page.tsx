@@ -29,6 +29,11 @@ const ARTICLES = [
     desc: "Nine in ten municipalities lost population between the 2020 and 2025 censuses. The 169 that grew — a science city, a childcare-first commuter city, central Tokyo — show where Japan's future is being built. Plus an honest look at 'towns that pay you to move'.",
   },
   {
+    href: "/en/water-bills",
+    title: "Why Water Bills Differ 8x Across Japan",
+    desc: "The same 20 m³ of tap water costs ¥6,966 a month in Yubari, Hokkaido — and ¥869 in Ako, Hyogo. Japan's water is run town by town, and the gap maps population decline, pipe length and density. The ranking and the structural reasons behind it.",
+  },
+  {
     href: "/en/hidden-gems",
     title: "3 Japanese Towns the Crowds Haven't Found Yet",
     desc: "Miyama's thatched-roof village, the Edo post town of Ouchi-juku, and Tsumago-juku on the Nakasendo — preserved historic towns selected with census data, not travel hype.",

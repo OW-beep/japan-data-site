@@ -65,6 +65,7 @@ export default function CityProfileAnalysis({ code }: { code: string }) {
       <p style={{ fontSize: 13, color: "#6b7280", lineHeight: 1.9, marginTop: 18 }}>
         この分析は、公表統計の指標を組み合わせて機械的に判定したもので、個々の地域事情をすべて反映するものではありません。
         タイプは「その自治体の評価」ではなく、数字の出方の読み解きです。将来推計は国立社会保障・人口問題研究所の推計(令和2年国勢調査基準)に基づく見通しで、確定した未来ではありません。
+        {p.dataNotes.length > 0 && <>指標の基準年: {p.dataNotes.join(" ")}</>}
       </p>
     </section>
   );

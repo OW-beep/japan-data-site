@@ -15,6 +15,9 @@ import { getAgeRows, type AgeRow } from "./ageRates";
 import { getCityInsight } from "./cityInsight";
 import { FUTURE_YEARS, futureRank, getFuture, popIndex2050 } from "./futurePopulation";
 import { allTax, getTax, incomeRank, nationalIncomePerTaxpayer } from "./taxableIncome";
+import { getCity2025 } from "./city2025";
+import { estatLatestYear } from "./estatLatest";
+import { getPopulation2025 } from "./population2025";
 
 export type IndicatorNote = { label: string; text: string };
 
@@ -33,6 +36,8 @@ export type CityProfile = {
   futureClass: string | null;
   /** 際立つ指標メモ(2件) */
   notes: IndicatorNote[];
+  /** 指標の年次注記(医師数・自然増減・社会増減・昼間人口比率など、基準年が指標ごとに異なるため) */
+  dataNotes: string[];
 };
 
 type TypeKey = "growth" | "bedtown" | "hub" | "medical" | "industry" | "tourism" | "aging" | "balance";
@@ -91,7 +96,10 @@ function indValue(key: IndKey, r: AgeRow): number | null {
         ? (r.daytimePopulation / r.nighttimePopulation) * 100
         : null;
     case "doctors":
-      return r.doctorsCount != null && p > 0 ? (r.doctorsCount / p) * 100000 : null;
+      // 医師数(人口10万人あたり)は、2022年の医師数を令和7年国勢調査の人口で
+      // 割り直す(従来は2020年人口割りで、表示人口と基準年がずれていた)。
+      // r.pop は getAgeRows の基準年人口(2025年データがそろえば2025年)。
+      return r.doctorsCount != null && r.pop > 0 ? (r.doctorsCount / r.pop) * 100000 : null;
     case "secondary": {
       const pri = r.primaryIndustryWorkers ?? 0;
       const sec = r.secondaryIndustryWorkers ?? 0;
@@ -167,6 +175,9 @@ type Ctx = {
   incomeMedian: number | null;
   ind: Partial<Record<IndKey, { v: number; pct: number; rank: number; median: number }>>;
   futureElderly2050: number | null;
+  /** 令和7年国勢調査の実績人口(将来推計の2025年推計値と区別するため) */
+  actual2025: number | null;
+  dataNotes: string[];
 };
 
 let cache: { rows: Map<string, AgeRow>; dists: Map<IndKey, Dist>; incomeDist: Dist } | null = null;
@@ -208,8 +219,16 @@ function buildCtx(code: string): Ctx | null {
     };
   }
 
-  const social = r.inMigrants != null && r.outMigrants != null ? r.inMigrants - r.outMigrants : null;
-  const natural = r.births != null && r.deaths != null ? r.births - r.deaths : null;
+  // 自然増減・社会増減は、lib/city2025.ts 経由で新しい年の統計に差し替えた値を使う
+  // (出生・死亡は人口動態調査2024年、転入・転出は住民基本台帳人口移動報告2025年。
+  //  cities.json のままでは2023年基準だった。年次は dataNotes で明示する)
+  const latest = getCity2025(code);
+  const inMig = latest?.inMigrants ?? r.inMigrants;
+  const outMig = latest?.outMigrants ?? r.outMigrants;
+  const births = latest?.births ?? r.births;
+  const deaths = latest?.deaths ?? r.deaths;
+  const social = inMig != null && outMig != null ? inMig - outMig : null;
+  const natural = births != null && deaths != null ? births - deaths : null;
   const working = r.pop - r.elderly - r.child;
   const f = getFuture(code);
 
@@ -224,8 +243,8 @@ function buildCtx(code: string): Ctx | null {
     total: ins.total,
     social,
     natural,
-    births: r.births ?? null,
-    deaths: r.deaths ?? null,
+    births: births ?? null,
+    deaths: deaths ?? null,
     young: r.youngAdultNetMigration ?? null,
     dayNight: ind.dayNight?.v ?? null,
     dayPop: r.daytimePopulation ?? null,
@@ -246,7 +265,23 @@ function buildCtx(code: string): Ctx | null {
     incomeMedian: iRank?.median ?? null,
     ind,
     futureElderly2050: f ? f.elderly[6] : null,
+    actual2025: ins.use2025 ? (getPopulation2025(code) ?? ins.pop) : null,
+    dataNotes: buildDataNotes(ins.use2025),
   };
+}
+
+/** 指標ごとの基準年の注記。ページ内に年次注記がなく旧年次指標が混ざっていたための対応 */
+function buildDataNotes(use2025: boolean): string[] {
+  const notes: string[] = [];
+  if (use2025) {
+    notes.push("医師数（人口10万人あたり）は2022年の医師数を令和7年（2025年）国勢調査の人口で割り直して計算しています。");
+  }
+  const vitalYear = estatLatestYear("vital");
+  if (vitalYear) notes.push(`出生・死亡（自然増減）は${vitalYear}年の人口動態調査の値です。`);
+  const migYear = estatLatestYear("migration");
+  if (migYear) notes.push(`転入・転出（社会増減）は${migYear}年の住民基本台帳人口移動報告の値です。`);
+  notes.push("昼間人口比率は2020年国勢調査（従業地・通学地集計）の値です。新しい調査結果がないため、2020年基準のまま表示しています。");
+  return notes;
 }
 
 /* ---------- タイプ判定 ---------- */
@@ -337,6 +372,11 @@ const finClause = (x: Ctx) =>
     : "";
 const incomeClause = (x: Ctx) =>
   x.income != null ? `納税者1人あたりの課税所得は約${n(x.income)}万円(全国平均は約${n(x.incomeNat)}万円)` : "";
+/** 課税所得を、順位と上位割合つきの事実文にする(「中位」等の断定を避けるため) */
+const incomeFactClause = (x: Ctx) =>
+  x.income != null && x.incomeRank != null && x.incomeTotal != null
+    ? `納税者1人あたりの課税所得は約${n(x.income)}万円(全国平均は約${n(x.incomeNat)}万円)で、課税所得データのある全国${n(x.incomeTotal)}団体の中で${x.incomeRank}位(上位約${Math.max(1, Math.ceil((x.incomeRank / x.incomeTotal) * 100))}%)に位置します`
+    : incomeClause(x);
 /** 句読点ごと出し分けるための補助(空なら何も出さない) */
 const sent = (s: string) => (s ? `${s}。` : "");
 const desu = (s: string) => (s ? `${s}です。` : "");
@@ -446,11 +486,11 @@ const PARA: Record<TypeKey, ParaBuilder> = {
     const s = x.short;
     const p1 =
       v === 0
-        ? `${s}は、主要な指標の多くが全国の中央値の近くに集まる、偏りの小さい自治体です。人口は${n(x.pop)}人(全国${x.popRank}位)で、${x.use2025 ? `増減率は${sgn(x.chg)}%、` : ""}高齢化率は${f1(x.elderlyRate)}%(全国平均${f1(x.elderlyNat)}%)です。1つの型に強く寄らない分、数字の出方は穏やかで、突出した偏りが少ない構成と読めます。`
-        : `際立った偏りが少ないことが、${s}の特徴です。昼間人口比率は${x.dayNight != null ? `${f1(x.dayNight)}%` : ""}、${finClause(x) ? `${finClause(x)}、` : ""}医師数は10万人あたり${x.ind.doctors ? `${n(x.ind.doctors.v)}人` : ""}と、働く場・財政・医療の顔をそれぞれ持ちながら、1つの性格に寄り切らない構成です。`;
+        ? `${s}は、タイプ判定で1つの型に強く寄らなかった自治体です。人口は${n(x.pop)}人(全国${x.popRank}位)で、${x.use2025 ? `増減率は${sgn(x.chg)}%、` : ""}高齢化率は${f1(x.elderlyRate)}%(全国平均${f1(x.elderlyNat)}%)です。指標ごとの全国での位置は一様ではなく、際立つ指標と中位前後の指標が混在しているため、全体像は個別の指標ごとに確認する必要があります。`
+        : `${s}は、タイプ判定で1つの型に強く寄らなかった自治体です。昼間人口比率は${x.dayNight != null ? `${f1(x.dayNight)}%` : ""}、${finClause(x) ? `${finClause(x)}、` : ""}医師数は10万人あたり${x.ind.doctors ? `${n(x.ind.doctors.v)}人` : ""}と、働く場・財政・医療の顔をそれぞれ持ちながら、1つの性格に寄り切らない構成です。`;
     const p2 =
       v === 0
-        ? `偏りが小さい分、変化は緩やかに進みます。${socialClause(x)}で、20代の純移動は${x.young != null ? `${sgnN(x.young)}人` : ""}でした。${incomeClause(x) ? `${incomeClause(x)}と、所得面でも中位です。` : ""}大きな強みと大きな伸びしろが同居しない、安定した構成と読めます。`
+        ? `変化の方向は指標ごとに異なります。${socialClause(x)}で、20代の純移動は${x.young != null ? `${sgnN(x.young)}人` : ""}でした。${incomeFactClause(x) ? `${incomeFactClause(x)}。` : ""}全体のバランスは、将来推計の読み解きとあわせて確認できます。`
         : `このタイプは、1つの数字では語りにくい代わりに、全体のバランスが暮らしの土台になります。年齢構成は、${ageClause(x)}です。変化の方向は、将来推計の読み解きで確認できます。`;
     return [p1, p2];
   },
@@ -461,31 +501,55 @@ function futureText(x: Ctx): { text: string; cls: string } | null {
   const f = getFuture(x.code);
   if (!f || f.pop[0] <= 0) return null;
   const idx = popIndex2050(f);
+  // ピーク判定には推計列をそのまま使わない。2025年は国勢調査の実績があるため、
+  // 実績を起点に差し替えてピークを見る(横浜市では2025年推計3,786,702人が
+  // 実績3,750,952人を上回り、推計をピークと書く誤りになっていた)。
+  const eff = f.pop.map((p, i) => (i === 1 && x.actual2025 != null ? x.actual2025 : p));
   let peakI = 0;
-  f.pop.forEach((p, i) => {
-    if (p > f.pop[peakI]) peakI = i;
+  eff.forEach((p, i) => {
+    if (p > eff[peakI]) peakI = i;
   });
   const peakYear = FUTURE_YEARS[peakI];
-  const cls = idx >= 103 ? "増加が続く" : idx >= 95 ? "高位で安定" : idx >= 80 ? "緩やかに減少" : "減少が大きい";
+  // 軌道ラベルは2050年指数だけでなくピーク年も見る。ピークが2050年より前で
+  // その後減る場合は、指数が100%超でも「増加が続く」とは書かない(つくば市の矛盾対応)。
+  const declinesAfterPeak = peakI > 0 && peakI < 6 && eff[6] < eff[peakI];
+  const cls = declinesAfterPeak
+    ? "増加ののち減少に転じる"
+    : idx >= 103
+      ? "増加が続く"
+      : idx >= 95
+        ? "高位で安定"
+        : idx >= 80
+          ? "緩やかに減少"
+          : "減少が大きい";
 
   const peakTxt =
     peakI === 6
       ? "2050年にかけて増え続け"
       : peakI === 0
-        ? "2020年をピークに、その後は減っていき"
-        : `${peakYear}年の約${n(f.pop[peakI])}人をピークに、その後は緩やかに減っていき`;
+        ? "2020年(国勢調査実績)をピークに、その後は推計では減っていき"
+        : peakI === 1 && x.actual2025 != null
+          ? `2025年(国勢調査実績)の約${n(eff[peakI])}人をピークに、その後は推計では減っていき`
+          : `${peakYear}年の推計約${n(eff[peakI])}人をピークに、その後は減っていき`;
   const interp =
-    cls === "増加が続く"
-      ? "人口が増え続ける分、住宅や保育・学校といった受け皿の整備が追いつくかが焦点になります"
-      : cls === "高位で安定"
-        ? "人口の規模は保たれる一方で年齢構成は確実に変わるため、サービスの量より、中身の組み替えが焦点になります"
-        : cls === "緩やかに減少"
-          ? "減少は緩やかなペースで、施設やサービスの再配置を計画的に進める時間的な余裕があるタイプと読めます"
-          : "減少の幅が大きいため、公共施設や交通など、サービスをどう維持・再編するかが早い段階から焦点になります";
+    cls === "増加ののち減少に転じる"
+      ? "いったん増えたあと減少に転じる見通しで、施設やサービスの規模をピーク時に合わせ過ぎないことが焦点になります"
+      : cls === "増加が続く"
+        ? "人口が増え続ける分、住宅や保育・学校といった受け皿の整備が追いつくかが焦点になります"
+        : cls === "高位で安定"
+          ? "人口の規模は保たれる一方で年齢構成は確実に変わるため、サービスの量より、中身の組み替えが焦点になります"
+          : cls === "緩やかに減少"
+            ? "減少は緩やかなペースで、施設やサービスの再配置を計画的に進める時間的な余裕があるタイプと読めます"
+            : "減少の幅が大きいため、公共施設や交通など、サービスをどう維持・再編するかが早い段階から焦点になります";
   const eldJump = f.elderly[6] - f.elderly[0];
   const rank = futureRank(x.code);
 
+  const actualTxt =
+    x.actual2025 != null
+      ? `2025年の人口は国勢調査の実績で${n(x.actual2025)}人でした(将来推計では${n(f.pop[1])}人と見込まれていました)。`
+      : "";
   const text =
+    actualTxt +
     `国立社会保障・人口問題研究所の推計では、${x.short}の人口は${peakTxt}、2050年には${n(f.pop[6])}人(2020年の${f1(idx)}%)になる見通しです。` +
     `65歳以上の割合は${f1(f.elderly[0])}%から${f1(f.elderly[6])}%へ、0〜14歳の割合は${f1(f.child[0])}%から${f1(f.child[6])}%へと変わります。` +
     `${interp}。` +
@@ -637,5 +701,6 @@ export function getCityProfile(code: string): CityProfile | null {
     future: fut?.text ?? null,
     futureClass: fut?.cls ?? null,
     notes: buildNotes(x),
+    dataNotes: x.dataNotes,
   };
 }

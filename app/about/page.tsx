@@ -59,7 +59,7 @@ export default function Page() {
         <OperatorMark size={56} />
         <div>
           <div style={{ fontWeight: 800, fontSize: 16, color: "#111827" }}>
-            全国自治体データランキング 運営者
+            全国自治体データランキング 運営者（Openwave）
           </div>
           <div style={{ fontSize: 13, color: "#1d4ed8", fontWeight: 600, margin: "2px 0 4px" }}>
             元自治体職員・現データコンサルタント

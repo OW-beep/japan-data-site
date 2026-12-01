@@ -9,6 +9,17 @@ type FurusatoRow = {
 
 const RAW = raw as FurusatoRow[];
 
+/**
+ * ふるさと納税データ側の自治体名の表記ゆれを、cities.json 側の正式表記にそろえる。
+ * 例: データ側「高知県 梼原町」は、正式表記(cities.json・コード39405)が
+ * 「高知県 檮原町」のため、そのまま名前照合すると檮原町だけ一致せず、
+ * 順位行が表示されなかった。ふるさと納税JSONには自治体コードがないため、
+ * 判明している表記ゆれはここで正規化してから照合する。
+ */
+function normalizeName(name: string): string {
+  return name.replace(/梼原町/g, "檮原町");
+}
+
 export type FurusatoNozeiCity = {
   name: string;
   amountYen: number;
@@ -31,9 +42,10 @@ export function getFurusatoNozeiRanking(): FurusatoNozeiCity[] {
   );
 
   return RAW.map((r) => {
-    const population = populationByName.get(r.name) ?? null;
+    const name = normalizeName(r.name);
+    const population = populationByName.get(name) ?? null;
     return {
-      name: r.name,
+      name,
       amountYen: r.amountYen,
       count: r.count,
       population,

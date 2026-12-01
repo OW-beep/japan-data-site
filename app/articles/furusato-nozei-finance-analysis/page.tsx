@@ -191,6 +191,11 @@ export default function Page() {
           税収基盤こそ小さいものの、こうした地場産品という
           「返礼品の魅力」で勝負できる立場にあり、結果として
           ふるさと納税制度をうまく活用できていると言えます。
+          どの自治体がどれだけ受け入れているかは、
+          <Link prefetch={false} href="/ranking/furusato-nozei" style={link}>
+            ふるさと納税 受入額ランキング
+          </Link>
+          で全自治体分を確認できます。
         </p>
 
         <p>
@@ -255,6 +260,10 @@ export default function Page() {
         </p>
 
         <p>
+          <Link prefetch={false} href="/ranking/furusato-nozei" style={link}>
+            ふるさと納税 受入額ランキングを見る
+          </Link>
+          {" ｜ "}
           <Link prefetch={false} href="/articles/furusato-nozei-analysis" style={link}>
             ふるさと納税受入額ランキング分析を見る
           </Link>

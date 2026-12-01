@@ -171,7 +171,7 @@ export function getCityRanking(code: string) {
         value: densityRank > 0 ? `${densityRank}位` : "-",
       },
       {
-        label: "子ども人口",
+        label: "子ども人口（人数）",
         value: childRank > 0 ? `${childRank}位` : "-",
       },
       {
@@ -202,7 +202,7 @@ export function getCityRanking(code: string) {
         value: prefDensityRank > 0 ? `${prefDensityRank}位` : "-",
       },
       {
-        label: "子ども人口",
+        label: "子ども人口（人数）",
         value: prefChildRank > 0 ? `${prefChildRank}位` : "-",
       },
       {

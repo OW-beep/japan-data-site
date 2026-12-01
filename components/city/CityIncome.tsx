@@ -43,6 +43,10 @@ export default function CityIncome({ code, name, population }: { code: string; n
         )}
         住民税の納税義務者(均等割を納める人)は{t.all.toLocaleString()}人で、その{pct(t.sal)}%が給与所得者です。
       </p>
+      <p style={cap}>
+        ※この順位は課税所得データのある全国{(rank?.total ?? 1741).toLocaleString()}団体中の順位です。
+        所得ランキングページは人口3,000人以上の自治体が対象のため、順位が異なる場合があります。
+      </p>
 
       <div role="img" aria-label={`住民税の納税義務者の構成。給与${pct(t.sal)}%、営業等${pct(t.biz)}%、農業${pct(t.farm)}%`} style={{ display: "flex", height: 22, borderRadius: 6, overflow: "hidden", margin: "6px 0 6px" }}>
         {seg.map((s) => (
