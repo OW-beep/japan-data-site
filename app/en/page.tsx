@@ -34,6 +34,11 @@ const ARTICLES = [
     desc: "The same 20 m³ of tap water costs ¥6,966 a month in Yubari, Hokkaido — and ¥869 in Ako, Hyogo. Japan's water is run town by town, and the gap maps population decline, pipe length and density. The ranking and the structural reasons behind it.",
   },
   {
+    href: "/en/municipal-savings",
+    title: "The Village of 168 People Holds ¥7.1 Million of Savings per Resident",
+    desc: "Every Japanese town keeps a fiscal adjustment fund. Per resident, the leader is Aogashima — 168 people inside a volcano — at ¥7.13 million, 133 times the national average. But the ranking is inverted: fiscally weak towns save the most per resident, and the #1 village's total fund ranks only 1,276th. A cross-analysis of all 1,740 municipalities.",
+  },
+  {
     href: "/en/hidden-gems",
     title: "3 Japanese Towns the Crowds Haven't Found Yet",
     desc: "Miyama's thatched-roof village, the Edo post town of Ouchi-juku, and Tsumago-juku on the Nakasendo — preserved historic towns selected with census data, not travel hype.",
