@@ -26,6 +26,7 @@ import CityCompare from "@/components/city/CityCompare";
 import RelatedRankings from "@/components/city/RelatedRankings";
 import CityNarrative from "@/components/city/CityNarrative";
 import CityProfileAnalysis from "@/components/city/CityProfileAnalysis";
+import CityReportSample from "@/components/city/CityReportSample";
 import CityStrengths from "@/components/city/CityStrengths";
 import CityFurusato from "@/components/city/CityFurusato";
 import { getCityInsight } from "@/lib/cityInsight";
@@ -217,6 +218,9 @@ export default async function Page({
       {isCityIndexable(city.code) && city.code !== "12204" && (
         <CityProfileAnalysis code={city.code} />
       )}
+
+      {/* 無料サンプルレポートがある5自治体だけ、その街のレポートへの案内を出す */}
+      <CityReportSample code={city.code} cityName={cityName} />
 
       <CityStrengths code={city.code} />
 

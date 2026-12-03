@@ -202,6 +202,11 @@ export default function Page() {
         >
           PDFサンプルを見る(無料)
         </a>
+        <p style={sampleDesc}>
+          泊村の最新の人口・財政データは
+          <Link href="/city/01403" style={{ color: "#2563eb" }}>泊村のデータページ</Link>
+          でも確認できます。
+        </p>
       </div>
 
       <div style={sampleBox}>
@@ -225,6 +230,11 @@ export default function Page() {
         >
           PDFサンプルを見る(無料)
         </a>
+        <p style={sampleDesc}>
+          夕張市の最新の人口・財政データは
+          <Link href="/city/01209" style={{ color: "#2563eb" }}>夕張市のデータページ</Link>
+          でも確認できます。
+        </p>
       </div>
 
       <div style={sampleBox}>
@@ -246,6 +256,11 @@ export default function Page() {
         >
           PDFサンプルを見る(無料)
         </a>
+        <p style={sampleDesc}>
+          横浜市の最新の人口・財政データは
+          <Link href="/city/14100" style={{ color: "#2563eb" }}>横浜市のデータページ</Link>
+          でも確認できます。
+        </p>
       </div>
 
       <div style={sampleBox}>
@@ -268,6 +283,11 @@ export default function Page() {
         >
           PDFサンプルを見る(無料)
         </a>
+        <p style={sampleDesc}>
+          つくば市の最新の人口・財政データは
+          <Link href="/city/08220" style={{ color: "#2563eb" }}>つくば市のデータページ</Link>
+          でも確認できます。
+        </p>
       </div>
 
       <div style={sampleBox}>
@@ -289,6 +309,11 @@ export default function Page() {
         >
           PDFサンプルを見る(無料)
         </a>
+        <p style={sampleDesc}>
+          青ヶ島村の最新の人口・財政データは
+          <Link href="/city/13402" style={{ color: "#2563eb" }}>青ヶ島村のデータページ</Link>
+          でも確認できます。
+        </p>
       </div>
 
       <h2 style={h2}>レポートの構成(全17ページ前後)</h2>

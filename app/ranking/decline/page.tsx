@@ -156,6 +156,7 @@ export default function Page() {
       <div>
         {top50.map((c, i) => (
           <RankCard
+            href={`/city/${c.code}`}
             key={c.code}
             rank={i + 1}
             name={c.name}
@@ -181,6 +182,7 @@ export default function Page() {
       <div>
         {bottom50.map((c, i) => (
           <RankCard
+            href={`/city/${c.code}`}
             key={c.code}
             rank={i + 1}
             name={c.name}

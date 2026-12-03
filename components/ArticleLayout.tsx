@@ -7,6 +7,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import AdSense from "@/components/AdSense";
 import ReaderSolution from "@/components/ReaderSolution";
 import AffiliateRecommend from "@/components/AffiliateRecommend";
+import ReportsCTA from "@/components/ReportsCTA";
 import CrossInsight from "@/components/CrossInsight";
 import LatestArticles from "@/components/LatestArticles";
 import ShareButtons from "@/components/ShareButtons";
@@ -162,6 +163,9 @@ return ( <main style={container}> {tags && <ArticleTags tags={tags} />}
 
   {/* 悩みに合うアフィリエイト枠(ASPのコードを lib/affiliates.ts に貼ったトピックだけ表示される) */}
   {path && <AffiliateRecommend slug={path.replace(/^\/articles\//, "").replace(/\/$/, "")} />}
+
+  {/* 財政クラスタの記事だけ、自治体調査レポート(/reports)への案内を出す */}
+  {path && <ReportsCTA slug={path.replace(/^\/articles\//, "").replace(/\/$/, "")} />}
 
   <AdSense />
 

@@ -101,6 +101,7 @@ export default function EducationExpenseRankingPage() {
       <div style={{ marginTop: 20 }}>
         {ranking.map((city, index) => (
           <RankCard
+            href={`/city/${city.code}`}
             key={city.code}
             rank={index + 1}
             name={city.name}

@@ -8,6 +8,17 @@ const nextConfig = {
         destination: "/ranking/density#low",
         permanent: true,
       },
+      // 記事内の誤リンクで存在しないURLが知られてしまったため、正しいページへ転送する
+      {
+        source: "/ranking/young-inflow",
+        destination: "/ranking/young-adult-migration",
+        permanent: true,
+      },
+      {
+        source: "/articles/youth-migration-ranking-analysis",
+        destination: "/articles/young-adult-migration-analysis",
+        permanent: true,
+      },
     ];
   },
 };

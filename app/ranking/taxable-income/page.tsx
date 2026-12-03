@@ -92,6 +92,7 @@ export default function TaxableIncomeRankingPage() {
       <div style={{ marginTop: 20 }}>
         {ranking.map((r, index) => (
           <RankCard
+            href={`/city/${r.c.code}`}
             key={r.c.code}
             rank={index + 1}
             name={r.c.name}

@@ -79,7 +79,7 @@ export default function LightCarRankingPage() {
 
       <div style={{ marginTop: 20 }}>
         {ranking.map((r, index) => (
-          <RankCard key={r.c.code} rank={index + 1} name={r.c.name} value={r.per100.toFixed(1)} unit="台/100人" />
+          <RankCard key={r.c.code} rank={index + 1} name={r.c.name} value={r.per100.toFixed(1)} unit="台/100人" href={`/city/${r.c.code}`} />
         ))}
       </div>
 

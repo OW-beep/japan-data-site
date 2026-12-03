@@ -1,15 +1,20 @@
+import Link from "next/link";
+
 export default function RankCard({
   rank,
   name,
   value,
   unit,
+  href,
 }: {
   rank: number;
   name: string;
   value: string | number;
   unit: string;
+  /** 渡されたときはカード全体をリンクにする(ランキング行から自治体ページへの導線) */
+  href?: string;
 }) {
-  return (
+  const inner = (
     <div style={card}>
       <div style={left}>
         <div style={rankStyle}>
@@ -18,6 +23,7 @@ export default function RankCard({
 
         <div style={nameStyle}>
           {name}
+          {href && <span style={chevronStyle}>›</span>}
         </div>
       </div>
 
@@ -31,6 +37,18 @@ export default function RankCard({
         </span>
       </div>
     </div>
+  );
+
+  if (!href) return inner;
+
+  return (
+    <Link
+      prefetch={false}
+      href={href}
+      style={{ display: "block", textDecoration: "none", color: "inherit" }}
+    >
+      {inner}
+    </Link>
   );
 }
 
@@ -68,6 +86,12 @@ const rankStyle: React.CSSProperties = {
 const nameStyle: React.CSSProperties = {
   fontSize: 17,
   fontWeight: 600,
+};
+
+const chevronStyle: React.CSSProperties = {
+  color: "#2563eb",
+  marginLeft: 8,
+  fontWeight: 800,
 };
 
 const valueStyle: React.CSSProperties = {

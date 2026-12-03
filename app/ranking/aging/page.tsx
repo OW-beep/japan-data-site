@@ -135,6 +135,7 @@ export default function Page() {
       >
         {top50.map((city, index) => (
           <RankCard
+            href={`/city/${city.code}`}
             key={city.code}
             rank={index + 1}
             name={city.name}

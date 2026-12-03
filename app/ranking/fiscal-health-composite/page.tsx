@@ -44,6 +44,24 @@ export default function FiscalHealthRankingPage() {
         📖 財政健全度スコアの解説記事を読む →
       </a>
 
+      <a
+        href="/reports"
+        style={{
+          display: "inline-block",
+          marginBottom: 20,
+          marginLeft: 12,
+          padding: "10px 16px",
+          background: "#eff6ff",
+          color: "#1d4ed8",
+          borderRadius: 10,
+          fontWeight: 700,
+          fontSize: 14,
+          textDecoration: "none",
+        }}
+      >
+        📋 気になる自治体の調査レポート(サンプル5件無料) →
+      </a>
+
       <p style={{ fontSize: 13, color: "#6b7280", marginBottom: 20, lineHeight: 1.8 }}>
         財政力指数・経常収支比率・自主財源比率・実質公債費比率の4指標をZスコア化して
         合算した、本サイト独自の複合指数です。公式な財政健全度の判定基準ではありません。
@@ -91,6 +109,7 @@ export default function FiscalHealthRankingPage() {
       <div style={{ marginTop: 20 }}>
         {ranking.map((city, index) => (
           <RankCard
+            href={`/city/${city.code}`}
             key={city.code}
             rank={index + 1}
             name={city.name}

@@ -75,6 +75,7 @@ export default function Page() {
       <div style={{ marginTop: 20 }}>
         {ranking.map((c, i) => (
           <RankCard
+            href={`/city/${c.code}`}
             key={c.code}
             rank={i + 1}
             name={c.name}

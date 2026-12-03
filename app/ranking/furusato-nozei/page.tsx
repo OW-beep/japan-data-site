@@ -11,6 +11,7 @@ import RankingInsightFAQ from "../../../components/ranking/RankingInsightFAQ";
 import RankingEditorial from "../../../components/ranking/RankingEditorial";
 import Link from "next/link";
 import { getFurusatoNozeiRanking } from "../../../lib/furusatoNozei";
+import { getMunicipalities } from "../../../lib/municipalities";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/ranking/furusato-nozei" },
@@ -21,6 +22,9 @@ export const metadata: Metadata = {
 
 export default function Page() {
   const all = getFurusatoNozeiRanking();
+
+  // ふるさと納税データは自治体名しか持たないため、データページへの導線用に名前→コードを引く
+  const codeByName = new Map(getMunicipalities().map((c) => [c.name, c.code]));
 
   const ranking = [...all]
     .sort((a, b) => b.amountYen - a.amountYen)
@@ -128,6 +132,7 @@ export default function Page() {
         {ranking.map((c, i) => (
           <RankCard
             key={c.name}
+            href={codeByName.get(c.name) ? `/city/${codeByName.get(c.name)}` : undefined}
             rank={i + 1}
             name={c.name}
             value={Math.round(c.amountYen / 10000)}

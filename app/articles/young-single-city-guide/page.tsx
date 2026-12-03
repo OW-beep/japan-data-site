@@ -241,9 +241,9 @@ export default function Page() {
           埼玉県富士見市・三郷市、神奈川県座間市など、都心への通勤圏に
           ありながら地価を抑えられたベッドタウンが並びます。
           若者の動きの全体像は
-          <Link href="/ranking/young-inflow" style={link}>若者流入ランキング</Link>
+          <Link href="/ranking/young-adult-migration" style={link}>若者流入ランキング</Link>
           、街ごとの移動の内訳は
-          <Link href="/articles/youth-migration-ranking-analysis" style={link}>若者移動の分析記事</Link>
+          <Link href="/articles/young-adult-migration-analysis" style={link}>若者移動の分析記事</Link>
           も参考になります。
         </p>
       </div>
