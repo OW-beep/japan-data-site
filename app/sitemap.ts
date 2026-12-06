@@ -39,6 +39,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/en/names-trivia",
     "/en/tokyo-wards",
     "/en/water-bills",
+    "/en/municipal-savings",
+    "/en/healthcare-access",
     "/ranking",
     "/ranking/population",
     "/ranking/birth-rate",

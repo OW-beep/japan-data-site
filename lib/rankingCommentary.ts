@@ -17,6 +17,9 @@ import { getAgeRows } from "./ageRates";
 import { getMunicipalities2025 } from "./city2025";
 import { EXTRA_COMMENTARY_A } from "./rankingCommentaryExtra";
 import { EXTRA_COMMENTARY_B } from "./rankingCommentaryExtra2";
+import { getMunicipalitiesPop, isShi } from "./cityPopulation";
+import { isDesignatedCity } from "./designatedCities";
+import { getFurusatoNozeiRanking } from "./furusatoNozei";
 
 export type CommentaryConfig = {
   metricName: string;
@@ -65,8 +68,8 @@ function build25(filter: (c: C) => boolean, value: (c: C) => number): AnalysisRo
 const pct = (n: number, d: number) => (d > 0 ? (n / d) * 100 : 0);
 
 const BASE_COMMENTARY: Record<string, CommentaryConfig> = {
-  // 以下4つは、ランキングの説明文(meta description)の「1位は○○」にだけ使う。
-  // reading などが空なので、<RankingCommentary> を置いても解説は出ない(置く場合は中身を足すこと)。
+  // 以下4つは、もともとランキングの説明文(meta description)の「1位は○○」用だったが、
+  // 2026-12-06に reading・関連リンクまで足して、<RankingCommentary> でも使うようにした。
   churn: {
     metricName: "人口の入れ替わり率",
     unit: "%",
@@ -79,9 +82,18 @@ const BASE_COMMENTARY: Record<string, CommentaryConfig> = {
         (c) => c.inMigrants != null && c.outMigrants != null && c.population >= 1000,
         (c) => (((c.inMigrants ?? 0) + (c.outMigrants ?? 0)) / c.population) * 100
       ),
-    reading: [],
-    relatedArticles: [],
-    relatedRankings: [],
+    reading: [
+      "入れ替わり率は「転入＋転出」を人口で割ったもので、人口が増えたか減ったか（社会増減）とは別の指標です。増えも減りもしないのに、人の出入りだけは多い街があります。",
+      "大学や大規模な事業所、観光地などを抱える街では、単身者の移動が多く、入れ替わり率が高く出る傾向があります。逆に、出入りが少ないことは、そのまま「住み続けている人が多い」ことの表れでもあります。",
+      "人口の小さい自治体では、数百人の移動でも率が大きく動きます。このランキングでは人口1,000人以上の市区町村に対象を絞っていますが、それでも小規模な自治体ほど年ごとの変動が大きい点には注意してください。",
+      "転入・転出は住民基本台帳の届出ベースの数え方です。実際に引っ越しても届出の時期がずれると、別の年の移動として数えられることがあります。",
+    ],
+    relatedArticles: ["population-churn-analysis", "big-city-migration", "population-change-2025"],
+    relatedRankings: [
+      { href: "/ranking/decline", label: "社会増減率ランキング" },
+      { href: "/ranking/natural-change", label: "自然増減率ランキング" },
+      { href: "/ranking/population", label: "人口ランキング" },
+    ],
   },
   "aging-gap": {
     metricName: "少子高齢化ギャップ",
@@ -93,9 +105,17 @@ const BASE_COMMENTARY: Record<string, CommentaryConfig> = {
         (c) => c.population > 0 && c.elderlyPopulation != null && c.childPopulation != null,
         (c) => (c.elderlyPopulation / c.population) * 100 - (c.childPopulation / c.population) * 100
       ),
-    reading: [],
-    relatedArticles: [],
-    relatedRankings: [],
+    reading: [
+      "少子高齢化ギャップは、高齢者（65歳以上）の割合から子ども（15歳未満）の割合を引いた「ポイント差」です。差が大きい街は、高齢化が進み、子どもの割合が小さい人口構造をしています。差そのものは街の評価ではなく、人口構造の現在地を示す物差しです。",
+      "子どもの割合は、出生だけでなく、子育て世代が引っ越してくるか出ていくかでも動きます。同じ高齢化率でも、子育て世代の転入が多い街ではギャップが小さくなります。",
+      "この差は、学校の規模、医療・介護の担い手、地域の行事の運営など、暮らしのさまざまな場面の前提になります。数字の大小だけでなく、自分の街の差がどのあたりにあるかを見るためのランキングです。",
+    ],
+    relatedArticles: ["aging-gap", "density-aging", "aging-top50"],
+    relatedRankings: [
+      { href: "/ranking/aging", label: "高齢化率ランキング" },
+      { href: "/ranking/child", label: "子ども割合ランキング" },
+      { href: "/ranking/birth-rate", label: "合計特殊出生率ランキング" },
+    ],
   },
   "large-cities": {
     metricName: "人口",
@@ -105,9 +125,17 @@ const BASE_COMMENTARY: Record<string, CommentaryConfig> = {
     scope: "人口50万人以上の市区",
     hideSizeAnalysis: true,
     rows: () => build25((c) => c.population >= 500_000, (c) => c.population),
-    reading: [],
-    relatedArticles: [],
-    relatedRankings: [],
+    reading: [
+      "人口50万人以上の市区だけを並べたランキングです。政令指定都市は市全体の人口で数え、東京23区は区ごとに数えています（特別区はそれぞれ独立した地方公共団体のため）。",
+      "この規模の都市は、大都市圏と県庁所在地クラスに集中します。人口の多さは、行政サービスの規模や商業の集積の前提になりますが、暮らしやすさそのものを示す数字ではありません。",
+      "同じ大都市でも、人口が増えている街と減り始めた街があります。規模だけでなく、増減の向きとあわせて見るのがおすすめです。",
+    ],
+    relatedArticles: ["designated-cities-comparison", "million-cities", "city-population-tiers"],
+    relatedRankings: [
+      { href: "/ranking/mid-cities", label: "人口30万人以上の都市ランキング" },
+      { href: "/ranking/population", label: "人口ランキング" },
+      { href: "/ranking/smallest-cities", label: "人口が少ない市ランキング" },
+    ],
   },
   "icy-road-accident": {
     metricName: "凍結・積雪路面の事故の割合",
@@ -125,9 +153,16 @@ const BASE_COMMENTARY: Record<string, CommentaryConfig> = {
           value: (r.icySnowAccidents / r.accidents) * 100,
         }));
     },
-    reading: [],
-    relatedArticles: [],
-    relatedRankings: [],
+    reading: [
+      "凍結・積雪路面の事故の割合は、その自治体で起きた人身事故のうち、路面が凍結・積雪の状態だった事故がどれだけを占めるかです。雪の多い地域で高く出るのは自然なことで、割合の高さだけで「危険な街」とは読めません。",
+      "雪の少ない地域では、そもそも凍結・積雪の事故自体がほとんど起きません。分母の事故件数が少ないと割合が大きく振れるため、このランキングでは人身事故が50件以上の市区町村に対象を絞っています。",
+      "事故は、起きた場所の自治体で数えます。幹線道路が通る自治体では、住民以外の車の事故も含まれます。冬タイヤの普及や除雪の体制など、地域ごとの前提も異なります。",
+    ],
+    relatedArticles: ["icy-road-accident-analysis", "fatal-accident-rate-analysis", "elderly-driver-accident-analysis"],
+    relatedRankings: [
+      { href: "/ranking/traffic-accident-city", label: "人口あたりの人身事故ランキング" },
+      { href: "/ranking/traffic-accident-rate", label: "交通事故率ランキング(都道府県)" },
+    ],
   },
 
   "traffic-accident-city": {
@@ -508,6 +543,73 @@ const BASE_COMMENTARY: Record<string, CommentaryConfig> = {
       { href: "/ranking/aging", label: "高齢化率ランキング" },
       { href: "/ranking/aging-gap", label: "少子高齢化ギャップランキング" },
       { href: "/ranking/birth-rate", label: "出生率ランキング" },
+    ],
+  },
+
+  "mid-cities": {
+    metricName: "人口",
+    unit: "人",
+    digits: 0,
+    direction: "high",
+    scope: "人口30万人以上の市",
+    hideSizeAnalysis: true,
+    rows: () => {
+      const { rows } = getMunicipalitiesPop();
+      return rows
+        .filter((c) => isShi(c.name) && c.population >= 300_000)
+        .map((c) => ({ name: c.name, population: c.population, value: c.population }));
+    },
+    facts: (rows) => {
+      const designated = rows.filter((r) => isDesignatedCity(r.name)).length;
+      return [
+        `対象の${rows.length}市のうち、政令指定都市は${designated}市です。残りは、中核市クラスの市や、県庁所在地、首都圏・大都市圏のベッドタウンが中心です。`,
+      ];
+    },
+    reading: [
+      "人口30万人以上の市だけを並べたランキングです。30万人という区切りは、中核市の指定要件（人口20万人以上）を上回る規模の目安として使われることが多い水準で、29万人の市との間に本質的な差があるわけではありません。",
+      "この規模の市は、県庁所在地や大都市のベッドタウンが中心です。人口の多さは行政サービスや商業の規模の前提になりますが、暮らしやすさそのものを示す数字ではありません。",
+      "同じ30万人台でも、人口が増えている市と減り始めた市があります。このページでは前回調査との増減もあわせて確認できます。",
+    ],
+    relatedArticles: ["designated-cities-comparison", "city-population-tiers", "near-million-cities"],
+    relatedRankings: [
+      { href: "/ranking/large-cities", label: "人口50万人以上の都市ランキング" },
+      { href: "/ranking/population", label: "人口ランキング" },
+      { href: "/ranking/smallest-cities", label: "人口が少ない市ランキング" },
+    ],
+  },
+
+  "furusato-nozei": {
+    metricName: "ふるさと納税受入額",
+    unit: "億円",
+    digits: 1,
+    direction: "high",
+    rows: () =>
+      getFurusatoNozeiRanking()
+        .filter((c) => c.population != null && c.population > 0)
+        .map((c) => ({
+          name: c.name,
+          population: c.population ?? 0,
+          value: c.amountYen / 100_000_000,
+        })),
+    facts: (rows) => {
+      const total = rows.reduce((s, r) => s + r.value, 0);
+      const over100 = rows.filter((r) => r.value >= 100).length;
+      return [
+        `対象自治体の受入額を合計すると、約${Math.round(total).toLocaleString()}億円（約${(total / 10000).toFixed(2)}兆円）です。`,
+        `受入額が100億円以上の自治体は${over100}つで、寄附は一部の自治体に集まる傾向があります。`,
+      ];
+    },
+    reading: [
+      "受入額は、その自治体が受け取った寄附の総額です。住民の豊かさや財政の健全さとは別の数字で、返礼品の顔ぶれや、ポータルサイトでの紹介のされ方に大きく左右されます。",
+      "総額と、人口1人あたりで見た順位では、顔ぶれがまったく変わります。総額では大規模な自治体が目立ち、1人あたりでは小さな自治体が上位に来ます。このページには1人あたりのランキングも掲載しています。",
+      "受入額には、返礼品の調達や発送などの経費が含まれています。受入額がそのまま自治体の自由に使える収入になるわけではありません。",
+      "数値は令和7年度の決算見込み（総務省「ふるさと納税に関する現況調査結果」）です。返礼品の見直しや制度の変更で、年度ごとに順位は動きます。",
+    ],
+    relatedArticles: ["furusato-nozei-2026-guide", "furusato-nozei-analysis", "furusato-nozei-concentration"],
+    relatedRankings: [
+      { href: "/ranking/finance", label: "財政力指数ランキング" },
+      { href: "/ranking/tax-ratio", label: "地方税割合ランキング" },
+      { href: "/ranking/fiscal-health-composite", label: "財政健全度ランキング" },
     ],
   },
 };

@@ -9,6 +9,7 @@ import AffiliateSlot from "../../../components/AffiliateSlot";
 import JsonLd from "../../../components/JsonLd";
 import RankingInsightFAQ from "../../../components/ranking/RankingInsightFAQ";
 import RankingEditorial from "../../../components/ranking/RankingEditorial";
+import RankingCommentary from "../../../components/ranking/RankingCommentary";
 import Link from "next/link";
 import { getFurusatoNozeiRanking } from "../../../lib/furusatoNozei";
 import { getMunicipalities } from "../../../lib/municipalities";
@@ -53,6 +54,10 @@ export default function Page() {
     {
       q: "このデータの出典は何ですか？",
       a: "総務省 自治税務局市町村税課「ふるさと納税に関する現況調査結果」(令和8年度実施)の公表資料です。令和7年度(令和7年4月〜令和8年3月)の受入額決算見込みの数値を使用しています。",
+    },
+    {
+      q: "ふるさと納税の寄附の期限は、いつまでですか？",
+      a: "その年の税金の控除に含めるには、その年の12月31日までに寄附の決済が完了している必要があります。年末は申込みが集中し、決済の処理に時間がかかることもあるため、余裕を持った手続きが安全です。ワンストップ特例を利用する場合は、申請書と必要書類が、寄附した年の翌年1月10日必着で自治体に届いている必要があります。手続きの流れは「ふるさと納税2026年ガイド」の記事で解説しています。",
     },
   ];
 
@@ -240,6 +245,8 @@ export default function Page() {
       <AffiliateSlot topic="furusato" />
 
       <CompareCTA />
+          <RankingCommentary slug="furusato-nozei" />
+
     </main>
   );
 }

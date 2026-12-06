@@ -6,6 +6,7 @@ import LargeCitySummary from "../../../components/ranking/LargeCitySummary";
 import AdSense from "../../../components/AdSense";
 import RankingJsonLd from "../../../components/RankingJsonLd";
 import RankingEditorial from "../../../components/ranking/RankingEditorial";
+import RankingCommentary from "../../../components/ranking/RankingCommentary";
 import DataAsOf from "../../../components/DataAsOf";
 import JsonLd from "../../../components/JsonLd";
 import CompareCTA from "../../../components/CompareCTA";
@@ -335,6 +336,8 @@ export default function LargeCitiesRankingPage() {
         </Link>
         で確認できます。
       </p>
+          <RankingCommentary slug="large-cities" />
+
     </main>
   );
 }

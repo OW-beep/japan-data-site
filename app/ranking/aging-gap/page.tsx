@@ -5,6 +5,7 @@ import MetricBox from "../../../components/MetricBox";
 import AdSense from "../../../components/AdSense";
 import DataAsOf from "../../../components/DataAsOf";
 import RankingEditorial from "../../../components/ranking/RankingEditorial";
+import RankingCommentary from "../../../components/ranking/RankingCommentary";
 import JsonLd from "../../../components/JsonLd";
 import CompareCTA from "../../../components/CompareCTA";
 import { dataSources } from "../../../lib/dataSources";
@@ -166,6 +167,8 @@ export default function AgingGapRankingPage() {
       />
 
       <CompareCTA />
+          <RankingCommentary slug="aging-gap" />
+
     </main>
   );
 }

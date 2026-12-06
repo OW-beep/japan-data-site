@@ -11,6 +11,7 @@ import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ClusterLinks from "@/components/ClusterLinks";
 import RankingEditorial from "@/components/ranking/RankingEditorial";
+import RankingCommentary from "@/components/ranking/RankingCommentary";
 import { isDesignatedCity } from "@/lib/designatedCities";
 import { getMunicipalitiesPop, isShi, shortName, changePct, type CityWithPop } from "@/lib/cityPopulation";
 
@@ -173,6 +174,8 @@ export default function MidCitiesPage() {
 
       <ClusterLinks current="/ranking/mid-cities" />
       <CompareCTA />
+          <RankingCommentary slug="mid-cities" />
+
     </main>
   );
 }

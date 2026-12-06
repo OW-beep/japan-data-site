@@ -5,6 +5,7 @@ import MetricBox from "../../../components/MetricBox";
 import AdSense from "../../../components/AdSense";
 import DataAsOf from "../../../components/DataAsOf";
 import RankingEditorial from "../../../components/ranking/RankingEditorial";
+import RankingCommentary from "../../../components/ranking/RankingCommentary";
 import JsonLd from "../../../components/JsonLd";
 import CompareCTA from "../../../components/CompareCTA";
 import RakutenGifts from "../../../components/RakutenGifts";
@@ -207,6 +208,8 @@ export default function IcyRoadAccidentRankingPage() {
       />
 
       <CompareCTA />
+          <RankingCommentary slug="icy-road-accident" />
+
     </main>
   );
 }
