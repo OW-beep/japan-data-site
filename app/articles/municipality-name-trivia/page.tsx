@@ -10,8 +10,11 @@ export const metadata = {
   // GSC実績(2026-11-22分析): 3,152表示・7.88位でCTR 0.63%と極端に低い。
   // タイトルに具体的な市名(答えの実例)を入れ、説明文も「一覧化」を明記して検索意図に合わせた
   title: "生き物の漢字がつく市は61｜熊本市・鹿児島市など動物の名前がつく市区町村一覧",
+  // 2026-12-08 CTR改善: GSC6か月で3,336表示・CTR 0.66%・7.8位と順位の割にクリックが弱いため、
+  // 説明文を「実数先出し」に書き換えた(61自治体・市は34・最多の漢字は鹿で13・人口最大は練馬区)。
+  // 数値は本文の動的集計(下の withAnimal 等)と一致させている
   description:
-    "動物の名前がつく市は？全国1,740市区町村の名前を1文字ずつ調べ、動物・魚の漢字が入る市名61を一覧化しました。熊本市(熊)・鹿児島市(鹿)・鳥取市(鳥)・熊谷市(熊)など実例つき。日本一長い地名は「つくばみらい市」の7文字。地名という切り口から見えてくる、自治体のちょっとした物語を集めました。",
+    "動物の漢字が入る自治体は全国1,741のうち61(市だけでは34市)。いちばん多い漢字は「鹿」の13自治体、人口最大は「馬」の練馬区(75.3万人)です。熊本市(熊)・鹿児島市(鹿)・鳥取市(鳥)など全61自治体を一覧化。日本一長い地名は7文字で、つくばみらい市など3市が並びます。",
 };
 
 function cityName(fullName: string) {
@@ -48,10 +51,18 @@ export default function Page() {
 
   const top10Animal = withAnimal.slice(0, 10);
 
+  // 要点ボックス用: 最も多い動物の漢字と、その数(実データから数える)
+  const kanjiCount = new Map<string, number>();
+  for (const x of withAnimal) {
+    for (const ch of x.hits) kanjiCount.set(ch, (kanjiCount.get(ch) ?? 0) + 1);
+  }
+  const topKanji = [...kanjiCount.entries()].sort((a, b) => b[1] - a[1])[0];
+  const longestNames = byLength.filter((x) => x.name.length === longest[0].name.length);
+
   const faq = [
     {
       q: "動物の漢字が入った自治体はいくつありますか？",
-      a: `全国1,740市区町村のうち、${withAnimal.length}の自治体名に動物を表す漢字が含まれていました。最も人口が多いのは${withAnimal[0].name}(${withAnimal[0].c.population.toLocaleString()}人)です。`,
+      a: `全国${cities.length.toLocaleString()}市区町村のうち、${withAnimal.length}の自治体名に動物を表す漢字が含まれていました。最も人口が多いのは${withAnimal[0].name}(${withAnimal[0].c.population.toLocaleString()}人)です。`,
     },
     {
       q: "日本一長い地名の自治体はどこですか？",
@@ -69,54 +80,57 @@ export default function Page() {
   return (
     <ArticleLayout
       title="動物の名前を持つ自治体、日本一長い地名の街｜地名で見る日本の自治体"
-      summary={`全国1,740市区町村の名前を1文字ずつ調べると、動物の漢字が入った自治体が${withAnimal.length}見つかりました。日本一長い地名は「${longest[0].name}」(${longest[0].name.length}文字)。地名という切り口から、自治体のちょっとした物語を集めました。`}
+      summary={`全国${cities.length.toLocaleString()}市区町村の名前を1文字ずつ調べると、動物の漢字が入った自治体が${withAnimal.length}見つかりました。日本一長い地名は「${longest[0].name}」(${longest[0].name.length}文字)。地名という切り口から、自治体のちょっとした物語を集めました。`}
       heroLabel="動物の名前を持つ自治体"
       heroValue={`${withAnimal.length}自治体`}
       rankingLink="/ranking/area"
       path="/articles/municipality-name-trivia"
       tags={["geography"]}
       publishedAt="2026-09-26"
+      updatedAt="2026-12-08"
       top3={top10Animal.slice(0, 3).map((x, i) => ({
         rank: i + 1,
         name: x.c.name,
         value: x.hits.join("・"),
       }))}
     >
-      <div style={box}>
-        <p style={lead}>
-          自治体のランキングというと、人口や財政力といった数字の
-          話ばかりになりがちですが、たまには少し違う切り口も。
-          全国1,740市区町村の「名前」そのものを1文字ずつ調べて
-          みたところ、いくつか面白い発見がありました。
+      <div style={keyBox}>
+        <h2 style={{ marginTop: 0 }}>この記事で分かること（要点）</h2>
+        <ul style={ul}>
+          <li>
+            動物・生き物の漢字が入る自治体は<strong>{withAnimal.length}自治体</strong>で、
+            「市」だけに絞ると<strong>{withAnimalShi.length}市</strong>。
+            いちばん多い漢字は<strong>「{topKanji[0]}」の{topKanji[1]}自治体</strong>でした
+          </li>
+          <li>
+            人口が最も多いのは<strong>{withAnimal[0].name}（{withAnimal[0].hits.join("・")}）</strong>で
+            {withAnimal[0].c.population.toLocaleString()}人。
+            {withAnimalShi[0].name}（{withAnimalShi[0].c.population.toLocaleString()}人）、
+            {withAnimalShi[1].name}（{withAnimalShi[1].c.population.toLocaleString()}人）が続きます
+          </li>
+          <li>
+            日本一長い地名は<strong>{longest[0].name.length}文字</strong>で、
+            {longestNames.map((x) => x.name).join("・")}の{longestNames.length}市が並びます。
+            逆に{cities.length.toLocaleString()}自治体の中に、1文字だけの地名はありませんでした
+          </li>
+        </ul>
+        <p style={{ marginBottom: 0 }}>
+          名前ではなく数字で自治体を見たい方は、
+          <Link prefetch={false} href="/ranking/population" style={link}>人口ランキング</Link>
+          ・
+          <Link prefetch={false} href="/ranking/area" style={link}>面積ランキング</Link>
+          ・
+          <Link prefetch={false} href="/ranking/density" style={link}>人口密度ランキング</Link>
+          もあわせてどうぞ。
         </p>
       </div>
 
       <div style={box}>
-        <h2>この記事の答え(要点)</h2>
-        <ul style={ul}>
-          <li>
-            動物・生き物の漢字がつく<strong>市は{withAnimalShi.length}市</strong>
-            (市区町村全体では{withAnimal.length})。人口の多い順では、
-            {withAnimalShi
-              .slice(0, 5)
-              .map((x) => `${x.name}(${x.hits.join("・")})`)
-              .join("、")}
-            などが代表例です
-          </li>
-          <li>
-            日本一長い地名は<strong>{longest[0].name}({longest[0].name.length}文字)</strong>。
-            日本一短い地名は{shortest[0].name.length}文字で、{shortestNames.length}の自治体が該当します
-          </li>
-          <li>
-            「同じ名前の自治体」を探している場合は、25組・57市町村をまとめた
-            <Link prefetch={false} href="/articles/duplicate-municipality-names" style={link}>
-              同じ名前の自治体は25組・57市町村
-            </Link>
-            の記事をご覧ください
-          </li>
-        </ul>
-        <p>
-          以下、動物の名前がつく市の一覧(人口順)と、長い・短い地名を詳しく紹介します。
+        <p style={lead}>
+          自治体のランキングというと、人口や財政力といった数字の
+          話ばかりになりがちですが、たまには少し違う切り口も。
+          全国{cities.length.toLocaleString()}市区町村の「名前」そのものを1文字ずつ調べて
+          みたところ、いくつか面白い発見がありました。
         </p>
       </div>
 
@@ -260,6 +274,25 @@ export default function Page() {
           </Link>
         </p>
 
+        <p>
+          関連ランキング：
+          <Link prefetch={false} href="/ranking/population" style={link}>
+            人口ランキング
+          </Link>
+          {" ｜ "}
+          <Link prefetch={false} href="/ranking/area" style={link}>
+            面積ランキング
+          </Link>
+          {" ｜ "}
+          <Link prefetch={false} href="/ranking/density" style={link}>
+            人口密度ランキング
+          </Link>
+          {" ｜ "}
+          <Link prefetch={false} href="/ranking/smallest-cities" style={link}>
+            人口が少ない市ランキング
+          </Link>
+        </p>
+
         <p
           style={{
             fontSize: 13,
@@ -281,6 +314,15 @@ const box: React.CSSProperties = {
   borderRadius: 12,
   border: "1px solid #e5e7eb",
   marginBottom: 20,
+};
+
+const keyBox: React.CSSProperties = {
+  background: "#eff6ff",
+  padding: 16,
+  borderRadius: 12,
+  border: "1px solid #bfdbfe",
+  marginBottom: 20,
+  lineHeight: 1.9,
 };
 
 const lead: React.CSSProperties = {
