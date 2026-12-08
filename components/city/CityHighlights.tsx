@@ -43,6 +43,15 @@ const AVG_DENSITY = Math.round(
     DENSITY_LIST.length
 );
 
+// 全国平均比を%表記にする。小さい割合が四捨五入で「約0%」にならないよう、
+// 桁に応じて小数で表示する(例: 0.24% → 「約0.24%」)。
+const formatPopPct = (ratio: number) => {
+  const pct = ratio * 100;
+  if (pct >= 10) return `約${Math.round(pct)}%`;
+  if (pct >= 1) return `約${pct.toFixed(1)}%`;
+  return `約${pct.toFixed(2)}%`;
+};
+
 export default function CityHighlights({
   city,
   ranking,
@@ -86,13 +95,13 @@ export default function CityHighlights({
   } else if (popRatio >= 0.3) {
 
     comments.push(
-      `人口規模は全国平均より小さい自治体です（全国平均の約${Math.round(popRatio * 100)}%）。`
+      `人口規模は全国平均より小さい自治体です（全国平均の約${formatPopPct(popRatio)}）。`
     );
 
   } else {
 
     comments.push(
-      `人口規模は全国平均よりかなり小さい自治体です（全国平均の約${Math.round(popRatio * 100)}%）。`
+      `人口規模は全国平均よりかなり小さい自治体です（全国平均の約${formatPopPct(popRatio)}）。`
     );
 
   }

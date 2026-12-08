@@ -28,13 +28,23 @@ export default function Page() {
     ranking.reduce((s, c) => s + (c.populationDensity ?? 0), 0) /
     ranking.length;
 
+  // 全国の人口密度(人口加重)。総人口÷総面積で計算する。
+  // 各自治体の密度の単純平均(average)とは大きく異なる。
+  const nationalDensity =
+    ranking.reduce((s, c) => s + c.population, 0) /
+    ranking.reduce((s, c) => s + (c.area ?? 0), 0);
+
   const tokyo23InTop15 = top15.filter((c) =>
     c.name.startsWith("東京都")
   ).length;
 
+  // 倍率は、丸めた表示値ではなく人口÷面積の正確な密度で計算する
+  // (最も低い自治体は密度が1人/km²台で、整数に丸めると倍率が大きくずれるため)
+  const exactDensity = (c: (typeof ranking)[number]) =>
+    c.area != null && c.area > 0 ? c.population / c.area : 0;
+
   const gap = Math.round(
-    (top15[0].populationDensity ?? 0) /
-      (bottom10[0].populationDensity ?? 1)
+    exactDensity(top15[0]) / exactDensity(bottom10[0])
   );
 
   const funabashi = getMunicipalities2025().find((c) =>
@@ -48,8 +58,8 @@ export default function Page() {
     <ArticleLayout
       title="人口密度ランキング分析：なぜ東京都特別区が上位を独占するのか"
       summary="人口密度ランキングの上位15自治体のうち、実に大半を東京都の特別区が占めています。国土交通省の都市政策の議論もふまえて、その理由を掘り下げます。"
-      heroLabel="全国平均人口密度"
-      heroValue={`${Math.round(average).toLocaleString()}人/km²`}
+      heroLabel="全国の人口密度(総人口÷総面積)"
+      heroValue={`${Math.round(nationalDensity).toLocaleString()}人/km²`}
       path="/articles/density-analysis"
       rankingLink="/ranking/density"
       tags={["population"]}
@@ -94,7 +104,7 @@ export default function Page() {
           {top15[0].populationDensity?.toLocaleString()}
           人と、人口密度が最も低い{bottom10[0].name}
           (
-          {bottom10[0].populationDensity}
+          {exactDensity(bottom10[0]).toFixed(2)}
           人/km²)の実に約{gap.toLocaleString()}
           倍に達します。同じ「市区町村」というくくりの中に、
           これほどの差が存在しているのです。
@@ -211,6 +221,18 @@ export default function Page() {
           上位に並びやすい一因にもなっています。もし政令指定都市の
           区も同じ基準で計算に含めた場合、大阪市や名古屋市の
           中心区も上位に食い込んでくる可能性があります。
+        </p>
+
+        <p>
+          もう1つ、「全国平均」の取り方にも注意が必要です。
+          本記事の冒頭で示した全国の人口密度
+          {Math.round(nationalDensity).toLocaleString()}人/km²は、
+          全国の総人口を総面積で割った値(人口加重)です。
+          一方、各自治体の人口密度を単純に平均すると
+          約{Math.round(average).toLocaleString()}人/km²に
+          なりますが、これは人口の少ない山村も大都市も
+          同じ重みで数えた値で、実際に多くの人が暮らす
+          環境の密度とは大きく異なります。
         </p>
 
         <BookRecommendation books={[BOOKS.toshiWoTatamu]} />

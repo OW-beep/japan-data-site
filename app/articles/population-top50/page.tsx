@@ -83,7 +83,7 @@ export default function Page() {
     },
     {
       q: "人口が多いのに高齢化率が高い自治体はありますか？",
-      a: `あります。人口TOP50の中で高齢化率が最も高いのは${highAgingInTop50[0].name}(人口${highAgingInTop50[0].population.toLocaleString()}人、高齢化率${highAgingInTop50[0].agingRate.toFixed(1)}%)です。かつて工業都市として栄えた大都市ほど、この傾向が強く出ています。`,
+      a: `あります。人口TOP50の中で高齢化率が最も高いのは${highAgingInTop50[0].name}(人口${highAgingInTop50[0].population.toLocaleString()}人、高齢化率${highAgingInTop50[0].agingRate.toFixed(1)}%)です。大都市でも、若年層の流出や長寿化の影響で高齢化が進んでいる都市は少なくありません。`,
     },
   ];
 
@@ -168,9 +168,10 @@ export default function Page() {
           一方でTOP50自治体数は、全
           {municipalities.length.toLocaleString()}
           自治体の約{top50CountShare.toFixed(1)}
-          %に過ぎません。自治体数では2%に満たない
-          グループに、人口の3割近くが集中している
-          ことになります。
+          %に過ぎません。自治体数では約
+          {top50CountShare.toFixed(1)}%のグループに、
+          人口の{top50Share.toFixed(1)}%(3割半ば)が
+          集中していることになります。
         </p>
 
         <p>
@@ -304,12 +305,11 @@ export default function Page() {
           高齢化率で見ても意外な結果が出ます。人口TOP50の
           中で高齢化率が最も高いのは{highAgingInTop50[0].name}
           (高齢化率{highAgingInTop50[0].agingRate.toFixed(1)}%)
-          で、これは地方の過疎地域とほぼ同水準です。かつて
-          炭鉱・製鉄などの重工業で急速に人口が増えた都市
-          ほど、当時流入した世代がそのまま高齢化し、
-          高齢化率を押し上げる傾向があります。「人口が
-          多い都市は若い」という直感は、必ずしも正しく
-          ありません。
+          で、2位の{highAgingInTop50[1].name}などとともに
+          30%を超えています。大都市でも、若年層がより
+          大きな都市圏へ流出したり、長寿化が進んだりすると
+          高齢化率は上がります。「人口が多い都市は若い」
+          という直感は、必ずしも正しくありません。
         </p>
 
         <RankingBarChart

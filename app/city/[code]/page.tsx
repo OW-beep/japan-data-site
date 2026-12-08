@@ -23,6 +23,7 @@ import CityHighlights from "@/components/city/CityHighlights";
 import CityRanking from "@/components/city/CityRanking";
 import NearbyCities from "@/components/city/NearbyCities";
 import CityCompare from "@/components/city/CityCompare";
+import CityNextSteps from "@/components/city/CityNextSteps";
 import RelatedRankings from "@/components/city/RelatedRankings";
 import CityNarrative from "@/components/city/CityNarrative";
 import CityProfileAnalysis from "@/components/city/CityProfileAnalysis";
@@ -256,6 +257,9 @@ export default async function Page({
         summary={ranking?.summary}
         similarCities={similarPopulationCities}
       />
+
+      {/* 読んだ後の「次の一歩」導線(比較・ランキング・県内一覧・レポート)。v35で追加 */}
+      <CityNextSteps code={city.code} cityName={cityName} pref={pref} />
 
       <RelatedRankings
         prefecture={pref}

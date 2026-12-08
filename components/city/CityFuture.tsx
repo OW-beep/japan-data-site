@@ -184,7 +184,7 @@ export default function CityFuture({
 
       <p style={cap}>
         この推計は、令和2(2020)年の国勢調査を基準に、{FUTURE_META.assumption}の仮定でつくった「将来の見通し」で、
-        確定した未来ではありません。出典:
+        確定した未来ではありません。なお、上の表の2020年の高齢化率・子ども割合は、推計の基礎となった公表値(年齢不詳分を按分した値)のため、本ページの他の箇所に表示している国勢調査の実績値とわずかに異なる場合があります。出典:
         <a href={FUTURE_META.url} target="_blank" rel="noopener noreferrer" style={link}>
           国立社会保障・人口問題研究所「日本の地域別将来推計人口(令和5(2023)年推計)」(外部サイト)
         </a>

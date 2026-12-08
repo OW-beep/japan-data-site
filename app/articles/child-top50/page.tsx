@@ -89,7 +89,7 @@ export default function Page() {
   return (
     <ArticleLayout
       title="子ども人口ランキングTOP50分析"
-      summary="子ども比率(15歳未満人口の割合)が高い自治体を分析しました。TOP50のうち、実に3分の1近くを沖縄県の市町村が占めています。"
+      summary={`子ども比率(15歳未満人口の割合)が高い自治体を分析しました。TOP50のうち、実に4割以上(${okinawaCount}自治体)を沖縄県の市町村が占めています。`}
       heroLabel="TOP50平均子ども比率"
       heroValue={`${average.toFixed(1)}%`}
       rankingLink="/ranking/child"
@@ -194,7 +194,7 @@ export default function Page() {
 
         <p>
           一方で、離島の小規模自治体(鹿児島県三島村・十島村、
-          東京都御蔵島村、沖縄県渡嘉敷村・座間味村など)も
+          東京都御蔵島村、沖縄県渡嘉敷村など)も
           上位に名を連ねています。これらは人口自体が数百人と
           非常に少ないため、少数の子育て世帯が転入するだけで
           比率が大きく変動しやすいという特徴があります。

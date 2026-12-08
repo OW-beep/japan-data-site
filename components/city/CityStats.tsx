@@ -13,6 +13,8 @@ type Props = {
 function financeComment(index: number | null | undefined) {
   if (index == null) return "-";
 
+  // 財政力指数の全国平均は約0.49・中央値は約0.44(指数のある団体)。
+  // 帯域ラベルはこの実態に合わせる(0.7〜0.9を「全国平均」とは呼ばない)。
   if (index >= 1.0) {
     return "★★★★★ 自立財政";
   }
@@ -22,14 +24,14 @@ function financeComment(index: number | null | undefined) {
   }
 
   if (index >= 0.7) {
-    return "★★★☆☆ 全国平均";
+    return "★★★☆☆ 全国平均を上回る";
   }
 
   if (index >= 0.5) {
-    return "★★☆☆☆ やや弱い";
+    return "★★☆☆☆ 全国平均並み";
   }
 
-  return "★☆☆☆☆ 地方交付税依存";
+  return "★☆☆☆☆ 全国平均を下回る";
 }
 
 export default function CityStats({ city }: Props) {

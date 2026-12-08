@@ -390,10 +390,18 @@ const PARA: Record<TypeKey, ParaBuilder> = {
       v === 0
         ? `${s}は、人口が増えている側の大都市です。${chgClause(x)}。増加の中心は、${socialClause(x)}という社会増にあり、20代の転入超過は${x.young != null ? `${sgnN(x.young)}人` : "プラス"}${x.young != null && x.young >= 1000 ? "と大きく" : ""}、進学・就職の世代を引きつける力が人口の伸びを支えていると読めます。`
         : `${s}の人口は${n(x.pop)}人で、${chgClause(x)}。${x.natural != null && x.natural < 0 ? `出生${n(x.births ?? 0)}人・死亡${n(x.deaths ?? 0)}人と自然減が続く中での増加であり、` : ""}${socialClause(x)}が増加を生んでいます。20代の転入超過は${x.young != null ? `${sgnN(x.young)}人` : "プラス"}で、若い世代に選ばれていることが数字に表れています。`;
+    // 「若い側」と言えるのは、高齢化率が全国未満かつ子ども割合が全国以上の
+    // ときだけにする(例: 大阪市は高齢化率こそ全国未満だが子ども割合9.5%が
+    // 全国10.8%を下回るため、無条件に「若さが表れている」とは書かない)。
+    const youngSide = x.elderlyRate < x.elderlyNat && x.childRate >= x.childNat;
     const p2 =
       v === 0
-        ? `年齢構成にも若さが表れていて、${ageClause(x)}です。若い世代の流入が続くことで、年齢構成の若さが保たれている形と読めます。${sent(incomeClause(x))}人口が増える局面では、保育や学校、住宅の供給が増加に追いつくかが焦点になります。`
-        : `${ageClause(x)}と、年齢構成は全国より若い側にあります。単身世帯率は${x.ind.single ? `${f1(x.ind.single.v)}%` : "一定の水準"}で、若い単身・少人数世帯の受け皿になっている面もあります。${sent(finClause(x))}増えた人口を定着させられるかが、次の焦点です。`;
+        ? youngSide
+          ? `年齢構成にも若さが表れていて、${ageClause(x)}です。若い世代の流入が続くことで、年齢構成の若さが保たれている形と読めます。${sent(incomeClause(x))}人口が増える局面では、保育や学校、住宅の供給が増加に追いつくかが焦点になります。`
+          : `年齢構成は、${ageClause(x)}です。${sent(incomeClause(x))}人口が増える局面では、保育や学校、住宅の供給が増加に追いつくかが焦点になります。`
+        : youngSide
+          ? `${ageClause(x)}と、年齢構成は全国より若い側にあります。単身世帯率は${x.ind.single ? `${f1(x.ind.single.v)}%` : "一定の水準"}で、若い単身・少人数世帯の受け皿になっている面もあります。${sent(finClause(x))}増えた人口を定着させられるかが、次の焦点です。`
+          : `${ageClause(x)}です。単身世帯率は${x.ind.single ? `${f1(x.ind.single.v)}%` : "一定の水準"}で、単身・少人数世帯の受け皿になっている面もあります。${sent(finClause(x))}増えた人口を定着させられるかが、次の焦点です。`;
     return [p1, p2];
   },
 

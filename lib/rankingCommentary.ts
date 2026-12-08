@@ -578,6 +578,46 @@ const BASE_COMMENTARY: Record<string, CommentaryConfig> = {
     ],
   },
 
+  "smallest-cities": {
+    metricName: "人口",
+    unit: "人",
+    digits: 0,
+    direction: "low",
+    scope: "全国の市（町村・特別区を除く）",
+    hideSizeAnalysis: true,
+    // ページ本体(/ranking/smallest-cities)と同じ基準: 令和7年国勢調査の人口で「市」だけを対象にする
+    rows: () => {
+      const { rows } = getMunicipalitiesPop();
+      return rows
+        .filter((c) => isShi(c.name))
+        .map((c) => ({ name: c.name, population: c.population, value: c.population }));
+    },
+    facts: (rows) => {
+      const under50k = rows.filter((r) => r.value < 50_000);
+      const under10k = rows.filter((r) => r.value < 10_000);
+      const total = rows.reduce((s, r) => s + r.value, 0);
+      const smallest50 = [...rows].sort((a, b) => a.value - b.value).slice(0, 50);
+      const smallest50Sum = smallest50.reduce((s, r) => s + r.value, 0);
+      return [
+        `人口5万人未満の市は${under50k.length}市で、全${rows.length}市の約${pct(under50k.length, rows.length).toFixed(0)}%を占めます。人口1万人未満の市も${under10k.length}市あります。`,
+        `人口が少ない下位50市の人口を合計しても約${Math.round(smallest50Sum / 10_000)}万人で、全市の人口の約${pct(smallest50Sum, total).toFixed(1)}%にとどまります。人口は大きな市に集まっていることが、少ない側からも見えてきます。`,
+      ];
+    },
+    reading: [
+      "市の要件は地方自治法で「人口5万人以上」とされていますが、合併の特例などで生まれた市もあり、実際には5万人に満たない市が約4割あります。「市」という区分と、実際の人口規模は一致しません。",
+      "人口が少ない市には、北海道の旧産炭地のように、かつて産業で栄えた後に人口が減った市や、離島・山間部の市が並びます。ただし、人口の少なさは、その市の暮らしやすさや財政の評価ではありません。住民と行政の距離が近いという面もあります。",
+      "このランキングは「市」だけが対象です。町村まで含めると、人口がより少ない自治体が多数あります。全自治体での順位は、人口が少ない自治体ランキングで確認できます。",
+      "人口は国勢調査に基づく数字で、住民票ベースの人口とは一致しません。順位は調査時点の居住実態を反映しています。",
+    ],
+    relatedArticles: ["city-town-village-population", "city-population-tiers", "population-change-2025"],
+    relatedRankings: [
+      { href: "/ranking/decrease", label: "人口が少ない自治体ランキング" },
+      { href: "/ranking/population", label: "人口ランキング" },
+      { href: "/ranking/mid-cities", label: "人口30万人以上の都市ランキング" },
+      { href: "/ranking/large-cities", label: "人口50万人以上の都市ランキング" },
+    ],
+  },
+
   "furusato-nozei": {
     metricName: "ふるさと納税受入額",
     unit: "億円",

@@ -10,6 +10,7 @@ import CompareCTA from "@/components/CompareCTA";
 import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ClusterLinks from "@/components/ClusterLinks";
+import RankingCommentary from "@/components/ranking/RankingCommentary";
 import { getMunicipalitiesPop, isShi, shortName, changePct } from "@/lib/cityPopulation";
 
 const LIMIT = 50;
@@ -150,6 +151,8 @@ export default function SmallestCitiesPage() {
           })),
         }}
       />
+
+      <RankingCommentary slug="smallest-cities" />
 
       <ClusterLinks current="/ranking/smallest-cities" />
       <CompareCTA />

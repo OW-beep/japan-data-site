@@ -1,18 +1,18 @@
 import Link from "next/link";
-import { getMunicipalities } from "@/lib/municipalities";
+import { getMunicipalities2025 } from "@/lib/city2025"; // 人口・年齢は令和7年国勢調査(確定値)。/ranking/aging-gap と同じ基準
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
 
 
 export const metadata = {
   alternates: { canonical: "/articles/aging-gap" },
-  title: "少子高齢化ギャップ分析｜最大62.9ポイント差",
+  title: "少子高齢化ギャップ分析｜最大66.6ポイント差",
   description:
-    "高齢化率から子ども人口割合を引いた「少子高齢化ギャップ」を全国の自治体で比較。群馬県南牧村が62.9ポイント差で全国最大の一方、全国でわずか6自治体だけが子どもの割合が高齢者の割合を上回る「逆転」を維持しています。",
+    "高齢化率から子ども人口割合を引いた「少子高齢化ギャップ」を全国の自治体で比較。群馬県南牧村が66.6ポイント差で全国最大の一方、令和7年国勢調査では、子どもの割合が高齢者の割合を上回る自治体はなくなりました。",
 };
 
 export default function Page() {
-  const base = getMunicipalities()
+  const base = getMunicipalities2025()
     .filter(
       (c) =>
         c.elderlyPopulation != null &&
@@ -20,8 +20,8 @@ export default function Page() {
         c.population > 0
     )
     .map((c) => {
-      const childRatio = (c.childPopulation / c.population) * 100;
-      const agingRate = (c.elderlyPopulation / c.population) * 100;
+      const childRatio = (c.childPopulation! / c.population) * 100;
+      const agingRate = (c.elderlyPopulation! / c.population) * 100;
       return {
         ...c,
         childRatio,
@@ -41,6 +41,17 @@ export default function Page() {
   const avgChild = base.reduce((s, c) => s + c.childRatio, 0) / base.length;
   const reversedCount = base.filter((c) => c.gap < 0).length;
 
+  // 人口加重の全国値(全自治体の人口を合算して計算)
+  const totalPopulation = base.reduce((s, c) => s + c.population, 0);
+  const wAvgAging =
+    (base.reduce((s, c) => s + (c.elderlyPopulation ?? 0), 0) /
+      totalPopulation) *
+    100;
+  const wAvgChild =
+    (base.reduce((s, c) => s + (c.childPopulation ?? 0), 0) /
+      totalPopulation) *
+    100;
+
   const okinawaInReversal = reversal15.filter((c) =>
     c.name.startsWith("沖縄県")
   ).length;
@@ -51,10 +62,10 @@ export default function Page() {
 
   return (
     <ArticleLayout
-      title="少子高齢化ギャップ分析：高齢化率が子ども人口割合を上回る差が最大62.9ポイントの自治体"
+      title="少子高齢化ギャップ分析：高齢化率が子ども人口割合を上回る差が最大66.6ポイントの自治体"
       summary={`高齢化率から子ども人口割合を引いた「少子高齢化ギャップ」で見ると、全国トップは群馬県南牧村(${top15[0].gap.toFixed(
         1
-      )}ポイント差)。一方、全国${base.length.toLocaleString()}自治体のうち、子どもの割合が高齢者の割合を上回っているのはわずか${reversedCount}自治体だけです。`}
+      )}ポイント差)。一方、全国${base.length.toLocaleString()}自治体のうち、子どもの割合が高齢者の割合を上回っている自治体は、令和7年国勢調査では1つもありませんでした。`}
       heroLabel="ギャップ全国1位"
       heroValue={`${top15[0].name} ${top15[0].gap.toFixed(1)}pt差`}
       path="/articles/aging-gap"
@@ -86,12 +97,17 @@ export default function Page() {
           今回は、高齢化率(65歳以上人口の割合)から子ども人口割合
           (0〜14歳人口の割合)を差し引いた「少子高齢化ギャップ」
           という指標を使い、高齢化と少子化がどれだけ極端に
-          同時進行しているかを比較しました。全国平均では
+          同時進行しているかを比較しました(数値は
+          令和7年国勢調査)。自治体を単純平均すると
           高齢化率が{avgAging.toFixed(1)}%、子ども人口割合が
           {avgChild.toFixed(1)}%で、その差(ギャップ)は
-          平均{avgGap.toFixed(1)}ポイントです。この平均を
+          平均{avgGap.toFixed(1)}ポイントです。ただし
+          単純平均は、小さな村と大都市を同列に数えた値です。
+          人口で加重した全国値では、高齢化率が
+          {wAvgAging.toFixed(1)}%、子ども人口割合が
+          {wAvgChild.toFixed(1)}%となります。この平均を
           はるかに超える自治体と、逆にギャップがほとんど無い
-          (あるいは子どもの方が多い)自治体、両方の顔ぶれから
+          自治体、両方の顔ぶれから
           日本の地域格差を読み解きます。
         </p>
       </div>
@@ -114,7 +130,11 @@ export default function Page() {
           しかなく、その差は{top15[0].gap.toFixed(1)}
           ポイントに達します。人口{top15[0].population.toLocaleString()}
           人の小さな村ですが、住民のおよそ3人に2人が65歳以上、
-          子どもは50人に1人程度という計算です。
+          子どもは約
+          {Math.round(
+            top15[0].population / (top15[0].childPopulation ?? 1)
+          )}
+          人に1人という計算です。
         </p>
       </div>
 
@@ -135,72 +155,75 @@ export default function Page() {
 
         <p>
           特に注目したいのは、TOP15のうち{fukushimaInTop15}
-          自治体を占める福島県の飯舘村・金山町・昭和村です。
-          これらは東日本大震災による長期避難の影響を受けた
+          自治体を占める福島県の飯舘村・金山町・三島町です。
+          飯舘村は東日本大震災による長期避難の影響を受けた
           地域で、避難指示解除後に帰還した住民の多くが
           高齢者であるため、他の山村とは異なる特殊な事情で
-          ギャップが拡大しています。社会増減率分析の記事で
-          取り上げた「転入超過1位」の自治体とも重なる地域が
-          多く、震災からの復興と人口構成の変化が今も続いて
-          いることがうかがえます。
+          ギャップが拡大しています。金山町・三島町は
+          会津地方の山村で、長期的な若年層の流出が
+          続いてきた地域です。
         </p>
       </div>
 
       <div style={box}>
-        <h2>逆に「子どもの方が多い」自治体はどこか</h2>
+        <h2>「子どもの方が多い」自治体は、もうない</h2>
 
         <RankingBarChart
           items={reversal15.map((c) => ({
             name: c.name,
-            value: -c.gap,
-            displayValue: `${(-c.gap).toFixed(1)}pt`,
+            value: c.gap,
+            displayValue: `${c.gap.toFixed(1)}pt`,
           }))}
           barColor="#059669"
         />
 
         <p style={{ marginTop: 16, color: "#4b5563" }}>
           上のグラフは、ギャップが最も小さい(高齢化率と子ども
-          人口割合がほぼ拮抗している、あるいは子どもの方が
-          多い)15自治体を、差が大きい順に並べたものです。
-          全国{base.length.toLocaleString()}自治体のうち、
-          子ども人口割合が高齢化率を上回る「逆転」を起こして
-          いるのは、わずか{reversedCount}自治体のみでした。
+          人口割合がほぼ拮抗している)15自治体を、差が小さい
+          順に並べたものです。令和2年国勢調査では、全国で
+          6自治体だけ、子ども人口割合が高齢化率を上回る
+          「逆転」が起きていました。しかし令和7年国勢調査では、
+          全国{base.length.toLocaleString()}自治体のうち
+          逆転している自治体は1つもなくなりました。最も差が
+          小さい{reversal15[0].name}でも、高齢化率
+          {reversal15[0].agingRate.toFixed(1)}%に対し
+          子ども人口割合{reversal15[0].childRatio.toFixed(1)}%と、
+          わずかに高齢者の割合が上回っています。
         </p>
       </div>
 
       <div style={box}>
-        <h2>逆転自治体の3つのパターン</h2>
+        <h2>ギャップが小さい自治体の3つのパターン</h2>
 
         <p>
-          最も逆転幅が大きいのは福岡県新宮町
+          最もギャップが小さいのは{reversal15[0].name}
           (子ども{reversal15[0].childRatio.toFixed(1)}% ／
           高齢者{reversal15[0].agingRate.toFixed(1)}%)です。
-          福岡市に隣接するベッドタウンで、大規模な宅地開発に
-          よって子育て世代の転入が続いていることが背景に
-          あります。同様に愛知県長久手市(トヨタ自動車の
-          企業城下町に近い名古屋市近郊のニュータウン)、
-          埼玉県戸田市・滋賀県栗東市(いずれも大都市圏への
-          通勤圏)も、宅地開発による若い子育て世代の流入が
-          子ども人口割合を押し上げているパターンです。
+          千代田区・港区も上位に入っており、都心部では
+          子育て世代の居住が増え、年齢構成が若く保たれて
+          いることが背景にあるとみられます。
         </p>
 
         <p>
-          2つ目のパターンは沖縄県です。逆転15自治体のうち
-          {okinawaInReversal}
-          自治体を南風原町・豊見城市・与那原町・渡嘉敷村・
-          中城村・宜野湾市など沖縄県の自治体が占めています。
+          2つ目のパターンは、大都市近郊のベッドタウン・
+          ニュータウンです。愛知県長久手市、福岡県新宮町・
+          粕屋町、三重県朝日町、茨城県つくば市など、
+          宅地開発によって子育て世代の転入が続いている
+          自治体が並びます。
+        </p>
+
+        <p>
+          3つ目は沖縄県と離島です。ギャップの小さい
+          15自治体のうち{okinawaInReversal}自治体を
+          南風原町・中城村・豊見城市・八重瀬町など
+          沖縄県の自治体が占めています。
           出生率ランキング分析の記事で見たとおり、沖縄県は
           全国で最も出生率が高い県であり、子育て世代の
-          割合も相対的に高く保たれています。
-        </p>
-
-        <p>
-          3つ目は東京都御蔵島村・小笠原村という、人口数百人〜
-          数千人規模の離島です。人口自体が非常に少ないため、
+          割合も相対的に高く保たれています。また、
+          鹿児島県三島村・東京都小笠原村という小規模な
+          離島も入っており、人口自体が非常に少ないため、
           数世帯の子育て世帯の転出入だけで割合が大きく
           変動しやすいという統計上の特性も影響しています。
-          離島特有の家族構成(漁業・農業を営む世帯が比較的
-          多く残っていること)も背景にあると考えられます。
         </p>
       </div>
 
@@ -215,8 +238,8 @@ export default function Page() {
           見えてきます。ギャップが大きい自治体は、次の
           世代を担う子育て世代の絶対数がすでに乏しく、
           今後さらに人口が急減するリスクを抱えています。
-          一方、ギャップが小さい、あるいは逆転している
-          自治体は、子育て世帯の転入や高い出生率によって、
+          一方、ギャップが小さい自治体は、子育て世帯の
+          転入や高い出生率によって、
           少なくとも当面は人口構成が急激に悪化しにくいと
           言えます。
         </p>
@@ -229,8 +252,8 @@ export default function Page() {
           高齢化率が上昇する「ニュータウンの高齢化」問題に
           直面する可能性があります。実際、1960〜70年代に
           開発された大都市近郊のニュータウンの多くは、
-          現在まさにこの問題に直面しています。今は逆転して
-          いても、20〜30年後には同じ地域がギャップ上位に
+          現在まさにこの問題に直面しています。今はギャップが
+          小さくても、20〜30年後には同じ地域がギャップ上位に
           並ぶことも十分に考えられます。
         </p>
       </div>
@@ -239,8 +262,8 @@ export default function Page() {
         <h2>ギャップが大きい自治体に共通する将来課題</h2>
 
         <p>
-          ギャップTOP15の自治体は、いずれも人口5,000人を
-          下回る小規模な町村です。子どもの数が極端に少ない
+          ギャップTOP15の自治体は、いずれも人口6,000人を
+          下回る小規模な自治体です。子どもの数が極端に少ない
           ということは、単純に将来の生産年齢人口・地域の
           担い手が先細りするだけでなく、小中学校の統廃合、
           保育・子育て支援サービスの縮小、地域の祭りや
@@ -317,10 +340,12 @@ export default function Page() {
           少子高齢化ギャップの上位には、高度経済成長期以降の
           長期的な人口流出が続く中山間地の山村と、震災からの
           復興途上にある福島県の一部自治体が並びました。
-          一方、ギャップが小さい・逆転している自治体は、
-          大都市近郊の宅地開発地域と、出生率の高い沖縄県、
-          そして統計上の変動が大きい小規模離島という、性質の
-          異なる3つのグループに分かれることが分かりました。
+          一方、ギャップが小さい自治体は、
+          都心部や大都市近郊の宅地開発地域と、出生率の高い
+          沖縄県、そして統計上の変動が大きい小規模離島という、
+          性質の異なるグループに分かれることが分かりました。
+          そして今回の調査では、子どもの割合が高齢者の割合を
+          上回る自治体は、全国で1つもなくなりました。
           同じ「子どもが少ない」「高齢者が多い」という
           数字の裏に、まったく違う地域の物語があるという
           ことです。
