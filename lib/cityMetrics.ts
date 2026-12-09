@@ -1,4 +1,5 @@
 import type { City } from "@/lib/City";
+import { getLifeExpectancyByCode } from "@/lib/lifeExpectancy";
 
 export type MetricRow = {
   key: string;
@@ -52,6 +53,7 @@ export function computeCityMetrics(city: City): MetricRow[] {
     city.doctorsCount != null && population > 0
       ? (city.doctorsCount / population) * 100000
       : null;
+  const lifeExpectancy = getLifeExpectancyByCode(city.code);
   const unemploymentRate =
     city.unemployedCount != null && city.laborForceCount != null
       ? (city.unemployedCount /
@@ -217,6 +219,26 @@ export function computeCityMetrics(city: City): MetricRow[] {
       direction: "high",
       description:
         "人口10万人あたりの医師数。医療アクセスの目安",
+    },
+    {
+      key: "lifeExpectancyMale",
+      label: "平均寿命(男性)",
+      unit: "歳",
+      value: lifeExpectancy ? lifeExpectancy.male : null,
+      format: fmt1,
+      direction: "high",
+      description:
+        "厚生労働省「令和2年市区町村別生命表」の0歳の平均余命。住民の健康水準の目安",
+    },
+    {
+      key: "lifeExpectancyFemale",
+      label: "平均寿命(女性)",
+      unit: "歳",
+      value: lifeExpectancy ? lifeExpectancy.female : null,
+      format: fmt1,
+      direction: "high",
+      description:
+        "厚生労働省「令和2年市区町村別生命表」の0歳の平均余命。住民の健康水準の目安",
     },
     {
       key: "unemploymentRate",

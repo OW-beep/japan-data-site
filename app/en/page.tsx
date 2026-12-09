@@ -44,6 +44,11 @@ const ARTICLES = [
     desc: "Life expectancy for all 1,887 municipalities from the official 2020 life tables: Aso Ward in Kawasaki tops both sexes (women 89.2, men 84.0), Nagano's small towns cluster near the top, and the spread between towns is far wider for men than for women.",
   },
   {
+    href: "/en/life-expectancy-income",
+    title: "Do Richer Towns Live Longer in Japan?",
+    desc: "Crossing life tables with taxable income for 1,712 municipalities: men's life expectancy rises with income (rank correlation 0.34) while women's barely moves (0.10). Twenty-nine low-income towns are among the longest-lived in the country, and scallop-rich Sarufutsu — 8th in income — sits below the national reference for men.",
+  },
+  {
     href: "/en/municipal-savings",
     title: "The Village of 168 People Holds ¥7.1 Million of Savings per Resident",
     desc: "Every Japanese town keeps a fiscal adjustment fund. Per resident, the leader is Aogashima — 168 people inside a volcano — at ¥7.13 million, 133 times the national average. But the ranking is inverted: fiscally weak towns save the most per resident, and the #1 village's total fund ranks only 1,276th. A cross-analysis of all 1,740 municipalities.",

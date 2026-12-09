@@ -42,6 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/en/municipal-savings",
     "/en/healthcare-access",
     "/en/life-expectancy",
+    "/en/life-expectancy-income",
     "/ranking",
     "/ranking/population",
     "/ranking/birth-rate",

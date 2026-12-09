@@ -8,7 +8,7 @@ const baseMetadata: Metadata = {
   alternates: { canonical: "/compare" },
   title: "自治体比較ツール｜2つの街を比べる",
   description:
-    "2つの自治体を選んで、人口・高齢化率・財政力指数・医師数など16項目を横並びで比較できます。全国1741自治体に対応。",
+    "2つの自治体を選んで、人口・高齢化率・財政力指数・医師数など18項目を横並びで比較できます。全国1741自治体に対応。",
 };
 
 /**
@@ -32,8 +32,8 @@ export async function generateMetadata({
 
   return {
     ...baseMetadata,
-    title: `${cityA.name}と${cityB.name}を比較｜人口・財政・医療など16項目`,
-    description: `${cityA.name}と${cityB.name}を、人口・高齢化率・財政力指数・医師数など16項目で横並びに比較した結果です。`,
+    title: `${cityA.name}と${cityB.name}を比較｜人口・財政・医療など18項目`,
+    description: `${cityA.name}と${cityB.name}を、人口・高齢化率・財政力指数・医師数など18項目で横並びに比較した結果です。`,
     robots: { index: false, follow: true },
   };
 }
@@ -63,8 +63,8 @@ export default function Page() {
           lineHeight: 1.8,
         }}
       >
-        2つの自治体を選ぶと、人口・高齢化率・財政力指数・医師数
-        など16項目を横並びで比較できます。数字が優れている方を
+        2つの自治体を選ぶと、人口・高齢化率・財政力指数・医師数・
+        平均寿命など18項目を横並びで比較できます。数字が優れている方を
         青字で表示します(人口・面積・人口密度などは優劣が
         つけられない指標のため、色分けしていません)。
       </p>

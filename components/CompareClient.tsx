@@ -317,7 +317,7 @@ export default function CompareClient() {
       {(!cityA || !cityB) && (
         <p style={{ color: "#9ca3af", fontSize: 14 }}>
           2つの自治体を選ぶと、人口・高齢化率・財政力指数など
-          16項目の比較表が表示されます。
+          18項目の比較表が表示されます。
         </p>
       )}
     </div>
