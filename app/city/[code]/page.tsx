@@ -17,6 +17,8 @@ import CityLocationMap from "@/components/city/CityLocationMap";
 import CityStats from "@/components/city/CityStats";
 import CityFuture from "@/components/city/CityFuture";
 import CityIncome from "@/components/city/CityIncome";
+import CityPrefectureContext from "@/components/city/CityPrefectureContext";
+import CityLifeExpectancy from "@/components/city/CityLifeExpectancy";
 import AffiliateRecommend from "@/components/AffiliateRecommend";
 import CityWards from "@/components/city/CityWards";
 import CityHighlights from "@/components/city/CityHighlights";
@@ -234,6 +236,13 @@ export default async function Page({
       <CityFuture code={city.code} name={city.name} actual2025={city.population} />
 
       <CityIncome code={city.code} name={city.name} population={city.population} />
+
+      {/* 県内での位置づけ(課税所得・将来人口・ふるさと納税・昼夜間人口の県内順位と
+          県内中央値との差)。区ページでは不動産価格と法人の動きに読み替える。v37で追加 */}
+      <CityPrefectureContext code={city.code} />
+
+      {/* 平均寿命(令和2年市区町村別生命表)。値がある自治体だけ表示。v38で追加 */}
+      <CityLifeExpectancy code={city.code} />
 
       <CityWards cityFullName={city.name} />
 

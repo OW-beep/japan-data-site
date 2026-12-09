@@ -27,6 +27,7 @@ const rankings = [
   { href: "/ranking/household", emoji: "🏠", label: "単独世帯割合ランキング" },
   { href: "/ranking/household-size", emoji: "👨‍👩‍👧‍👦", label: "平均世帯人員ランキング" },
   { href: "/ranking/doctors", emoji: "🩺", label: "医師数ランキング" },
+  { href: "/ranking/life-expectancy", emoji: "🍀", label: "平均寿命ランキング" },
   { href: "/ranking/unemployment", emoji: "💼", label: "完全失業率ランキング" },
   { href: "/ranking/manufacturing", emoji: "🏭", label: "第2次産業(製造業など)就業者比率ランキング" },
   { href: "/ranking/tax-ratio", emoji: "💴", label: "地方税自主財源比率ランキング" },

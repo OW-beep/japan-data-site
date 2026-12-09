@@ -20,6 +20,11 @@ import { EXTRA_COMMENTARY_B } from "./rankingCommentaryExtra2";
 import { getMunicipalitiesPop, isShi } from "./cityPopulation";
 import { isDesignatedCity } from "./designatedCities";
 import { getFurusatoNozeiRanking } from "./furusatoNozei";
+import { getCities } from "./getCities";
+import {
+  getLifeExpectancyPrefectures,
+  getLifeExpectancyUnits,
+} from "./lifeExpectancy";
 
 export type CommentaryConfig = {
   metricName: string;
@@ -650,6 +655,109 @@ const BASE_COMMENTARY: Record<string, CommentaryConfig> = {
       { href: "/ranking/finance", label: "財政力指数ランキング" },
       { href: "/ranking/tax-ratio", label: "地方税割合ランキング" },
       { href: "/ranking/fiscal-health-composite", label: "財政健全度ランキング" },
+    ],
+  },
+
+  // 平均寿命(令和2年市区町村別生命表)。rows はページ本体と同じ
+  // 「厚労省の対象1,887市区町村(政令市の区を含む)」を母数にする。
+  // 人口はサイト側データ(市区町村コード)から引く。
+  "life-expectancy": {
+    metricName: "平均寿命(女性)",
+    unit: "歳",
+    digits: 1,
+    direction: "high",
+    scope: "全国1,887市区町村(政令指定都市の区を含む)",
+    rows: () => {
+      const popByCode = new Map(
+        getCities().map((c) => [c.code, c.population])
+      );
+      return getLifeExpectancyUnits()
+        .filter((u) => popByCode.has(u.code))
+        .map((u) => ({
+          name: u.name,
+          population: popByCode.get(u.code) ?? 0,
+          value: u.female,
+        }));
+    },
+    facts: () => {
+      const units = getLifeExpectancyUnits();
+      const gaps = units
+        .map((u) => ({ name: u.name, gap: u.female - u.male }))
+        .sort((a, b) => b.gap - a.gap);
+      const topGap = gaps[0];
+      const smallGap = gaps[gaps.length - 1];
+      const prefs = getLifeExpectancyPrefectures();
+      const topPref = [...prefs].sort((a, b) => b.female - a.female)[0];
+      return [
+        `女性・男性の両方で全国1位なのは神奈川県川崎市麻生区(女性${units.reduce((a, b) => (b.female > a.female ? b : a)).female.toFixed(1)}歳、男性${units.reduce((a, b) => (b.male > a.male ? b : a)).male.toFixed(1)}歳)です。`,
+        `女性と男性の平均寿命の差が最も大きいのは${topGap.name}の${topGap.gap.toFixed(1)}年、最も小さいのは${smallGap.name}の${smallGap.gap.toFixed(1)}年です。全国値(参考値)の差は6.1年です。`,
+        `都道府県別の参考値では、女性は${topPref.pref}が${topPref.female.toFixed(1)}歳で最も長くなっています。`,
+      ];
+    },
+    reading: [
+      "平均寿命は「0歳の平均余命」で、その自治体で生まれた人が平均して何歳まで生きるかを、令和元年〜3年の死亡状況から計算した統計値です。個人の寿命を示す数字ではありません。",
+      "人口の少ない自治体では死亡数の偶然の変動が大きくなるため、厚生労働省はベイズ推定という方法で値を安定させて算出しています。それでも、上位・下位の極端な順位は1回限りの変動を含んでいる可能性があり、割り引いて読むのが安全です。",
+      "政令指定都市の「区」も1つの単位として公表されているため、市全体ではなく区が上位に並ぶことがあります。神奈川県川崎市麻生区や横浜市青葉区のように、住宅地として発展した区が上位の中心です。",
+      "この統計は国勢調査に合わせて5年に1度作られます。都道府県・全国の値は市区町村と比較するための「参考値」で、都道府県別生命表の公表値とは算出方法が異なります。",
+    ],
+    relatedArticles: [
+      "aging-doctors-mismatch-analysis",
+      "doctors-analysis",
+      "elderly-home-analysis",
+      "elderly-support-composite",
+    ],
+    relatedRankings: [
+      { href: "/ranking/doctors", label: "医師数ランキング" },
+      { href: "/ranking/aging", label: "高齢化率ランキング" },
+      { href: "/ranking/elderly-home", label: "高齢者施設数ランキング" },
+    ],
+  },
+
+  "life-expectancy-male": {
+    metricName: "平均寿命(男性)",
+    unit: "歳",
+    digits: 1,
+    direction: "high",
+    scope: "全国1,887市区町村(政令指定都市の区を含む)",
+    rows: () => {
+      const popByCode = new Map(
+        getCities().map((c) => [c.code, c.population])
+      );
+      return getLifeExpectancyUnits()
+        .filter((u) => popByCode.has(u.code))
+        .map((u) => ({
+          name: u.name,
+          population: popByCode.get(u.code) ?? 0,
+          value: u.male,
+        }));
+    },
+    facts: () => {
+      const units = getLifeExpectancyUnits();
+      const top = units.reduce((a, b) => (b.male > a.male ? b : a));
+      const second = [...units].sort((a, b) => b.male - a.male)[1];
+      const prefs = getLifeExpectancyPrefectures();
+      const topPref = [...prefs].sort((a, b) => b.male - a.male)[0];
+      return [
+        `男性の全国1位は${top.name}の${top.male.toFixed(1)}歳で、2位は${second.name}の${second.male.toFixed(1)}歳です。`,
+        `都道府県別の参考値では、男性は${topPref.pref}が${topPref.male.toFixed(1)}歳で最も長くなっています。`,
+      ];
+    },
+    reading: [
+      "男性の平均寿命は女性より全国的に短く、参考値の全国値は男性81.5歳・女性87.6歳で、差は6.1年あります。市区町村別に見ても、女性の値を男性が上回る自治体はありません。",
+      "上位には首都圏の住宅地の区や、長野県の町村など、性別を問わず上位に来る顔ぶれが並びます。生活習慣や医療へのアクセスなど複数の要因が重なった結果であり、この数字だけで理由を特定することはできません。",
+      "人口の少ない自治体では死亡数の偶然の変動が大きくなるため、厚生労働省はベイズ推定という方法で値を安定させて算出しています。極端な順位は割り引いて読むのが安全です。",
+      "この統計は国勢調査に合わせて5年に1度作られます。都道府県・全国の値は市区町村と比較するための「参考値」で、都道府県別生命表の公表値とは算出方法が異なります。",
+    ],
+    relatedArticles: [
+      "aging-doctors-mismatch-analysis",
+      "doctors-analysis",
+      "elderly-home-analysis",
+      "elderly-support-composite",
+    ],
+    relatedRankings: [
+      { href: "/ranking/doctors", label: "医師数ランキング" },
+      { href: "/ranking/aging", label: "高齢化率ランキング" },
+      { href: "/ranking/elderly-home", label: "高齢者施設数ランキング" },
     ],
   },
 };
