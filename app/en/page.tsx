@@ -19,6 +19,11 @@ export const metadata = {
 
 const ARTICLES = [
   {
+    href: "/en/birth-rate-future-population",
+    title: "Japan's Highest Birth Rates Won't Save Its Shrinking Towns",
+    desc: "Crossing fertility rates with official 2050 projections for 1,655 municipalities: the rank correlation is only 0.20. Tokunoshima's fertility of 2.25 — Japan's highest — still shrinks to 60.8%, while Nagareyama at 1.59 grows to 120.9%. Age structure and migration, not babies per family, decide which towns keep their people.",
+  },
+  {
     href: "/en/akiya",
     title: "Akiya in Japan: Where the Empty Houses Really Are",
     desc: "Japan has 9 million empty homes — but the highest vacancy rates are in rich resort towns, not dying villages. A data-first guide to towns where akiya are plentiful, land is cheap, and life still works.",
@@ -42,6 +47,11 @@ const ARTICLES = [
     href: "/en/life-expectancy",
     title: "Where Do People Live Longest in Japan?",
     desc: "Life expectancy for all 1,887 municipalities from the official 2020 life tables: Aso Ward in Kawasaki tops both sexes (women 89.2, men 84.0), Nagano's small towns cluster near the top, and the spread between towns is far wider for men than for women.",
+  },
+  {
+    href: "/en/life-expectancy-future-population",
+    title: "Will Japan's Longest-Lived Towns Still Have People in 2050?",
+    desc: "Crossing the 2020 life tables with official 2050 population projections for over 1,870 municipalities: towns projected to keep their people live a little longer (rank correlation 0.38), and the 104 towns projected to hold or grow average 84.85 years. But Ina City — 86.0 years, among the longest-lived in Japan — is projected to shrink to 76%, and Toyono to 41%: longevity and population futures overlap without being the same story.",
   },
   {
     href: "/en/life-expectancy-income",
