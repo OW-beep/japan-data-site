@@ -10,6 +10,7 @@ import RakutenGifts from "@/components/RakutenGifts";
 import DataAsOf from "@/components/DataAsOf";
 import JsonLd from "@/components/JsonLd";
 import { AGRI_GROUPS, AGRI_META, AGRI_RAKUTEN_PRODUCT, agriTitleName, getAgriItem, getAgriSlugs, oku, topPublished } from "@/lib/agriOutput";
+import AgriItemAnalysis from "@/components/ranking/AgriItemAnalysis";
 import { isCityIndexable } from "@/lib/indexPolicy";
 
 // 公開リスト(lib/agriOutput.ts の AGRI_PUBLISHED)以外は静的生成せず、アクセスされても 404 にする
@@ -153,6 +154,9 @@ export default async function AgriItemPage({ params }: Props) {
         全国順位は数値が非公表の市町村も含めた順位です。順位が同じ市町村は、原数値(100万円単位)が同じです。
         東京都特別区は23区をまとめた1つの値として公表されています。
       </p>
+
+      {/* 品目データの形(公表値の上位のみ)に合わせた専用の集計解説。v37で追加 */}
+      <AgriItemAnalysis item={item} />
 
       <section style={{ marginTop: 32 }}>
         <p style={{ lineHeight: 1.9, color: "#374151" }}>

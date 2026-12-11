@@ -34,8 +34,8 @@ export default function CityNextSteps({ code, cityName, pref }: Props) {
     {
       icon: "⚖️",
       title: "気になる街と並べて比べる",
-      desc: `${cityName}と候補の街を、人口・財政・医療など16指標で横並びに比較できます。引っ越し先や移住先の絞り込みに。`,
-      href: "/compare",
+      desc: `${cityName}と候補の街を、人口・財政・医療・平均寿命など18指標で横並びに比較できます。引っ越し先や移住先の絞り込みに。`,
+      href: `/compare?a=${code}`,
     },
     {
       icon: "🏆",

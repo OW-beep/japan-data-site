@@ -222,9 +222,26 @@ export default function CityHighlights({
 
   }
 
-  comments.push(
-    "人口規模・人口構成・財政力などを総合的に見ることで、この自治体の特徴や全国での位置づけを把握できます。"
-  );
+  // 締めの文は全自治体共通の定型文にせず、その自治体で最も際立つ順位から作る。
+  // 順位データがない場合(政令市の区など)は、締めの文自体を出さない。
+  const standoutCandidates: { label: string; rank?: number }[] = [
+    { label: "人口", rank: ranking?.national.population },
+    { label: "面積", rank: ranking?.national.area },
+    { label: "人口密度", rank: ranking?.national.density },
+    { label: "子どもの人数", rank: ranking?.national.child },
+    { label: "出生率", rank: ranking?.national.birthRate },
+    { label: "高齢化率", rank: ranking?.national.agingRate },
+    { label: "財政力指数", rank: ranking?.national.finance },
+  ];
+  const standout = standoutCandidates
+    .filter((c): c is { label: string; rank: number } => c.rank != null && c.rank > 0)
+    .sort((a, b) => a.rank - b.rank)[0];
+
+  if (standout) {
+    comments.push(
+      `このページで取り上げた指標の中では、${standout.label}が全国${TOTAL_MUNICIPALITIES.toLocaleString()}自治体中第${standout.rank}位と、最も際立った位置にあります。`
+    );
+  }
 
   return (
     <section

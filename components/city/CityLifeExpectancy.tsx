@@ -50,6 +50,13 @@ export default function CityLifeExpectancy({ code }: { code: string }) {
           </>
         )}
       </p>
+      <p style={p}>
+        気になる街と平均寿命を並べて見たいときは、
+        <Link href={`/compare?a=${code}`} style={linkStyle}>
+          比較ツール
+        </Link>
+        で、平均寿命を含む18項目を横並びに比較できます。
+      </p>
       <p style={note}>
         平均寿命は0歳の平均余命で、令和元年〜3年の死亡状況から算出された
         統計値です。都道府県・全国の値は市区町村との比較のための参考値で、

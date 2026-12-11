@@ -212,7 +212,7 @@ export default function Page() {
             <Link prefetch={false} href="/compare" style={link}>
               自治体比較ツール
             </Link>
-            では2つの自治体を16指標で並べて比べられます。
+            では2つの自治体を18指標で並べて比べられます。
           </li>
           <li>
             <strong>現地で3点だけ確認する:</strong>

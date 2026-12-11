@@ -51,7 +51,7 @@ export default function CompareShare({
       </p>
 
       <ShareButtons
-        title={`${nameA}と${nameB}を比較してみた(人口・財政・医療など16項目)`}
+        title={`${nameA}と${nameB}を比較してみた(人口・財政・医療など18項目)`}
         label=""
         url={url}
       />

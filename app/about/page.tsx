@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 
 import OperatorMark from "@/components/OperatorMark";
+import { articleEntries } from "@/lib/articles";
+import { getMunicipalities2025 } from "@/lib/city2025";
+import { COMMENTARY } from "@/lib/rankingCommentary";
+import { AGRI_PUBLISHED } from "@/lib/agriOutput";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
@@ -113,6 +117,62 @@ export default function Page() {
 
       <p style={p}>
         記事は2026年2月から公開しており、データの更新や記事の追加・見直しを続けています。
+      </p>
+
+      <h2 style={h2}>収録データの規模</h2>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+          gap: 10,
+          margin: "12px 0 8px",
+        }}
+      >
+        {[
+          { label: "収録自治体", value: `${getMunicipalities2025().length.toLocaleString()}市区町村` },
+          { label: "ランキング", value: `${Object.keys(COMMENTARY).length}種類＋農業${AGRI_PUBLISHED.length}品目` },
+          { label: "データ分析記事", value: `${articleEntries.length}本` },
+        ].map((s) => (
+          <div
+            key={s.label}
+            style={{ border: "1px solid #e5e7eb", borderRadius: 12, padding: "12px 14px", background: "#fff" }}
+          >
+            <div style={{ fontSize: 12, color: "#6b7280", fontWeight: 700 }}>{s.label}</div>
+            <div style={{ fontSize: 17, fontWeight: 800, color: "#111827", marginTop: 2 }}>{s.value}</div>
+          </div>
+        ))}
+      </div>
+      <p style={p}>
+        すべての自治体ページに、その自治体の順位・全国や県内での位置づけ・将来推計など、
+        収録データから計算した読み解きを載せています。数値の出典と算出方法は
+        <a href="/methodology" style={link}>
+          データの出典と算出方法
+        </a>
+        にまとめています。
+      </p>
+
+      <h2 style={h2}>更新と検証の記録</h2>
+      <ul style={ul}>
+        <li>
+          2026年11月：全ランキングの各行から自治体ページへ内部リンクを整備し、ほぼすべての
+          ランキングページに、データから計算した集計解説(分布・中央値・人口規模別の傾向など)を
+          付けました。
+        </li>
+        <li>
+          2026年12月：令和7年(2025年)国勢調査の確定値に合わせて、人口・高齢化率・子ども割合などの
+          数値を全面で差し替えました。あわせて、記事・ランキング・自治体ページを一次データと
+          突き合わせる定期ファクトチェックで見つかった記載の不整合16件(割合の誤りや古い順位の
+          残存など)を、出典と照合して修正しました。
+        </li>
+        <li>
+          2026年12月：これまでデータが未収録だった福島県双葉町を追加し、全国の全市区町村を
+          収録しました。自治体ページには「県内での位置づけ」など、データから生成する
+          読み解きも順次追加しています。
+        </li>
+      </ul>
+      <p style={p}>
+        統計は公表のたびに古くなるため、出典の公表に合わせて再取得と再計算を続けています。
+        修正した内容は、各ページの更新日とあわせて記録しています。
       </p>
 
       <h2 style={h2}>執筆・監修の方針</h2>

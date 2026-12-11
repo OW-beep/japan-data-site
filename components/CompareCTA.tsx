@@ -24,7 +24,7 @@ export default function CompareCTA() {
           ⚖️ 気になる2つの自治体を並べて比較する
         </div>
         <div style={{ fontSize: 13, color: "var(--muted)" }}>
-          人口・財政・医療など16指標で、候補の街を横並びに比較できます
+          人口・財政・医療・平均寿命など18指標で、候補の街を横並びに比較できます
         </div>
       </div>
       <div style={{ fontSize: 20, fontWeight: 800, whiteSpace: "nowrap", color: "var(--ochre)" }}>

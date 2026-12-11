@@ -2,7 +2,6 @@ import "./globals.css";
 import type { Metadata } from "next";
 
 import Script from "next/script";
-import { Noto_Sans_JP } from "next/font/google";
 import localFont from "next/font/local";
 
 import Header from "@/components/Header";
@@ -14,14 +13,23 @@ import { SITE_URL, SITE_NAME, ADSENSE_CLIENT_ID, CONTACT_EMAIL } from "@/lib/sit
 /*
  * 参考サイト(honeycomb-labo.com)が使っている
  * Noto Sans JP(和文)+ Work Sans(数字・欧文)の組み合わせ。
- * next/font/google はビルド時にフォントを取得して自己ホストするため、
- * 実行時にGoogle Fontsへ追加リクエストは発生しない。
+ *
+ * Noto Sans JPも Work Sans と同じ理由で next/font/local で自己ホストする。
+ * next/font/google 経由だと、VercelのTurbopackビルドで
+ * 「Can't resolve '@vercel/turbopack-next/internal/font/google/font'」エラーが
+ * 248件発生してデプロイが失敗する(和文フォントはGoogle FontsのCSSが
+ * unicode-rangeで約124スライス×2太さに分割され、Turbopackの内部
+ * フォントモジュールが複数エントリを解決できないため。2026-12-09に
+ * キャッシュなしローカルビルドでも再現・確認済み)。
+ * 配置しているのはGoogle Fonts公式配布のフルセットwoff2
+ * (japanese+latin、v57)で、太さは本文(400)と見出し(700)の2つだけ。
+ * 500を指定している箇所は、ブラウザが近い太さ(400)で表示する。
  */
-const notoSansJP = Noto_Sans_JP({
-  subsets: ["latin"],
-  // 太さは本文(400)と見出し(700)の2つだけ。以前は500も読み込んでいた(和文フォントは1太さごとのデータが大きい)。
-  // 500を指定している箇所は、ブラウザが近い太さ(400)で表示する。
-  weight: ["400", "700"],
+const notoSansJP = localFont({
+  src: [
+    { path: "./fonts/noto-sans-jp-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/noto-sans-jp-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-noto-sans-jp",
   display: "swap",
 });
