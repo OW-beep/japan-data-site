@@ -3,6 +3,8 @@ import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
 import PersonalNote from "@/components/PersonalNote";
+import CrossScatter from "@/components/CrossScatter";
+import { analyzeCross } from "@/lib/crossAnalysis";
 
 export const metadata = {
   alternates: { canonical: "/articles/community-center-analysis" },
@@ -43,6 +45,26 @@ export default function Page() {
   const naganoInTop15 = top15.filter((c) =>
     c.name.startsWith("長野県")
   ).length;
+
+  // 掛け合わせ: 高齢化率・人口密度との関係、公民館ゼロ自治体の代替施設(実集計)
+  const crossAging = analyzeCross("aging", "community");
+  const crossDensity = analyzeCross("density", "community");
+  const zeroWithLibrary = all.filter(
+    (c) => c.communityCenterCount === 0 && (c.libraryCount ?? 0) > 0
+  ).length;
+  const medianOf = (vals: number[]) => {
+    const s = [...vals].sort((a, b) => a - b);
+    return s[Math.floor(s.length / 2)] ?? 0;
+  };
+  const prefMedian = (pref: string) => {
+    const group = base.filter((c) => c.name.startsWith(pref));
+    return {
+      count: group.length,
+      median: medianOf(group.map((c) => c.perFacility)),
+    };
+  };
+  const naganoMedian = prefMedian("長野県");
+  const tokyoMedian = prefMedian("東京都");
 
   return (
     <ArticleLayout
@@ -151,6 +173,46 @@ export default function Page() {
           データ」は、他の統計にも潜んでいる可能性があり、
           数字を鵜呑みにしない姿勢が大切だと改めて思います。
         </PersonalNote>
+      </div>
+
+      <div style={box}>
+        <h2>掛け合わせ分析：公民館の密度は高齢化と人口密度でほぼ決まる</h2>
+        <p>
+          人口1万人あたり公民館数を高齢化率と掛け合わせると、
+          相関係数は{crossAging?.r.toFixed(2)}と、高齢化が進んだ
+          自治体ほど公民館が密にある傾向がはっきり出ました。
+          人口密度とは{crossDensity?.r.toFixed(2)}と逆向きで、
+          人が密集する街ほど公民館は薄くなります
+          （いずれも{crossAging?.n.toLocaleString()}自治体前後）。
+          公民館は「集落の数」に比例して置かれてきた施設であり、
+          人口の多さとは別の論理で分布していることが分かります。
+        </p>
+        <CrossScatter xKey="aging" yKey="community" />
+        <p style={{ marginTop: 16, color: "#4b5563" }}>
+          県単位で見ても差は大きく、長野県は公民館のある
+          {naganoMedian.count}自治体の中央値が1館あたり
+          {Math.round(naganoMedian.median).toLocaleString()}人なのに対し、
+          東京都は{tokyoMedian.count}自治体で
+          {Math.round(tokyoMedian.median).toLocaleString()}人と、
+          30倍以上の開きがあります。一方、公民館が0館の
+          {zeroCount}自治体のうち{zeroWithLibrary}自治体には
+          図書館があり、名称の違う施設が交流拠点の役割を
+          担っている可能性がうかがえます。
+        </p>
+        <p>
+          <strong>推察：</strong>高齢化が進む地域ほど公民館が
+          密なのは、施設が増えたからではなく、人口が減っても
+          集落ごとの館が残ってきた結果だと考えられます。
+          今後は維持費の面から統廃合の議論が避けられず、
+          「集落に1館」という姿は少しずつ変わっていくはずです。
+        </p>
+        <p>
+          <strong>読者への次の一手：</strong>地域活動の拠点を
+          探すときは「公民館」だけでなく、コミュニティセンター、
+          地区センター、図書館の集会室まで含めて自治体公式
+          サイトで確認してください。統計のゼロは、拠点の
+          ゼロとは限りません。
+        </p>
       </div>
 
       <div style={box}>

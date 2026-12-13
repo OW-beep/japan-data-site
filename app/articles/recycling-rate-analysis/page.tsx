@@ -4,6 +4,8 @@ import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
 import RakutenGifts from "@/components/RakutenGifts";
 import PersonalNote from "@/components/PersonalNote";
+import CrossScatter from "@/components/CrossScatter";
+import { analyzeCross } from "@/lib/crossAnalysis";
 
 /** 楽天ブロックの取得に失敗しても、6時間以内に自動で再生成されるようにする */
 export const revalidate = 21600;
@@ -36,6 +38,29 @@ export default function Page() {
 
   const average =
     base.reduce((s, c) => s + (c.recyclingRate ?? 0), 0) / base.length;
+
+  // 掛け合わせ: 人口規模・世帯構成・高齢化との関係(実集計)
+  const crossPop = analyzeCross("population", "recycling");
+  const crossSingle = analyzeCross("single", "recycling");
+  const crossAging = analyzeCross("aging", "recycling");
+  const medianOf = (vals: number[]) => {
+    const s = [...vals].sort((a, b) => a - b);
+    return s[Math.floor(s.length / 2)] ?? 0;
+  };
+  const popBands = [
+    { label: "人口1万人未満", lo: 0, hi: 10000 },
+    { label: "1万〜3万人", lo: 10000, hi: 30000 },
+    { label: "3万〜10万人", lo: 30000, hi: 100000 },
+    { label: "10万〜30万人", lo: 100000, hi: 300000 },
+    { label: "30万人以上", lo: 300000, hi: Infinity },
+  ].map((b) => {
+    const group = base.filter((c) => c.population >= b.lo && c.population < b.hi);
+    return {
+      label: b.label,
+      count: group.length,
+      median: medianOf(group.map((c) => c.recyclingRate ?? 0)),
+    };
+  });
 
   const osaki = base.find((c) => c.name === "鹿児島県 大崎町");
   const osakiRank = ranking.findIndex((c) => c.name === "鹿児島県 大崎町") + 1;
@@ -155,7 +180,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>逆にリサイクル率が低い自治体は</h2>
+        <h2>地理的な条件が厳しい自治体の数字</h2>
 
         <RankingBarChart
           items={bottom10.map((c) => ({
@@ -163,7 +188,7 @@ export default function Page() {
             value: c.recyclingRate ?? 0,
             displayValue: `${c.recyclingRate?.toFixed(1)}%`,
           }))}
-          barColor="#dc2626"
+          barColor="#64748b"
         />
 
         <p style={{ marginTop: 16, color: "#4b5563" }}>
@@ -173,6 +198,56 @@ export default function Page() {
           大きく影響していると考えられます。リサイクル率の
           低さを、そのまま「意識が低い」と結びつけるのは
           早計です。
+        </p>
+      </div>
+
+      <div style={box}>
+        <h2>掛け合わせ分析：リサイクル率は「街の規模」では説明できない</h2>
+        <p>
+          リサイクル率を他の指標と掛け合わせると、どれも
+          関係が弱いことが分かります。人口規模との相関は
+          {crossPop?.r.toFixed(2)}、単独世帯割合とは
+          {crossSingle?.r.toFixed(2)}、高齢化率とは
+          {crossAging?.r.toFixed(2)}（いずれも
+          {crossPop?.n.toLocaleString()}自治体前後）。
+          「小さい町ほど分別が進む」「高齢者が多いほど
+          きちんと分ける」といった直感は、全国データでは
+          ほとんど成り立ちませんでした。
+        </p>
+        <RankingBarChart
+          items={popBands.map((b) => ({
+            name: `${b.label}（${b.count.toLocaleString()}自治体）`,
+            value: b.median,
+            displayValue: `中央値 ${b.median.toFixed(1)}%`,
+          }))}
+          barColor="#16a34a"
+        />
+        <CrossScatter
+          xKey="population"
+          yKey="recycling"
+          showHighlights={false}
+          weakCaption="人口規模とリサイクル率に、はっきりした関係は見られません。同じ規模でも自治体ごとの差が大きいのが実態です。"
+        />
+        <p style={{ marginTop: 16, color: "#4b5563" }}>
+          人口規模で分けても中央値は17〜19%前後でほぼ横並びです。
+          つまりリサイクル率の差を生んでいるのは、街の大きさや
+          住民構成よりも、分別区分の設計、収集の仕組み、
+          資源化先の確保といった「制度の作り方」側だと
+          考えられます。大崎町の事例が示すのも、まさにその点です。
+        </p>
+        <p>
+          <strong>推察：</strong>制度で差がつくということは、
+          引っ越し先の分別ルールは「住民の意識」ではなく
+          自治体の設計次第で大きく変わるということです。
+          転入直後に戸惑うのは住民のせいではなく、ルールの
+          違いそのものが大きいためだと考えられます。
+        </p>
+        <p>
+          <strong>読者への次の一手：</strong>引っ越しが決まったら、
+          転入先の分別区分と収集日を自治体公式サイトや
+          ごみ分別アプリで先に確認してください。リサイクル率が
+          高い街ほど区分が細かい傾向があるため、引っ越し直後の
+          1か月は特に注意が必要です。
         </p>
       </div>
 

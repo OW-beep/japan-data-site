@@ -3,6 +3,8 @@ import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
 import PersonalNote from "@/components/PersonalNote";
 import Link from "next/link";
+import CrossScatter from "@/components/CrossScatter";
+import { analyzeCross } from "@/lib/crossAnalysis";
 
 
 export const metadata = {
@@ -38,6 +40,47 @@ export default function Page() {
   const fukushimaInTop15 = top15.filter((c) =>
     c.name.startsWith("福島県")
   ).length;
+
+  // 掛け合わせ: 空き家率・昼夜間人口比率との関係(実集計)
+  const crossVacant = analyzeCross("single", "vacant");
+  const crossDaytime = analyzeCross("daytime", "single");
+  const withVacant = ranking
+    .filter((c) => c.population >= 10000 && c.totalHousingCount)
+    .map((c) => ({
+      ...c,
+      vacantRate: ((c.vacantHouseCount ?? 0) / (c.totalHousingCount ?? 1)) * 100,
+      agingRate: (c.elderlyPopulation / c.population) * 100,
+    }));
+  const medianOf = (vals: number[]) => {
+    const s = [...vals].sort((a, b) => a - b);
+    return s[Math.floor(s.length / 2)] ?? 0;
+  };
+  const medSingle = medianOf(withVacant.map((c) => c.ratio));
+  const medVacant = medianOf(withVacant.map((c) => c.vacantRate));
+  const quadrants = [
+    {
+      label: "単独世帯も空き家も多め",
+      group: withVacant.filter((c) => c.ratio >= medSingle && c.vacantRate >= medVacant),
+    },
+    {
+      label: "単独世帯は多め・空き家は少なめ",
+      group: withVacant.filter((c) => c.ratio >= medSingle && c.vacantRate < medVacant),
+    },
+    {
+      label: "単独世帯は少なめ・空き家は多め",
+      group: withVacant.filter((c) => c.ratio < medSingle && c.vacantRate >= medVacant),
+    },
+    {
+      label: "どちらも少なめ",
+      group: withVacant.filter((c) => c.ratio < medSingle && c.vacantRate < medVacant),
+    },
+  ].map((q) => ({
+    label: q.label,
+    count: q.group.length,
+    aging:
+      q.group.reduce((s, c) => s + c.agingRate, 0) / Math.max(1, q.group.length),
+    popMedian: medianOf(q.group.map((c) => c.population)),
+  }));
 
   return (
     <ArticleLayout
@@ -188,6 +231,61 @@ export default function Page() {
       </div>
 
       <div style={box}>
+        <h2>掛け合わせ分析：単独世帯×空き家で見える4つのタイプ</h2>
+        <p>
+          単独世帯割合を空き家率と掛け合わせると、関係は
+          意外なほど弱いものでした（{crossVacant?.n.toLocaleString()}
+          自治体、相関係数{crossVacant?.r.toFixed(2)}）。
+          一人暮らしが多い街が、そのまま空き家の多い街とは
+          限りません。一方、昼夜間人口比率との相関は
+          {crossDaytime?.r.toFixed(2)}と、昼間に人が集まる街ほど
+          単独世帯が多い傾向がはっきり出ました。
+        </p>
+        <CrossScatter xKey="single" yKey="vacant" showHighlights={false} />
+        <div style={{ overflowX: "auto" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
+            <thead>
+              <tr>
+                <th style={th}>タイプ（中央値で区分）</th>
+                <th style={th}>自治体数</th>
+                <th style={th}>平均高齢化率</th>
+                <th style={th}>人口の中央値</th>
+              </tr>
+            </thead>
+            <tbody>
+              {quadrants.map((q) => (
+                <tr key={q.label}>
+                  <td style={td}>{q.label}</td>
+                  <td style={td}>{q.count.toLocaleString()}</td>
+                  <td style={td}>{q.aging.toFixed(1)}%</td>
+                  <td style={td}>{Math.round(q.popMedian).toLocaleString()}人</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p style={{ marginTop: 16, color: "#4b5563" }}>
+          「単独世帯は多め・空き家は少なめ」のグループは
+          人口規模が大きく高齢化率も低めで、若い単身者が
+          集まる都市型です。逆に「単独世帯は少なめ・空き家は
+          多め」は高齢化が進んだ地域に多く、家族世帯が
+          残る一方で、使われない家が増えている姿がうかがえます。
+        </p>
+        <p>
+          <strong>推察：</strong>同じ単独世帯割合でも、都市型は
+          「選んで一人暮らし」、地方型は「世帯分離と高齢化の
+          結果」という違いがあり、必要な支援も前者は住まいの
+          供給、後者は見守りや空き家の活用と、正反対に近いはずです。
+        </p>
+        <p>
+          <strong>読者への次の一手：</strong>引っ越し先や実家の街を
+          見るときは、単独世帯割合だけでなく空き家率と高齢化率を
+          セットで確認してください。3つの組み合わせで、その街の
+          世帯の姿がかなり具体的に見えてきます。
+        </p>
+      </div>
+
+      <div style={box}>
         <h2>まとめ</h2>
 
         <p>
@@ -223,4 +321,17 @@ const box: React.CSSProperties = {
 const link: React.CSSProperties = {
   color: "#2563eb",
   textDecoration: "underline",
+};
+
+const th: React.CSSProperties = {
+  textAlign: "left",
+  padding: "8px 6px",
+  borderBottom: "2px solid #e5e7eb",
+  color: "#374151",
+};
+
+const td: React.CSSProperties = {
+  padding: "8px 6px",
+  borderBottom: "1px solid #e5e7eb",
+  color: "#4b5563",
 };

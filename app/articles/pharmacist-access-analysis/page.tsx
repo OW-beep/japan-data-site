@@ -3,6 +3,8 @@ import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
 import JsonLd from "@/components/JsonLd";
+import CrossScatter from "@/components/CrossScatter";
+import { analyzeCross } from "@/lib/crossAnalysis";
 
 export const metadata = {
   alternates: { canonical: "/articles/pharmacist-access-analysis" },
@@ -29,6 +31,38 @@ export default function Page() {
       c.name.includes(n)
     )
   );
+
+  // 掛け合わせ: 高齢化率・医師数との関係(実集計)
+  const crossAging = analyzeCross("aging", "pharmacist");
+  const crossDoctors = analyzeCross("doctors", "pharmacist");
+  const withAging = base
+    .map((c) => ({
+      ...c,
+      agingRate: (c.elderlyPopulation / c.population) * 100,
+      perElderly:
+        c.elderlyPopulation > 0
+          ? ((c.pharmacistsCount ?? 0) / c.elderlyPopulation) * 10000
+          : 0,
+    }))
+    .sort((a, b) => a.agingRate - b.agingRate);
+  const median = (vals: number[]) => {
+    const s = [...vals].sort((a, b) => a - b);
+    return s[Math.floor(s.length / 2)] ?? 0;
+  };
+  const agingQuartiles = [0, 1, 2, 3].map((i) => {
+    const q = withAging.slice(
+      Math.floor((i * withAging.length) / 4),
+      Math.floor(((i + 1) * withAging.length) / 4)
+    );
+    return {
+      label: `高齢化率 ${q[0].agingRate.toFixed(0)}〜${q[q.length - 1].agingRate.toFixed(0)}%`,
+      phMedian: median(q.map((c) => c.per100k)),
+      perElderlyMedian: median(q.map((c) => c.perElderly)),
+    };
+  });
+  const zeroTowns = withAging.filter((c) => c.pharmacistsCount === 0);
+  const zeroAging =
+    zeroTowns.reduce((s, c) => s + c.agingRate, 0) / Math.max(1, zeroTowns.length);
 
   const faq = [
     {
@@ -123,6 +157,56 @@ export default function Page() {
           </p>
         </div>
       )}
+
+      <div style={box}>
+        <h2>掛け合わせ分析：薬を必要とする人が多い街ほど、薬剤師は薄い</h2>
+        <p>
+          薬剤師数を高齢化率と掛け合わせると、直感とは逆の
+          関係が見えます。人口3,000人以上の
+          {crossAging?.n.toLocaleString()}自治体で相関係数は
+          {crossAging?.r.toFixed(2)}と、高齢化が進んだ自治体ほど
+          人口あたり薬剤師数が少ない傾向がありました。一方、
+          医師数との相関は{crossDoctors?.r.toFixed(2)}と強く、
+          薬剤師は「患者の多さ」よりも「医療機関の集積」に
+          付いて分布していることがうかがえます。
+        </p>
+        <CrossScatter xKey="aging" yKey="pharmacist" />
+        <RankingBarChart
+          items={agingQuartiles.map((q) => ({
+            name: q.label,
+            value: q.perElderlyMedian,
+            displayValue: `高齢者1万人あたり中央値 ${q.perElderlyMedian.toFixed(1)}人`,
+          }))}
+          barColor="#0e7490"
+        />
+        <p style={{ marginTop: 16, color: "#4b5563" }}>
+          高齢化率で自治体を4等分すると、最も若いグループの
+          薬剤師数は人口10万人あたり中央値
+          {agingQuartiles[0].phMedian.toFixed(0)}人、高齢者1万人あたり
+          {agingQuartiles[0].perElderlyMedian.toFixed(1)}人。
+          最も高齢化が進んだグループではそれぞれ
+          {agingQuartiles[3].phMedian.toFixed(0)}人・
+          {agingQuartiles[3].perElderlyMedian.toFixed(1)}人まで下がります。
+          薬剤師が0人の{zeroCount}町村も、平均高齢化率は
+          {zeroAging.toFixed(1)}%と全体より高めでした。
+        </p>
+        <p>
+          <strong>推察：</strong>調剤薬局は処方箋の枚数で経営が
+          成り立つため、病院・診療所が集まる場所に集まりやすく、
+          高齢者が多くても医療機関が少なければ薬局も増えにくい、
+          という構造が背景にあると考えられます。つまり
+          「高齢者が多い＝薬を受け取りやすい」とは限らず、
+          むしろ逆の地域ほど、かかりつけ薬局を早めに決めておく
+          価値が大きいと言えます。
+        </p>
+        <p>
+          <strong>読者への次の一手：</strong>引っ越しや親の住む街を
+          考えるときは、薬剤師数の順位だけでなく、①自宅から
+          通える範囲の薬局数、②かかりつけ薬剤師・お薬手帳の
+          活用、③通院先と薬局の距離の組み合わせを確認して
+          ください。自治体単位の数字は、その入口の物差しです。
+        </p>
+      </div>
 
       <div style={box}>
         <h2>データを読むときの注意点</h2>
