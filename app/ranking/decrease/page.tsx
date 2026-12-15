@@ -13,9 +13,9 @@ import RankingCommentary from "@/components/ranking/RankingCommentary";
 import RankingEditorial from "../../../components/ranking/RankingEditorial";
 export const metadata: Metadata = {
   alternates: { canonical: "/ranking/decrease" },
-  title: "全国自治体 人口が少ない自治体ランキング",
+  title: "人口が少ない自治体ランキング｜最も少ない青ヶ島村168人・1,000人未満は44自治体【2025年】",
   description:
-    "全国の市区町村を人口が少ない順にランキング。離島や山村など、日本で最も人口規模の小さな自治体を比較できます。",
+    "2025年国勢調査で、全国1,741自治体を人口が少ない順にランキング。最も少ないのは青ヶ島村168人、次いで渡名喜村233人・野迫川村289人。1,000人未満は44自治体、3,000人未満は192自治体です。市だけでなく町村も含みます。",
 };
 
 export default function Page() {

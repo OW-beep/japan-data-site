@@ -6,11 +6,11 @@ const PATH = "/en/tokyo-wards";
 
 export const metadata = {
   alternates: { canonical: PATH },
-  title: "Tokyo's 23 Special Wards Ranked by Income, Population & Density | Japan Municipal Data",
+  title: "Tokyo's 23 Wards Ranked: Largest Setagaya, Richest Minato, Densest Toshima | Japan Municipal Data",
   description:
-    "All 23 Tokyo wards in one table, ranked by population, density, ageing and income. Minato is the richest ward at ¥18.1M average income — 4.6x Adachi's ¥3.9M. Setagaya is the largest (954,737 people), Toshima the densest. 2025 census and tax data.",
+    "Largest ward Setagaya (954,737 people), richest Minato (¥18.1M average income, 4.6x Adachi's ¥3.9M), densest Toshima (23,182/km²). All 23 Tokyo wards in one table, ranked by population, density, ageing and income. 2025 census and tax data.",
   openGraph: {
-    title: "Tokyo's 23 Wards Ranked: Income, Population, Density & Ageing",
+    title: "Tokyo's 23 Wards Ranked: Largest Setagaya, Richest Minato, Densest Toshima",
     description:
       "Minato averages ¥18.1M income, Adachi ¥3.9M — a 4.6x gap inside one city. All 23 wards compared in one table (2025 census & tax data).",
     images: ["/images/og-default.png"],
