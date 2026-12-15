@@ -11,6 +11,7 @@ import { getMunicipalitiesPop, getCitiesPopWithTokyo23, isShi, shortName } from 
 const TIERS = [
   { min: 1_000_000, label: "100万人以上", href: "/articles/million-cities" },
   { min: 500_000, label: "50万人以上", href: "/ranking/large-cities" },
+  { min: 400_000, label: "40万人以上", href: undefined },
   { min: 300_000, label: "30万人以上", href: isReleased("/ranking/mid-cities") ? "/ranking/mid-cities" : undefined },
   { min: 200_000, label: "20万人以上", href: undefined },
   { min: 100_000, label: "10万人以上", href: undefined },
@@ -37,8 +38,12 @@ export function generateMetadata() {
   const c = (min: number) => counts.find((x) => x.min === min)!.shi.length;
   return {
     alternates: { canonical: "/articles/city-population-tiers" },
-    title: `人口規模別の都市一覧${use2025 ? "(2025年)" : ""}｜100万人以上${c(1_000_000)}市・50万人以上${c(500_000)}市・10万人以上${c(100_000)}市`,
-    description: `全国${shi.length}市を人口規模で区切ると、100万人以上は${c(1_000_000)}市(東京23区を足すと${c(1_000_000) + 1})、50万人以上${c(500_000)}市、30万人以上${c(300_000)}市、20万人以上${c(200_000)}市、10万人以上${c(100_000)}市。政令指定都市・中核市・市の人口要件もあわせて整理しました。`,
+    // 2026-12-15 CTR改善: GSC6か月で3,645表示・CTR2.06%・7.7位。
+    // クエリは「人口30万人 都市」「人口50万人以上の都市」「40万人 都市」など
+    // 規模の数字から入る形が多いため、タイトルに30万・50万・100万を並べ、
+    // 説明文にも40万人以上の市数を追加した。
+    title: `人口30万人・50万人・100万人以上の都市一覧${use2025 ? "【2025年】" : ""}何市ある？40万人台も`,
+    description: `全国${shi.length}市を人口規模で区切ると、100万人以上${c(1_000_000)}市・50万人以上${c(500_000)}市・40万人以上${c(400_000)}市・30万人以上${c(300_000)}市・10万人以上${c(100_000)}市${use2025 ? "(2025年国勢調査)" : ""}。30万人台・40万人台の都市名と、政令指定都市・中核市の人口要件も整理しました。`,
   };
 }
 

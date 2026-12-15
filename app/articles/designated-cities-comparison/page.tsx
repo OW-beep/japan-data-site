@@ -5,7 +5,7 @@ import RankingBarChart from "@/components/RankingBarChart";
 import JsonLd from "@/components/JsonLd";
 import CompareCTA from "@/components/CompareCTA";
 import AffiliateSlot from "@/components/AffiliateSlot";
-import { getMunicipalities } from "@/lib/municipalities";
+import { getMunicipalities2025 } from "@/lib/city2025";
 import { isDesignatedCity } from "@/lib/designatedCities";
 import type { City } from "@/lib/City";
 
@@ -13,10 +13,14 @@ import CityCompareTable from "@/components/CityCompareTable";
 import FuturePopulationTable from "@/components/FuturePopulationTable";
 export const metadata = {
   alternates: { canonical: "/articles/designated-cities-comparison" },
+  // 2026-12-15 CTR改善: GSC6か月で7,820表示・CTR2.19%・7.6位。
+  // 上位クエリ「政令指定都市 人口」「政令指定都市 人口 ランキング」に合わせ
+  // タイトル冒頭の語順を検索語に寄せ、上位3市の実数を並べた。
+  // あわせて本文データも令和7年国勢調査にそろえた(従来は2020年人口のままだった)。
   title:
-    "政令指定都市の人口ランキング【2025年国勢調査】1位は横浜市375万人｜20市すべて比較",
+    "政令指定都市 人口ランキング【2025年・20市一覧】横浜375万・大阪281万・名古屋235万",
   description:
-    "令和7年国勢調査による政令指定都市20市の人口ランキング。1位は横浜市（3,750,952人）、最下位は静岡市（658,781人）。100万人に届かない政令市は9市あります。",
+    "政令指定都市20市の人口ランキング一覧(2025年国勢調査)。横浜市375.1万人・大阪市280.5万人・名古屋市234.5万人から静岡市65.9万人まで全20市を比較。100万人に届かない政令市は9市、面積最大は浜松市1,558km²です。",
 };
 
 type Row = City & {
@@ -29,7 +33,7 @@ function agingOf(c: City): number | null {
 }
 
 export default function Page() {
-  const all = getMunicipalities();
+  const all = getMunicipalities2025();
 
   const cities: Row[] = all
     .filter((c) => isDesignatedCity(c.name))
@@ -136,6 +140,7 @@ export default function Page() {
       path="/articles/designated-cities-comparison"
       tags={["population", "aging", "geography"]}
       publishedAt="2026-09-30"
+      updatedAt="2026-12-15"
       top3={cities.slice(0, 3).map((c, i) => ({
         rank: i + 1,
         name: c.name,
@@ -359,6 +364,10 @@ export default function Page() {
         </p>
 
         <p>
+          <Link prefetch={false} href="/articles/designated-cities-area-analysis" style={link}>
+            政令指定都市 面積ランキング
+          </Link>
+          {" ｜ "}
           <Link prefetch={false} href="/articles/near-million-cities" style={link}>
             人口90万人・80万人都市一覧
           </Link>

@@ -4,15 +4,20 @@ import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
 import JsonLd from "@/components/JsonLd";
 import CompareCTA from "@/components/CompareCTA";
-import { getMunicipalities } from "@/lib/municipalities";
+import { getMunicipalities2025 } from "@/lib/city2025";
 import { prefectureOf } from "@/lib/rankingAnalysis";
 
 export const metadata = {
   alternates: { canonical: "/articles/prefectural-capital-population" },
+  // 2026-12-15 CTR改善: GSC6か月で2,588表示・CTR1.16%・7.7位。
+  // クエリ「県庁所在地 人口 ランキング」「県庁所在地より人口が多い市」に合わせ
+  // 語順を検索語に寄せ、2025年人口で本文も更新したところ、茨城県で
+  // つくば市が水戸市を上回り「県内最大でない県」は5県→6県に増えていた。
+  // その変化自体をタイトル・説明文の材料にした(東京都を除く46道府県が対象)。
   title:
-    "県庁所在地の人口ランキング【47都道府県】県内最大ではないのは5県（山口・福島・静岡・群馬・三重）",
+    "県庁所在地 人口ランキング【2025年・46道府県】1位横浜375万人、県内最大でないのは6県",
   description:
-    "県庁所在地の人口を一覧・ランキングで比較。県庁所在地は、その県で最も人口が多い都市とは限りません。全国の県庁所在地の人口を、県内の最大都市や県全体に占める割合と比べ、「県庁所在地が最大都市ではない県」を国勢調査のデータから洗い出しました。",
+    "県庁所在地の人口ランキング(2025年国勢調査・東京都を除く46道府県)。1位は横浜市375.1万人、最も人口が少ないのは鳥取市17.9万人。県庁所在地が県内最大の都市ではない県は6県に増え、茨城県ではつくば市(26.9万人)が水戸市(26.6万人)を上回りました。",
 };
 
 /** 都道府県庁所在地(東京都は特別区が23の自治体に分かれるため対象外) */
@@ -77,7 +82,7 @@ type Row = {
 };
 
 export default function Page() {
-  const all = getMunicipalities();
+  const all = getMunicipalities2025();
 
   const byPref = new Map<string, typeof all>();
   for (const c of all) {
@@ -165,6 +170,7 @@ export default function Page() {
       path="/articles/prefectural-capital-population"
       tags={["population", "geography"]}
       publishedAt="2026-10-01"
+      updatedAt="2026-12-15"
       top3={byCapitalPop.slice(0, 3).map((r, i) => ({
         rank: i + 1,
         name: `${r.pref} ${r.capital}`,
@@ -218,7 +224,15 @@ export default function Page() {
             </table>
             <p style={note}>
               東京都は、特別区が23の自治体に分かれているため対象外です。
-              人口は令和2年国勢調査に基づきます。
+              人口は令和7年国勢調査(確定値)に基づきます。
+            </p>
+            <p>
+              令和2年国勢調査では、県庁所在地が県内最大でない県は5県でした。
+              令和7年国勢調査では<strong>茨城県</strong>が加わり6県になっています。
+              2020年は水戸市270,685人・つくば市241,656人でしたが、
+              2025年は水戸市265,692人・つくば市268,832人と、
+              つくば市が3,140人上回りました。県庁所在地と県内最大都市の
+              順位は、人口の動きで入れ替わることがあります。
             </p>
           </>
         )}
