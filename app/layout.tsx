@@ -7,6 +7,7 @@ import localFont from "next/font/local";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME, ADSENSE_CLIENT_ID, CONTACT_EMAIL } from "@/lib/site";
 
@@ -191,6 +192,7 @@ export default function RootLayout({
 
         <Footer />
         <CookieConsent />
+        <GoogleAnalytics />
       </body>
     </html>
   );

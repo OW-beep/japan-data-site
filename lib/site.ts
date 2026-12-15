@@ -24,3 +24,12 @@ export const CONTACT_EMAIL = "openwave25@gmail.com";
  * 未設定の間は、フォームは出さず、メールでの案内だけを表示します。
  */
 export const FORMSPREE_FORM_ID = process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID ?? "";
+
+/**
+ * Google Analytics 4 (GA4) の測定ID (例: "G-XXXXXXXXXX")。
+ * コードには書かず、Vercel の環境変数 NEXT_PUBLIC_GA_MEASUREMENT_ID に
+ * 設定してください。未設定の間は計測タグ自体が出力されません。
+ * 設定後は再デプロイが必要です (NEXT_PUBLIC_ 変数はビルド時に埋め込まれます)。
+ */
+export const GA_MEASUREMENT_ID =
+  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "";

@@ -56,9 +56,14 @@ export default function Page() {
 
       <h2 style={h2}>アクセス解析ツールについて</h2>
       <p style={p}>
-        当サイトでは、サイトの利用状況を把握するためにアクセス解析ツールを導入する場合があります。
-        これらのツールはCookieを使用してデータを収集しますが、氏名・住所・電話番号など、
-        個人を特定できる情報は含まれません。
+        当サイトでは、サイトの利用状況を把握するためにGoogle Analytics（GA4）を利用しています。
+        Google AnalyticsはCookieを使用してデータを収集しますが、氏名・住所・電話番号など、
+        個人を特定できる情報は含まれません。収集を希望しない場合は、ブラウザのCookie設定を
+        無効にするか、Googleが提供する
+        <a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener noreferrer" style={link}>
+          オプトアウトアドオン
+        </a>
+        をご利用ください。
       </p>
 
       <h2 style={h2}>Cookieの無効化について</h2>
