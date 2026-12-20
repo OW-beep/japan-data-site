@@ -3,15 +3,17 @@ import type { Metadata } from "next";
 import RankCard from "../../../components/RankCard";
 import MetricBox from "../../../components/MetricBox";
 import { dataSources } from "../../../lib/dataSources";
-import BalanceRatioSummary from "../../../components/ranking/BalanceRatioSummary";
 import AdSense from "../../../components/AdSense";
 import DataAsOf from "../../../components/DataAsOf";
 import { getMunicipalities } from "../../../lib/municipalities";
 
 import RankingCommentary from "@/components/ranking/RankingCommentary";
+import RankingTools from "../RankingTools";
 import RankingEditorial from "@/components/ranking/RankingEditorial";
 export const metadata: Metadata = {
   alternates: { canonical: "/ranking/balance-ratio" },
+  // v52: 財政健全度スコアの構成指標のため、検索の入口は合成スコアに集約しnoindex(follow維持)。
+  robots: { index: false, follow: true },
   title: "全国自治体 経常収支比率ランキング｜財政の余裕度がわかる",
   description:
     "全国自治体の経常収支比率をランキング形式で比較。財政力指数だけでは見えない「新しい事業に回せる財政的な余裕」がある自治体、逆に自転車操業状態の自治体がわかります。",
@@ -75,6 +77,8 @@ export default function BalanceRatioRankingPage() {
         <p style={{ margin: "0 0 10px" }}>
           この指標は単年度の姿を映すため、大規模な建設事業や災害復旧の年には跳ね上がります。また、低いことがそのまま健全さとも限らず、必要な投資を先送りしていないかは別の視点が必要です。<a href="/ranking/finance" style={{ color: "#2563eb" }}>財政力指数</a>(税収の強さ)と並べると、「稼ぐ力」と「余裕」の違いが見えてきます。
         </p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}経常収支比率は、毎年必ずかかる支出（人件費・扶助費・公債費など）を、毎年入る収入でどれだけ賄えているかを示します。中央値89.5%、90%以上が790自治体と、半数近くは収入の9割以上が固定的な支出に充てられています。泊村44.5%のような低さは発電所立地の税収によるもので、一般的な自治体の姿ではありません。逆に100%を超える8自治体は、経常収入だけでは経常支出を賄えない水準です。ただし単年度の災害復旧や大規模事業で跳ねるため、推移で見ることが大切です。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}財政を確認する読者は、財政力指数（稼ぐ力）とこの比率（余裕）を組み合わせてください。稼ぐ力があっても支出が硬直していれば新しい事業の余地は小さく、稼ぐ力が弱くても交付税で財源が確保され、比率が安定している自治体もあります。出典は総務省「地方財政状況調査」2022年度決算、対象は全国1,741市区町村です。低いことが常に健全とは限らず、必要な投資の先送りがないかは施設の更新計画など別の資料で確認する必要があります。</p>
       </RankingEditorial>
 
       <MetricBox
@@ -89,12 +93,6 @@ export default function BalanceRatioRankingPage() {
       source={dataSources["balance-ratio"]}
       />
 
-      <BalanceRatioSummary
-        ranking={ranking.map((c) => ({
-          name: c.name,
-          value: c.ordinaryBalanceRatio ?? 0,
-        }))}
-      />
 
       <AdSense />
 
@@ -111,6 +109,7 @@ export default function BalanceRatioRankingPage() {
         ))}
       </div>
 
+      <RankingTools slug="balance-ratio" />
       <RankingCommentary slug="balance-ratio" />
 
     </main>

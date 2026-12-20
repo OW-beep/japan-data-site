@@ -37,8 +37,8 @@ export default function ReportsCTA({ slug }: { slug: string }) {
         この記事で扱った財政の数字は、1つの自治体について見ると
         人口・産業・医療・住宅や2050年までの将来試算とあわせて読むことで、
         その街の「現在地と伸びしろ」が立体的に見えてきます。
-        当サイトでは、全1,740自治体を同一基準で診断した
-        全17ページ前後のPDFレポート(単体1,980円・税込から)を用意しています。
+        当サイトでは、全1,741自治体を同一基準で診断した
+        全17ページ前後のPDFレポートを用意しています。
         泊村・夕張市・横浜市・つくば市・青ヶ島村の5件は、
         無料サンプルを全文公開中です。
       </p>
@@ -46,11 +46,8 @@ export default function ReportsCTA({ slug }: { slug: string }) {
         prefetch={false}
         href="/reports"
         style={{
-          display: "inline-block",
-          padding: "10px 18px",
-          background: "var(--indigo)",
-          color: "#fff",
-          textDecoration: "none",
+          color: "var(--indigo)",
+          textDecoration: "underline",
           fontWeight: 700,
           fontSize: 14,
         }}

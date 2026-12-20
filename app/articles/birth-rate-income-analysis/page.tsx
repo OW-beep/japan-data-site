@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 
 import ArticleLayout from "@/components/ArticleLayout";
 import JsonLd from "@/components/JsonLd";
@@ -116,7 +117,7 @@ function ExceptionTable({ rows }: { rows: typeof BOTH_HIGH }) {
 export default function Page() {
   return (
     <ArticleLayout
-      title="所得が高い街ほど子どもが生まれるのか｜出生率×課税所得を1,683自治体で掛け合わせ分析"
+      title="所得が高い街ほど子どもが生まれるのか｜出生率と課税所得、横ばいだった中央値"
       summary="合計特殊出生率と納税義務者1人あたり課税所得を1,683自治体で掛け合わせると、相関は-0.18。所得で4グループに分けても出生率の中央値は1.38〜1.44とほぼ横ばいで、「所得が高い街ほど出生率が高い」という姿は見えませんでした。出生率が高いのは沖縄・鹿児島の自治体、所得が高く出生率が低いのは東京の区。一方で、所得も出生率も高い街も28ありました。"
       heroLabel="出生率と課税所得の相関(1,683自治体)"
       heroValue="-0.18"
@@ -131,6 +132,7 @@ export default function Page() {
         { rank: 3, name: "所得400万円以上・出生率1.5以上の自治体", value: "28自治体" },
       ]}
     >
+      <ArticleDataNote slug="birth-rate-income-analysis" />
       <div style={box}>
         <h2>結論:所得の高さと出生率は、ほとんど関係していない</h2>
         <p>
@@ -291,7 +293,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>この分析の方法と限界</h2>
+        <h2>所得が高い街ほど子どもが生まれるのかの集計方法と、この数字で言えないこと</h2>
         <p>
           出生率は、厚生労働省「人口動態保健所・市区町村別統計」による
           合計特殊出生率(2018〜2022年の5年計)で、人口の少ない自治体では
@@ -308,7 +310,14 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>Q&amp;A</h2>
+        <h2>所得も出生率も高い28自治体——例外が示す条件</h2>
+        <p>所得で4グループに分けても出生率の中央値は1.38〜1.44とほぼ横ばいでしたが、所得も出生率も高い街は28あり、その共通点は大都市近郊で子育て世代が流入していることでした。逆に出生率が高いのは沖縄・鹿児島、所得が高く出生率が低いのは東京の区です。例外の28自治体は、所得の高さそのものではなく、子育て世代が住める住宅と通勤圏がそろう条件を示しています(推察)。</p>
+        <p>出生率は厚生労働省「人口動態保健所・市区町村別統計」の2018〜2022年5年計、課税所得は総務省<a href="https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/ichiran09_19.html" target="_blank" rel="noopener noreferrer" style={link}>「市町村税課税状況等の調」令和7年度</a>の納税義務者1人あたり課税対象所得です。年のずれがあるため、同じ世帯の所得と出生を結びつけたデータではありません。</p>
+        <p>判断してよいのは「所得の高さと出生率はほとんど関係していない」ことまでで、所得の高い街を選べば子育て環境が整うとは判断できません。次の一手は、候補地の保育定員・待機児童と家賃水準を出生率と並べて見ることです。</p>
+      </div>
+
+      <div style={box}>
+        <h2>所得が高い街ほど子どもが生まれるのかについてよくある質問</h2>
         {faq.map((f) => (
           <p key={f.q}>
             <strong>Q. {f.q}</strong>

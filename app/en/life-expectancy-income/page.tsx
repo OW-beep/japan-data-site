@@ -1,4 +1,6 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
+import OverseasContext from "../OverseasContext";
 
 import { SITE_NAME } from "@/lib/site";
 import { getLifeExpectancyUnits } from "@/lib/lifeExpectancy";
@@ -337,10 +339,14 @@ export default function Page() {
           平均寿命×課税所得の掛け合わせ分析
         </Link>
         . See also:{" "}
-        <Link prefetch={false} href="/en/life-expectancy" style={link}>
-          Where Do People Live Longest in Japan?
+        <Link prefetch={false} href="/en/healthcare-access" style={link}>
+          Growing Old in Japan: How Far Is the Doctor?
         </Link>
       </p>
+      <RepresentativeLinks current="life-expectancy-income" />
+      <OverseasContext>
+        <p style={{ margin: 0 }}>Japan's life expectancy is among the world's highest, and municipal life tables let us ask whether richer towns live longer within one country and one health system. Because health insurance is universal and care is nationally priced, the income gradient here is not mainly about buying better treatment — which makes the sex difference in the correlation (clear for men, weak for women) the most interesting part for international comparison.</p>
+      </OverseasContext>
     </main>
   );
 }

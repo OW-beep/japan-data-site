@@ -1,4 +1,6 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
+import DataYearBadge from "@/components/DataYearBadge";
 
 import { SITE_NAME } from "@/lib/site";
 
@@ -6,27 +8,30 @@ const PATH = "/en/municipal-savings";
 
 export const metadata = {
   alternates: { canonical: PATH },
-  title: "Japan's Municipal Savings: ¥7.1 Million per Resident in a Village of 168 | Japan Municipal Data",
+  // v50: English pages are narrowed to 10 flagship guides for indexing
+  // (niche fiscal-fund topic); this page stays reachable from /en with follow.
+  robots: { index: false, follow: true },
+  title: "Japan's Municipal Savings: ¥20.8 Million per Resident in Futaba | Japan Municipal Data",
   description:
-    "Every Japanese municipality keeps a fiscal adjustment fund — savings for disasters and revenue shocks. Divided by population, the leader is Aogashima, a volcanic island village of 168 people, at ¥7.13 million per resident, 133 times the national average. But the ranking is not about wealth: fiscally weak towns save the most per resident. The full cross-analysis of 1,740 municipalities.",
+    "Every Japanese municipality keeps a fiscal adjustment fund — savings for disasters and revenue shocks. Divided by population, the leader is Futaba in Fukushima, 211 residents in the 2025 census, at ¥20.78 million per resident; second is Aogashima, a volcanic island village of 168 people, at ¥7.13 million. But the ranking is not about wealth: fiscally weak towns save the most per resident. The full cross-analysis of all 1,741 municipalities.",
   openGraph: {
     title: "Japan's Municipal Savings, per Resident",
     description:
-      "Aogashima Village holds ¥7.13 million of municipal savings per resident — yet its total fund ranks 1,276th of 1,740. Why small, fiscally weak towns top Japan's savings table.",
+      "Futaba holds ¥20.78 million of municipal savings per resident and Aogashima ¥7.13 million — yet Aogashima's total fund ranks only 1,277th of 1,741 municipalities. Why small, fiscally weak towns top Japan's savings table.",
     images: ["/images/og-default.png"],
   },
 };
 
 const TOP: [string, string, string, string, string][] = [
+  ["Futaba", "Fukushima", "¥20,777,251", "¥4.38 billion", "211"],
   ["Aogashima", "Tokyo", "¥7,130,952", "¥1.20 billion", "168"],
   ["Okuma", "Fukushima", "¥6,302,022", "¥9.66 billion", "1,533"],
   ["Kamikitayama", "Nara", "¥4,160,000", "¥1.56 billion", "375"],
   ["Mikurajima", "Tokyo", "¥3,904,762", "¥1.15 billion", "294"],
-  ["Katsurao", "Fukushima", "¥3,887,560", "¥1.63 billion", "418"],
 ];
 
 const TIERS: [string, string][] = [
-  ["Under 1,000 residents", "¥1,150,285"],
+  ["Under 1,000 residents", "¥1,169,643"],
   ["1,000–5,000", "¥368,691"],
   ["5,000–10,000", "¥167,244"],
   ["10,000–50,000", "¥86,861"],
@@ -45,19 +50,27 @@ export default function Page() {
         {" / "}Municipal savings
       </p>
       <h1 style={{ fontSize: 34, fontWeight: 800, lineHeight: 1.35, marginBottom: 8 }}>
-        The Village of 168 People Holds ¥7.1 Million of Savings per Resident
+        ¥20.8 Million of Savings per Resident — in a Town of 211 People
       </h1>
       <p style={{ fontSize: 13, color: "#9ca3af", marginBottom: 20 }}>Published December 2, 2026</p>
+      <DataYearBadge
+        lang="en"
+        dataYear="Fund balances at FY2024 year-end (March 2025); population from the 2025 census"
+        source="MIC fund balance tables"
+        fetchedAt="2026-12-17"
+        revisedAt="2026-12-17"
+      />
       <p style={lead}>
         Every Japanese municipality keeps a fiscal adjustment fund — a
         savings account, with no fixed purpose, held against disasters and
-        sudden drops in tax revenue. Add up all 1,740 of them and the total
+        sudden drops in tax revenue. Add up all 1,741 municipalities and the total
         is ¥6.6 trillion (about $43 billion). Divide each town&apos;s fund by
         its population and the ranking turns upside down: the leader is{" "}
-        <strong>Aogashima</strong>, a village of 168 people living inside a
-        volcanic caldera south of Tokyo, with <strong>¥7,130,952</strong>{" "}
-        (about $46,000) of savings per resident — 133 times the national
-        average of ¥53,743. And the towns at the top are not the rich ones.
+        <strong>Futaba</strong> in Fukushima, with 211 residents in the 2025
+        census and <strong>¥20,777,251</strong> of savings per resident —
+        386 times the national average of ¥53,778. Second is Aogashima, a
+        village of 168 people living inside a volcanic caldera south of
+        Tokyo, at ¥7,130,952. And the towns at the top are not the rich ones.
       </p>
 
       <section style={card}>
@@ -87,17 +100,17 @@ export default function Page() {
           </table>
         </div>
         <p style={{ ...para, marginBottom: 0 }}>
-          Nine of the top ten have fewer than 1,500 residents: island
+          Nine of the top ten have fewer than 1,500 residents: towns in
+          Fukushima (Futaba, Okuma, Katsurao, Iitate), island
           villages in Tokyo&apos;s Izu chain (Aogashima, Mikurajima,
-          Toshima), mountain villages in Nara (Kamikitayama, Nosegawa,
-          Shimokitayama), and towns in Fukushima (Okuma, Katsurao, Iitate).
+          Toshima), and mountain villages in Nara (Kamikitayama, Nosegawa).
           Fukushima&apos;s presence is structural, not a sign of surplus:
           reconstruction money has accumulated in these towns&apos; funds
           while their census populations — Okuma hosts the Fukushima Daiichi
           nuclear plant and is still rebuilding its resident base — remain
           far below pre-disaster levels. The median municipality holds
-          ¥96,540 per resident, notably more than the population-weighted
-          average of ¥53,743, because big cities pull the average down.
+          ¥96,591 per resident, notably more than the population-weighted
+          average of ¥53,778, because big cities pull the average down.
         </p>
       </section>
 
@@ -124,11 +137,11 @@ export default function Page() {
         <p style={para}>
           The correlation between savings per resident and population (both
           in logarithms) is −0.82 — about as strong as social statistics
-          get. A village under 1,000 people has a median of ¥1.15 million
-          per resident; a city over 500,000 has ¥23,367, a 49-fold gap.
+          get. A village under 1,000 people has a median of ¥1.17 million
+          per resident; a city over 500,000 has ¥23,367, a 50-fold gap.
           Aogashima makes the point cleanly: its fund of about ¥1.2 billion
-          ranks only 1,276th of 1,740 municipalities in absolute terms. It
-          tops the per-resident table purely because 168 is the smallest
+          ranks only 1,277th of the 1,741 municipalities in absolute terms. It
+          sits second in the per-resident table purely because 168 is the smallest
           municipal population in Japan. For a tiny village, though, that
           arithmetic is real policy: a fund of a few hundred million yen is
           the difference between coping with a landslide or a failed
@@ -153,8 +166,8 @@ export default function Page() {
           municipalities into four bands by fiscal strength index (own tax
           revenue relative to standard spending needs), and the weakest
           band&apos;s median savings per resident is ¥311,973, against
-          ¥42,573 for the strongest band: a 7.3-fold gap in the
-          &quot;wrong&quot; direction (correlation −0.57). Fifteen of the
+          ¥42,722 for the strongest band: a 7.3-fold gap in the
+          &quot;wrong&quot; direction (correlation −0.56). Fourteen of the
           top twenty savers have a fiscal strength index under 0.3. Towns
           with thin tax bases depend on transfers from the national
           government, and prudence — plus a small denominator — turns those
@@ -181,7 +194,7 @@ export default function Page() {
           savings measure smallness and caution, not prosperity — read them
           alongside the fiscal strength index and population trend, never
           alone. Second, totals and per-resident figures tell opposite
-          stories: Aogashima is first per resident and 1,276th in total;
+          stories: Aogashima is second per resident and 1,277th in total;
           Osaka is first in total and middling per resident. Third, a large
           fund is not idle money by definition: for the Fukushima towns it
           is reconstruction finance in waiting, and for small villages it
@@ -203,8 +216,11 @@ export default function Page() {
           and Communications&apos; published fund balance tables for
           municipalities; redemption and special-purpose funds are
           excluded. Population is the 2025 census. Per-resident figures,
-          medians and correlations were computed by this site across the
-          1,740 municipalities with both values available; designated
+          medians and correlations were computed by this site across all
+          1,741 of Japan&apos;s municipalities (the original fund table was
+          re-retrieved on December 17, 2026, to verify coverage; an earlier
+          version of this analysis excluded Futaba, whose 2020 census
+          population was zero); designated
           cities are counted whole, and Tokyo&apos;s 23 wards individually.
           Fiscal strength indices are compiled from the ministry&apos;s
           local finance survey; hometown-tax receipts are from the
@@ -223,24 +239,7 @@ export default function Page() {
           </Link>
           .
         </p>
-        <p style={{ ...para, marginBottom: 0 }}>
-          More in English:{" "}
-          <Link prefetch={false} href="/en/fiscal-health" style={link}>
-            Fiscal strength: the towns that fund themselves
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/island-villages" style={link}>
-            Life on Japan&apos;s island villages, in data
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/water-bills" style={link}>
-            Why water bills differ 8x across Japan
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/furusato-hometown-tax" style={link}>
-            Furusato nozei: Japan&apos;s hometown tax, explained
-          </Link>
-        </p>
+        <RepresentativeLinks current="municipal-savings" />
       </section>
 
       <p style={{ fontSize: 12, color: "#9ca3af" }}>

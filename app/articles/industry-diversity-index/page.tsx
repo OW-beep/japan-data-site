@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -98,6 +99,7 @@ export default function Page() {
         { rank: 3, name: top10[2].name, value: `HHI ${top10[2].hhi.toFixed(3)}` },
       ]}
     >
+      <ArticleDataNote slug="industry-diversity-index" />
       <div style={box}>
         <p style={lead}>
           「産業が特定分野に偏っている地域は、その産業が
@@ -204,7 +206,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>このデータを読むときの注意点</h2>
+        <h2>産業構造の多様性指数で見落としやすい前提</h2>
 
         <p>
           HHIはあくまで統計的な集中度を示す指標であり、
@@ -246,8 +248,22 @@ export default function Page() {
         }}
       />
 
-      <div style={box}>
-        <h2>まとめ</h2>
+            <div style={box}>
+        <h2>草津町・箱根町と横浜町——一極集中の財政が豊かになる逆説の正体</h2>
+        <p>産業が最も一極集中している自治体には、東京都心部の区と、群馬県草津町・神奈川県箱根町のような観光地が並びます。都心部ではオフィス・金融・専門サービス業への集中、観光地では宿泊・飲食業への集中という違いはあっても、第3次産業への依存度が9割前後という点は共通しています。反対に最もバランス型の青森県横浜町をはじめ、分散型の上位は人口数千人規模の農山漁村で、農業・漁業、地場の製造業、地域内のサービス業が併存する姿です。</p>
+        <p>一極集中している自治体の財政力指数の平均が、バランス型の自治体を大きく上回るという逆説の背景は単純です。一極集中型の多くはサービス業が突出して発達した経済規模の大きい地域であり、バランス型の多くは第1次産業から抜け出せていない経済規模の小さい農山漁村です。ハーフィンダール指数が示しているのは産業の多様性そのものより、地域経済がサービス業中心の都市型に発展しているかどうかの裏返しである可能性が高いと言えます。3産業が均等なら約0.333、完全依存なら1.0という物差しの性格を踏まえて読むことが大切です。</p>
+        <ol>
+          <li>指数の順位を見たら、第1次・第2次・第3次産業の内訳を確認する</li>
+          <li>一極集中型では、都心型か観光型かで依存の性質を分ける</li>
+          <li>バランス型では、経済規模そのものの大きさもあわせて見る</li>
+          <li>財政力指数と重ねて、集中が豊かさに結びついているかを確認する</li>
+        </ol>
+        <p>産業別就業者数の原典は総務省統計局の国勢調査です。指数は当サイトが就業者比率から算出した独自の加工です。</p>
+        <p>出典の確認先：<a href="https://www.stat.go.jp/data/kokusei/index.html" target="_blank" rel="noopener noreferrer" style={link}>総務省統計局「国勢調査」</a></p>
+      </div>
+
+<div style={box}>
+        <h2>産業構造の多様性指数から言えること</h2>
 
         <p>
           産業構造の多様性指数を独自に算出したことで、

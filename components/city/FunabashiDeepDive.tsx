@@ -19,7 +19,7 @@ import type { City } from "@/lib/City";
  *   (クライアントJS・外部API・地図ライブラリは使わない)。
  * ・近隣都市の位置関係は、静的なSVGタイルマップ(模式図)で示す。
  * ・姉妹サイト「CivicScope船橋」への動線を、導入部と末尾CTAに置く。
- * ・順位は「全国1,740自治体(政令指定都市の区・東京都特別区部を除く)」
+ * ・順位は「全国1,741自治体(政令指定都市の区・東京都特別区部を除く)」
  *   での位置を示す物差しであり、自治体の優劣を示すものではない。
  */
 
@@ -69,7 +69,7 @@ export default function FunabashiDeepDive() {
   const me = munis.find((c) => c.code === CODE);
   if (!me) return null;
 
-  const total = munis.length; // 1,740
+  const total = munis.length; // 1,741
   const byCode = new Map(munis.map((c) => [c.code, c]));
 
   // --- 人口(2020→2025) ---
@@ -442,7 +442,7 @@ export default function FunabashiDeepDive() {
         <h3 style={h3}>ベッドタウンでありながら、自己完結度が高い</h3>
         <p style={p}>
           船橋市は東京のベッドタウンと見られがちですが、昼間人口は{num(me.daytimePopulation ?? 0)}人、
-          昼間人口比率は{daytimeRatio?.toFixed(1)}あります。近隣の市川市(81)・松戸市(82)と比べても昼間の厚みがあり、
+          昼間人口比率は{daytimeRatio?.toFixed(1)}%あります。近隣の市川市(81)・松戸市(82)と比べても昼間の厚みがあり、
           大型小売店{num(me.largeRetailStoreCount ?? 0)}店・小売店舗{num(me.retailStoreCount ?? 0)}店の集積が、
           市内の雇用と消費を下支えしています。「寝に帰るだけの街」ではなく、昼も人が集まる街であることが、
           人口の維持を下支えする条件の一つになっています。

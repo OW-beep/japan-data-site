@@ -35,7 +35,7 @@ import { searchRakutenItems } from "@/lib/rakuten";
  *   reason が "no_results"   → 楽天側で該当商品が0件(Vercelのログに [rakuten] の詳細が出る)
  *   reason が "no_city"      → 自治体そのものではないコード(区・集計行など)
  */
-const OK = "public, s-maxage=21600, stale-while-revalidate=86400";
+const OK = "public, s-maxage=86400, stale-while-revalidate=86400";
 const MISS = "public, s-maxage=3600";
 
 export async function GET(_req: Request, { params }: { params: Promise<{ code: string }> }) {

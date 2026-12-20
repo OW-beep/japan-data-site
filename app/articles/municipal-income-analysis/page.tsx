@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
 import CrossInsight from "@/components/CrossInsight";
@@ -120,6 +121,7 @@ export default function Page() {
       dataNote="令和7年度の課税は、令和6年中の所得にもとづきます。住民税は1月1日の住所の市町村で課税されるため、勤務地ではなく、住んでいる場所の統計です。"
       top3={top20.slice(0, 3).map((r, i) => ({ rank: i + 1, name: r.name, value: man(r.income) }))}
     >
+      <ArticleDataNote slug="municipal-income-analysis" />
       <div style={box}>
         <p style={lead}>
           「所得が高い街は、どこなのか」。この疑問に、総務省が公表する令和7年度の課税データで答えます。
@@ -283,8 +285,17 @@ export default function Page() {
 
       <CrossInsight slug="municipal-income-analysis-keicar" cfg={ARTICLE_CROSS["municipal-income-analysis"]} />
 
+      
+
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>町村で所得が高い街は、都市とは中身が違う</h2>
+        <p>納税義務者1人あたり課税対象所得の上位には大都市の区が並びますが、町村で上位に入る自治体は中身が異なります。工場や発電所の立地、農業の好調、少数の高所得者による平均の押し上げなど、理由はさまざまです。平均値は分布の形を教えてくれないため、同じ金額でも「全体に所得が高い街」と「一部の所得が平均を引っ張る街」が混ざっています。所得が控えめな自治体についても、住居費の低さや自給的な暮らしまで含めると、生活の豊かさの順位とは一致しません。</p>
+        <p>原典は総務省「市町村税課税状況等の調」（令和7年度）で、課税対象所得は所得控除前の額です。年収（収入）とは異なる定義であり、住民税は1月1日の住所地で課税されるため勤務地ではなく居住地の統計です。定義の確認は<a href="https://www.e-stat.go.jp/" target="_blank" rel="noopener noreferrer" style={link}>e-Stat</a>からたどれます。</p>
+        <p>この数字の使い方は、①所得の高さを「稼げる仕事の土台」の目安として見る、②地価や家賃と重ねて住居費を引いた残りを比べる、③町村の上位は税源や産業の理由を確認する、④自分の職種の求人が実際にあるかを別に調べる、の順です。平均所得の順位から自分の収入を予測することはできません。</p>
+              <p>都道府県で比べた場合も、平均所得の高い県と低い県の差は、産業構造と大都市の有無で説明できる部分が大きくなります。所得の中身（給与所得・事業所得・譲渡所得など）の構成比を見ると、同じ平均でも稼ぎ方の違いが見えてきます。移住を考える読者にとって大事なのは、平均所得の順位よりも、自分の職種の仕事がその地域にあり、住居費を引いた後にいくら残るかです。所得が高い街は地価も高い傾向があるため、収入と支出を両面で比べることが、数字に振り回されない読み方になります。</p>
+      </div>
+<div style={box}>
+        <h2>所得が高い市区町村の結論と、次の確認先</h2>
         <p style={{ margin: 0 }}>
           令和7年度の課税データでは、納税義務者1人あたりの課税対象所得は、全国の合計で{national.toFixed(1)}万円。{fullName(top.name)}の
           {man(top.income)}から、{fullName(bottom.name)}の{man(bottom.income)}まで、約{(top.income / bottom.income).toFixed(1)}倍の差があります。

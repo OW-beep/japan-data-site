@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 
 import ArticleLayout from "@/components/ArticleLayout";
 import JsonLd from "@/components/JsonLd";
@@ -77,7 +78,7 @@ function BandChart() {
 export default function Page() {
   return (
     <ArticleLayout
-      title="2050年も人口が保たれる街は、いま財政に余裕がある街なのか｜将来推計×財政力の掛け合わせ分析"
+      title="2050年も人口が保たれる街は財政にも余裕があるのか｜将来推計と財政力指数、相関0.73と例外"
       summary="社人研の2050年人口推計(2020年=100)と財政力指数を1,705自治体で掛け合わせると、相関は0.73。2050年も人口が保たれる自治体は財政力の中央値が0.87、4割以上減る自治体は0.27でした。ただし例外もあり、人口が減っても発電所や観光の税源で財政が強い街、人口が保たれるのに財政の土台が薄い村もあります。「将来の人口」と「いまの財政」は重なるけれど、同じではありません。"
       heroLabel="2050年人口指数と財政力指数の相関(1,705自治体)"
       heroValue="0.73"
@@ -92,6 +93,7 @@ export default function Page() {
         { rank: 3, name: "4割以上減る自治体(指数60未満)の財政力指数の中央値", value: "0.27" },
       ]}
     >
+      <ArticleDataNote slug="future-population-fiscal-analysis" />
       <div style={box}>
         <h2>結論:将来の人口といまの財政は、強く重なっている</h2>
         <p>
@@ -280,7 +282,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>この分析の方法と限界</h2>
+        <h2>2050年も人口が保たれる街は、いま財政に余裕がある街なのかの方法と、結果の受け取り方</h2>
         <p>
           将来人口は、国立社会保障・人口問題研究所
           『日本の地域別将来推計人口(令和5(2023)年推計)』
@@ -299,7 +301,14 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>Q&amp;A</h2>
+        <h2>発電所・観光の税源という例外——人口と財政は重なるが同じではない</h2>
+        <p>相関0.73と強い関係でも、人口が減っても発電所や観光の税源で財政が強い街、人口が保たれるのに財政の土台が薄い村が存在します。前者は立地税源が人口減少を補い、後者は人口がいても自前の税収が細い構造です。財政力指数は過去の決算の姿であり、将来人口は仮定に基づく推計です。2つの時間軸の違う数字を重ねている点が、この分析の限界です。</p>
+        <p>将来推計の前提は国立社会保障・人口問題研究所<a href="https://www.ipss.go.jp/pp-shicyoson/j/shicyoson23/t-page.asp" target="_blank" rel="noopener noreferrer" style={link}>「日本の地域別将来推計人口(令和5年推計)」</a>、財政力指数は総務省<a href="https://www.soumu.go.jp/iken/jokyo_chousa_shiryo.html" target="_blank" rel="noopener noreferrer" style={link}>「地方財政状況調査」</a>に基づく収録値です。対象1,705自治体では政令指定都市の区を自治体単位にそろえて除外しています。</p>
+        <p>判断してよいのは「将来人口が保たれる街は、いまの財政も強い傾向がある」までで、どちらか一方から他方を保証することはできません。次の一手は、候補地の直近決算(財政力指数の推移)と人口実績の推移を並べて見ることです。</p>
+      </div>
+
+      <div style={box}>
+        <h2>2050年も人口が保たれる街は、いま財政に余裕がある街なのかについてよくある質問</h2>
         {faq.map((f) => (
           <p key={f.q}>
             <strong>Q. {f.q}</strong>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
 import { pickCities } from "@/lib/citySets";
@@ -116,6 +117,7 @@ export default function Page() {
       dataNote="推計は、令和2(2020)年の国勢調査を基準に、出生中位・死亡中位の仮定でつくった「将来の見通し」で、確定した未来ではありません。"
       top3={byIdx.slice(0, 3).map((r, i) => ({ rank: i + 1, name: r.it.name, value: `2020年の${r.m.idx.toFixed(1)}%` }))}
     >
+      <ArticleDataNote slug="future-million-cities" />
       <div style={box}>
         <p style={lead}>
           「100万人都市」は、これからも100万人を保てるのか。国立社会保障・人口問題研究所の将来推計(令和5年推計)で、2050年までを見ると、
@@ -337,8 +339,17 @@ export default function Page() {
         </ul>
       </div>
 
+      
+
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>人口が増える都市でも75歳以上は増える——推計の読み方</h2>
+        <p>100万人都市の将来推計で見落としやすいのは、総人口が増える都市でも75歳以上の人口は増えるという点です。人口の維持と年齢構成の若さは別の話で、医療・介護の需要は総人口ではなく高齢者数で動きます。逆に100万人を割り込む推計の都市も、都市機能が急に失われるわけではありません。境界線の上下は制度や印象の問題で、暮らしの変化はなだらかに進みます。</p>
+        <p>推計の原典は国立社会保障・人口問題研究所の<a href="https://www.ipss.go.jp/pp-shicyoson/j/shicyoson23/t-page.asp" target="_blank" rel="noopener noreferrer" style={link}>日本の地域別将来推計人口</a>です。推計は出生・死亡・移動の前提を置いた計算で、将来の確定値ではありません。前提が変われば結果も変わるため、2050年の1つの数字ではなく、増減の方向と幅として読むのが正しい使い方です。</p>
+        <p>暮らしの判断に使う手順は、①総人口の方向で街の規模感をつかむ、②75歳以上の増減で医療・介護の需要の方向を見る、③自分の年代が2050年に何歳かと重ねる、④推計の前提（移動が続くか等）が候補地に当てはまるかを確認する、の順です。推計だけで移住先を決めることはできませんが、「20年後もサービスが続くか」を考える材料にはなります。</p>
+              <p>もう一つの反例として、全国の5万人以上の市で見ると、2050年に5万人を割り込む市が相当数あります。大都市の将来だけを見ると日本の都市は安定して見えますが、地方の中核都市では規模帯そのものが下がっていく推計です。移住や出店で地方都市を候補にする場合は、その市が2050年にどの規模帯にいるかと、近隣のより大きな都市までの距離をセットで見る必要があります。逆に、規模が下がっても医療・教育の拠点機能が残る市もあり、人口の線だけで街の将来を決めることはできません。推計は「備えるための地図」であり、確定した未来ではない点が最後の注意点です。</p>
+      </div>
+<div style={box}>
+        <h2>100万人都市は2050年にどうなる、数字の先にあるもの</h2>
         <p style={{ margin: 0 }}>
           将来推計では、2050年に100万人を割る100万人都市は、{falls.length > 0 ? falls.map((r) => r.it.name).join("・") : "ありません"}だけで、
           人口が増える推計の{grows.length > 0 ? grows.map((r) => r.it.name).join("・") : "都市"}と、減る推計の都市に分かれます。{allOldUp ? "しかし、75歳以上が増えるのは、すべての都市に共通です。" : ""}

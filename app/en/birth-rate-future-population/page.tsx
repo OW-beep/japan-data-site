@@ -1,4 +1,6 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
+import OverseasContext from "../OverseasContext";
 
 import { SITE_NAME } from "@/lib/site";
 import { getCities } from "@/lib/getCities";
@@ -334,14 +336,14 @@ export default function Page() {
           出生率×将来推計人口の掛け合わせ分析
         </Link>
         . See also:{" "}
-        <Link prefetch={false} href="/en/growing-towns" style={link}>
-          Japan Is Shrinking — But These Towns Are Still Growing
-        </Link>{" "}
-        and{" "}
-        <Link prefetch={false} href="/en/future-2050" style={link}>
-          Japan in 2050: The Projection Map
+        <Link prefetch={false} href="/en/shrinking-towns" style={link}>
+          The Fastest-Shrinking Towns in Japan
         </Link>
       </p>
+      <RepresentativeLinks current="birth-rate-future-population" />
+      <OverseasContext>
+        <p style={{ margin: 0 }}>A total fertility rate above replacement level does not guarantee a growing town. What matters is how many women of childbearing age actually live there, which is why some high-fertility towns in this analysis still shrink in official projections to 2050. Readers comparing Japan with higher-fertility countries should watch the age structure and migration columns, not the fertility headline alone.</p>
+      </OverseasContext>
     </main>
   );
 }

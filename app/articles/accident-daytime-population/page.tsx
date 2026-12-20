@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 
 import ArticleLayout from "@/components/ArticleLayout";
 import JsonLd from "@/components/JsonLd";
@@ -9,6 +10,7 @@ import { pearson } from "@/lib/rankingAnalysis";
 
 export const metadata = {
   alternates: { canonical: "/articles/accident-daytime-population" },
+  robots: { index: false, follow: true },
   title:
     "交通事故が多い街は、昼間人口で割ると入れ替わる？夜間人口あたりと昼間人口あたりを比べた",
   description:
@@ -124,6 +126,11 @@ export default function Page() {
         value: `昼間では${r.rankDay}位`,
       }))}
     >
+      <ArticleDataNote slug="accident-daytime-population" />
+      <div style={box}>
+        <p>分母の選び方による順位の入れ替わりは、代表記事「交通事故発生件数ランキング分析」に統合しました。事故の件数・重大になる割合・年齢別の姿をあわせて読めるよう、最新の読み方は<Link prefetch={false} href="/articles/traffic-accident-analysis" style={link}>代表記事</Link>をご覧ください。このページは統合前の詳細として残しています。</p>
+      </div>
+
       <div style={box}>
         <h2>結論:「夜間人口あたり」の上位は、昼間人口で割ると大きく入れ替わる</h2>
 
@@ -235,7 +242,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>この記事のデータについて(独自の加工)</h2>
+        <h2>交通事故が多い街は、昼間人口で割ると入れ替わるの集計の前提と出典</h2>
 
         <ul>
           <li>
@@ -289,7 +296,7 @@ export default function Page() {
       />
 
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>交通事故が多い街は、昼間人口で割ると入れ替わる、数字の先にあるもの</h2>
 
         <p>
           人口あたりの事故は、何で割るかによって、順位が変わります。夜間人口あたりで

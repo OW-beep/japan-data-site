@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -56,6 +57,7 @@ export default function Page() {
         { rank: 3, name: top12[2].name, value: `${top12[2].marriageRate.toFixed(2)}件` },
       ]}
     >
+      <ArticleDataNote slug="marriage-rate-analysis" />
       <div style={box}>
         <p style={lead}>
           婚姻率は、人口1,000人あたりの年間婚姻件数を示す
@@ -191,7 +193,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>データを読むときの注意点</h2>
+        <h2>婚姻率を読む前に押さえる前提</h2>
 
         <p>
           婚姻件数の統計は、婚姻届を提出した際の夫婦の住所を
@@ -207,8 +209,17 @@ export default function Page() {
         </p>
       </div>
 
+      
+
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>全国1位は山梨県忍野村——婚姻率の分母を考える</h2>
+        <p>婚姻率（人口千人あたり婚姻件数）全国1位は東京都心の区ではなく山梨県忍野村でした。人口の小さい自治体では婚姻件数のわずかな変動で率が大きく動きます。同じ東京都でも都心の区と郊外の市で結果が対極になるのは、年齢構成の違いが大きいためです。若い単身者が多い都心では婚姻件数も多くなりますが、それは「結婚しやすい街」というより「結婚する年代が集まる街」の姿です。婚姻率は子育てのしやすさとは別の指標です。</p>
+        <p>婚姻件数の原典は人口動態統計で、<a href="https://www.e-stat.go.jp/" target="_blank" rel="noopener noreferrer" style={link}>e-Stat</a>で確認できます。婚姻届は届出地と住所地のどちらでも出せるため、件数の数え方にも前提があります。率の分母は総人口であり、未婚者の割合や年齢構成は含まれません。</p>
+        <p>読み方の手順は、①婚姻率で若い世代の集まり方を掴む、②年齢構成と単身世帯割合を重ねる、③小規模自治体の上位は件数の変動幅を疑う、④子育て環境は保育・医療の指標で別に見る、の順です。婚姻率の高低で街の魅力を決めることはできませんが、人口の動きの手がかりにはなります。</p>
+              <p>婚姻率は「子育てのしやすさ」とは別の指標です。結婚する年代が集まる都心では率が高くても、子育て世代は郊外へ移る場合があります。逆に婚姻率が中位でも、子育て世代の転入が続く街はあります。人生の段階ごとに住む場所が変わる都市圏では、婚姻率・出生率・子どもの割合がそれぞれ違う場所で高くなります。街選びでは、自分の次の段階（結婚・子育て・老後）に必要な条件がその街にあるかを見ることが大事で、現在の段階の指標だけで決めると、数年後に住み替えが必要になる場合があります。</p>
+      </div>
+<div style={box}>
+        <h2>婚姻率の結論と、次の確認先</h2>
 
         <p>
           婚姻率ランキングは、東京都心の特別区が全国トップ

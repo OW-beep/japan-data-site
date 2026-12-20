@@ -1,4 +1,6 @@
 import Link from "next/link";
+import ArticlePrimarySource from "@/components/ArticlePrimarySource";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 
 import ArticleLayout from "@/components/ArticleLayout";
 import JsonLd from "@/components/JsonLd";
@@ -183,7 +185,7 @@ function TownTable({
 export default function Page() {
   return (
     <ArticleLayout
-      title="子どもが多い街は、2050年も人が残るのか｜出生率×将来推計人口を1,655自治体で掛け合わせ分析"
+      title="子どもが多い街は2050年も人が残るのか｜出生率と人口維持率、徳之島町と流山市の例外"
       summary="合計特殊出生率と2050年人口維持率(2020年=100)を1,655自治体で掛け合わせると、順位相関は0.20と弱い関係でした。出生率2.25で最も高い徳之島町でも維持率は60.8%、出生率1.8以上の73自治体のうち34は70%未満です。一方、出生率1.59の流山市は120.9%。将来の人口を強く映していたのは出生率単独ではなく、いまの年齢構成と人の出入りでした。"
       heroLabel="出生率と2050年人口維持率の順位相関(1,655自治体)"
       heroValue="0.20"
@@ -198,6 +200,7 @@ export default function Page() {
         { rank: 3, name: "出生率1.8以上の73自治体のうち、維持率70%未満", value: "34自治体" },
       ]}
     >
+      <ArticleDataNote slug="birth-rate-future-population-analysis" />
       <div style={box}>
         <h2>結論:出生率の高さは、将来の人口を少しだけ映す。決めるのは年齢構成と人の出入り</h2>
         <p>
@@ -375,7 +378,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>この分析の方法と限界</h2>
+        <h2>子どもが多い街は、2050年も人が残るのかの集計方法と、この数字で言えないこと</h2>
         <p>
           出生率は厚生労働省「人口動態保健所・市区町村別統計」の
           2018〜2022年の5年計による合計特殊出生率で、直近単年の
@@ -396,7 +399,14 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>Q&amp;A</h2>
+        <h2>徳之島町と流山市——出生率の両端にある例外</h2>
+        <p>出生率が最も高い徳之島町(2.25)でも2050年の人口維持率は60.8%にとどまり、出生率1.8以上の73自治体のうち34は維持率70%未満でした。逆に出生率1.59の流山市は120.9%です。この対比が示すのは、出生率は「女性1人あたりの子どもの数」であって、子どもを産む世代そのものの人数や、進学・就職で出ていく人の流れを含まないということです。島しょ部では若い世代の流出が、都市近郊では子育て世代の流入が、将来人口を大きく左右します。</p>
+        <p>推計の前提は国立社会保障・人口問題研究所<a href="https://www.ipss.go.jp/pp-shicyoson/j/shicyoson23/t-page.asp" target="_blank" rel="noopener noreferrer" style={link}>「日本の地域別将来推計人口(令和5年推計)」</a>で確認できます。出生中位・死亡中位の仮定に基づく見通しであり、移住政策や企業立地で前提が変われば結果も変わります。</p>
+        <p>判断してよいのは「出生率が高い街は将来人口の面で少し有利な傾向がある」までで、「出生率が高いから人口は残る」とは言えません。次の一手は、候補地の年齢構成(20〜39歳の割合)と直近の転入超過を出生率と並べて見ることです。3つがそろって初めて、将来の姿の見当がつきます。</p>
+      </div>
+
+      <div style={box}>
+        <h2>子どもが多い街は、2050年も人が残るのかの疑問に答える</h2>
         {faq.map((f) => (
           <p key={f.q}>
             <strong>Q. {f.q}</strong>
@@ -405,6 +415,13 @@ export default function Page() {
           </p>
         ))}
       </div>
+
+      <ArticlePrimarySource
+        source="秋田県「移住支援金制度について」"
+        quote="転入先の市町村に、移住支援金の申請日から5年以上、継続して居住する意思を有していること"
+        href="https://www.pref.akita.lg.jp/pages/archive/56289"
+        reading="出生率や将来推計は街の将来像の入口にすぎません。移住を前提に候補を絞る場合は、支援制度の居住条件のように、数年単位の拘束を伴う具体条件を公式要綱で確認することが、推計の数字より先に効く場合があります。制度の要件は市町村ごとに異なるため、転入前の確認が前提です。"
+      />
 
       <JsonLd
         data={{

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
 
 import { SITE_NAME } from "@/lib/site";
 
@@ -6,13 +7,14 @@ const PATH = "/en/fiscal-health";
 
 export const metadata = {
   alternates: { canonical: PATH },
+  robots: { index: false, follow: true },
   title: "Fiscal Strength in Japan: The Towns That Fund Themselves | Japan Municipal Data",
   description:
-    "Only 70 of Japan's 1,717 fiscally-measured municipalities can fund standard services from their own taxes. The fiscal strength index ranking — nuclear plants, ports, resorts and one very rich Tokyo suburb — and why rich finances don't always mean a growing town.",
+    "Only 70 of Japan's 1,718 fiscally-measured municipalities can fund standard services from their own taxes. The fiscal strength index ranking — nuclear plants, ports, resorts and one very rich Tokyo suburb — and why rich finances don't always mean a growing town.",
   openGraph: {
     title: "Fiscal Strength: The Towns That Fund Themselves",
     description:
-      "A fiscal strength index of 1.0 means self-funding. Only 70 of 1,717 municipalities clear it. Here's who, and why.",
+      "A fiscal strength index of 1.0 means self-funding. Only 70 of 1,718 municipalities clear it. Here's who, and why.",
     images: ["/images/og-default.png"],
   },
 };
@@ -49,7 +51,7 @@ export default function Page() {
         of a standard basket of local services. Score 1.0 and you can fund
         yourself; score below it and the national government tops you up with
         equalisation grants. The median municipality scores 0.44. Only{" "}
-        <strong>70 of 1,717 municipalities score 1.0 or higher</strong> — and
+        <strong>70 of 1,718 municipalities score 1.0 or higher</strong> — and
         the list of who clears the bar reads like a catalogue of Japan&apos;s
         special economies.
       </p>
@@ -134,7 +136,7 @@ export default function Page() {
           The fiscal strength index (財政力指数) is the three-year average
           published by the Ministry of Internal Affairs and Communications in
           its local public finance statistics; municipalities with complete
-          fiscal data number 1,717 of the 1,740. Population change compares
+          fiscal data number 1,718 of the 1,741. Population change compares
           the 2020 and 2025 national censuses. The full dataset, in Japanese,
           is behind the{" "}
           <Link prefetch={false} href="/ranking/finance" style={link}>
@@ -142,24 +144,7 @@ export default function Page() {
           </Link>
           .
         </p>
-        <p style={{ ...para, marginBottom: 0 }}>
-          More in English:{" "}
-          <Link prefetch={false} href="/en/richest-towns" style={link}>
-            Japan&apos;s richest municipalities
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/furusato-hometown-tax" style={link}>
-            Furusato nozei, explained with data
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/shrinking-towns" style={link}>
-            The fastest-shrinking towns in Japan
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/daytime-population" style={link}>
-            Daytime population extremes
-          </Link>
-        </p>
+        <RepresentativeLinks current="fiscal-health" />
       </section>
 
       <p style={{ fontSize: 12, color: "#9ca3af" }}>

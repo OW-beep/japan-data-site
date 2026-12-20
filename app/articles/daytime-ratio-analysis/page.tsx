@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -6,7 +7,7 @@ import PersonalNote from "@/components/PersonalNote";
 
 export const metadata = {
   alternates: { canonical: "/articles/daytime-ratio-analysis" },
-  title: "昼夜間人口比率ランキング｜昼は夜の13.5倍・千代田区1,355%の理由と、最低67.1%のベッドタウン",
+  title: "昼夜間人口比率ランキング｜1位千代田区1,355%、最低は七ヶ浜町67.1%【全国自治体】",
   description:
     "昼夜間人口比率の全国ランキング。1位は千代田区の1,355%で、昼の人口は夜の13.5倍。最も低い七ヶ浜町は67.1%と、都心のオフィス街とベッドタウンの姿がくっきり分かれます。復興が進む福島の町という意外な顔ぶれも。令和2年（2020年）国勢調査のデータで分析します。",
 };
@@ -61,6 +62,7 @@ export default function Page() {
         { rank: 3, name: top12[2].name, value: `${top12[2].daytimeRatio.toFixed(1)}%` },
       ]}
     >
+      <ArticleDataNote slug="daytime-ratio-analysis" />
       <div style={box}>
         <p style={lead}>
           昼夜間人口比率は、夜間人口(住民登録上の常住人口)に
@@ -212,7 +214,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>データを読むときの注意点</h2>
+        <h2>昼夜間人口比率で見落としやすい前提</h2>
 
         <p>
           今回の数値は令和2年(2020年)国勢調査時点のものです。
@@ -225,8 +227,17 @@ export default function Page() {
         </p>
       </div>
 
+      
+
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>千代田区1,355%と七ヶ浜町67.1%——昼と夜で街は入れ替わる</h2>
+        <p>昼夜間人口比率1位の千代田区は1,355%で、昼の人口は夜の13.5倍です。最も低い七ヶ浜町は67.1%で、昼は住民の3分の1が町外に出ている計算になります。上位には都心のオフィス街だけでなく、復興が進む福島の町という意外な顔ぶれも入ります。工事や復興事業で昼に人が集まる自治体では、比率の高さが商業の活気とは別の理由で生まれます。人口30万人以上の大都市では大阪市がトップで、規模の大きい都市同士の比較では顔ぶれが変わります。</p>
+        <p>原典は令和2年国勢調査の従業地・通学地集計で、<a href="https://www.e-stat.go.jp/" target="_blank" rel="noopener noreferrer" style={link}>e-Stat</a>で確認できます。昼間人口は通勤・通学先で数えるため、観光客や買い物客は含まれません。飲食店密度との関係が強いのは、昼に集まる人が昼食や買い物の需要を作るためと考えられます。</p>
+        <p>使い方の手順は、①比率で街の性格（集まる街か、送り出す街か）を掴む、②飲食店密度や空き家率と重ねて昼の需要を見る、③福島の町のような例外は理由を確認する、④住む場合は夜の静かさと昼の店の両方を現地で確かめる、の順です。比率が高いことが住みやすさを意味するわけではなく、職住の分担の形を示す数字です。</p>
+              <p>飲食店密度や空き家率との関係を見ると、昼に人が集まる街では昼食や買い物の需要が店を支え、夜の人口が少ない街では住宅の空きが目立つ場合があります。逆に比率が低いベッドタウンでは、夜の人口に対して昼の店が少なく、買い物は駅前や隣の市に頼る形になりがちです。ただし在宅勤務の広がりで、2020年の国勢調査時点とは昼の人の動きが変わっている可能性があります。比率は2020年の姿であり、現在の昼の活気をそのまま表すものではありません。候補地では平日の昼と夜、休日の3つの時間帯で街の表情を確認するのが確実です。</p>
+      </div>
+<div style={box}>
+        <h2>昼夜間人口比率を一言で言うと</h2>
 
         <p>
           昼夜間人口比率は、単なる「賑わっている街」ランキング

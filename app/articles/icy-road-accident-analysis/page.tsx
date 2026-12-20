@@ -1,7 +1,7 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 
 import ArticleLayout from "@/components/ArticleLayout";
-import RakutenGifts from "@/components/RakutenGifts";
 import JsonLd from "@/components/JsonLd";
 import CompareCTA from "@/components/CompareCTA";
 import { getMunicipalities } from "@/lib/municipalities";
@@ -12,9 +12,6 @@ import {
   getAllAccidentRows,
   national,
 } from "@/lib/trafficAccident";
-
-/** 楽天ブロックの取得に失敗しても、6時間以内に自動で再生成されるようにする */
-export const revalidate = 21600;
 
 function summarize() {
   const icy = national.bySurface.icy;
@@ -129,6 +126,7 @@ export default function Page() {
         value: `${p.icySnowAccidents.toLocaleString()}件`,
       }))}
     >
+      <ArticleDataNote slug="icy-road-accident-analysis" />
       <p style={prNote}>
         ※本記事には広告(PR)が含まれます。広告を経由して購入された場合、
         当サイトが報酬を受け取ることがあります。データの分析内容は、広告主の
@@ -305,10 +303,6 @@ export default function Page() {
         </ul>
       </div>
 
-      <RakutenGifts
-        keyword="スノーブラシ"
-        heading="冬の車の備えに:スノーブラシなどを楽天市場で見る"
-      />
 
       <div style={box}>
         <h2>Q&amp;A：凍結・積雪路面の事故についてよくある質問</h2>
@@ -334,8 +328,24 @@ export default function Page() {
         }}
       />
 
-      <div style={box}>
-        <h2>まとめ</h2>
+            <div style={box}>
+        <h2>凍結・積雪路面の事故が12〜3月に集中し、死亡割合が高い理由の読み方</h2>
+        <p>凍結・積雪路面の人身事故は全体のごく一部にとどまりますが、その大半が12月から3月に集中しています。件数が少ない時期の事故である一方、死亡事故になる割合は乾燥路面の数倍に達します。路面の滑りやすさにより制動距離が伸び、衝突時の速度が下がりにくいことが背景にあると考えられます。ただし速度や道路の種類など、ほかの条件の違いも影響している可能性があり、このデータだけで原因を特定することはできません。</p>
+        <p>都道府県別では件数の多い県に集中する一方、雪の少ない地域でも降雪の日には事故が起きています。普段雪に慣れていない地域では、わずかな積雪や凍結でも事故が増えやすくなります。市区町村別に凍結・積雪路面の割合が高い自治体を並べると、降雪地域の自治体が上位に来ますが、割合は人身事故の件数に対するものであり、件数そのものの多さとは別の話です。死亡事故は事故から24時間以内に死者が出た事故を指し、路面の状態は事故時点のものです。</p>
+        <p>冬の運転では、スタッドレスタイヤへの交換時期、速度を落とした運転、車間距離の確保といった備えが基本です。橋の上や日陰、トンネルの出入り口など、凍結しやすい場所では特に注意が必要です。雪の少ない地域に住む場合も、降雪の予報が出た日は運転そのものを控える判断が有効です。季節と路面という条件で事故の重大さが変わる点が、この分析の要点です。</p>
+        <p>市区町村別の割合の上位に降雪地域が並ぶことは、冬の生活条件そのものを映しています。雪国では除雪体制や冬用タイヤの普及が前提になっており、同じ降雪でも事故の起き方は地域の備えによって変わります。引っ越し先や旅行先で冬に運転する場合は、その地域の降雪量と路面凍結の頻度、除雪の状況を事前に確認してください。割合の数字は、冬の運転条件を知る入口として使うのが向いています。</p>
+        <ol>
+          <li>12月から3月は路面状況の予報を確認してから運転する</li>
+          <li>スタッドレスタイヤへの交換を降雪前に済ませる</li>
+          <li>橋の上・日陰・トンネル出口など凍結しやすい場所で速度を落とす</li>
+          <li>雪に慣れていない地域では、降雪日の運転を控える判断も選択肢に入れる</li>
+        </ol>
+        <p>路面状態別の事故データの原典は警察庁の交通事故統計情報のオープンデータです。物損事故は含まれず、人身事故のみの集計です。</p>
+        <p>出典の確認先：<a href="https://www.npa.go.jp/publications/statistics/koutsuu/opendata/index_opendata.html" target="_blank" rel="noopener noreferrer" style={link}>警察庁 交通事故統計情報のオープンデータ</a></p>
+      </div>
+
+<div style={box}>
+        <h2>雪道・凍結路で事故が多いのはどこの要点を振り返る</h2>
 
         <p>
           凍結・積雪路面の人身事故は全体の約{s.icyShare.toFixed(1)}%ですが、約

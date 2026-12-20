@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 
 import ArticleLayout from "@/components/ArticleLayout";
 import JsonLd from "@/components/JsonLd";
@@ -85,7 +86,7 @@ function BandChart() {
 export default function Page() {
   return (
     <ArticleLayout
-      title="長生きの街は、2050年も人が残るのか｜平均寿命×将来推計人口を1,875自治体で掛け合わせ分析"
+      title="長生きの街は2050年も人が残るのか｜平均寿命と将来推計人口、伊那市の例外"
       summary="平均寿命と2050年人口の2020年比を1,875自治体で掛け合わせると、順位相関は0.38。2050年も人口が保たれるグループは平均寿命の中央値が84.80歳、大きく減るグループは84.15歳でした。人口が維持・増加する104自治体の中央値は84.85歳です。ただし平均寿命が全国上位の伊那市(86.0歳)でも2050年は76%まで減る推計で、長生きと人口維持は重なるけれど別の話でした。"
       heroLabel="平均寿命と2050年人口維持率の順位相関(1,875自治体)"
       heroValue="0.38"
@@ -100,6 +101,7 @@ export default function Page() {
         { rank: 3, name: "平均寿命が上位10%なのに2050年に4割以上減る自治体(人口5,000人以上)", value: "11自治体" },
       ]}
     >
+      <ArticleDataNote slug="life-expectancy-future-population-analysis" />
       <div style={box}>
         <h2>結論:長生きの街ほど、人口は保たれやすい。ただし重なるだけ</h2>
         <p>
@@ -280,7 +282,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>この分析の方法と限界</h2>
+        <h2>長生きの街は、2050年も人が残るのかの集計方法と、この数字で言えないこと</h2>
         <p>
           平均寿命は厚生労働省「令和2年市区町村別生命表」(2020年時点)の
           0歳の平均余命で、小規模自治体にはベイズ推定が使われています。
@@ -298,7 +300,14 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>Q&amp;A</h2>
+        <h2>伊那市という例外——長生きでも人口は減る推計</h2>
+        <p>平均寿命が全国上位の伊那市(86.0歳)でも2050年人口は76%まで減る推計で、人口が維持・増加する104自治体の平均寿命の中央値は84.85歳でした。相関0.38の半分は推計の仕組み(死亡率の仮定が将来人口に組み込まれていること)で説明でき、残りは街の顔ぶれの重なりです。長生きの街がそのまま人口を保つわけではないことが、伊那市のような例外から分かります。</p>
+        <p>推計の前提は国立社会保障・人口問題研究所<a href="https://www.ipss.go.jp/pp-shicyoson/j/shicyoson23/t-page.asp" target="_blank" rel="noopener noreferrer" style={link}>「日本の地域別将来推計人口(令和5年推計)」</a>、平均寿命は厚生労働省<a href="https://www.mhlw.go.jp/toukei/saikin/hw/life/ckts20/" target="_blank" rel="noopener noreferrer" style={link}>「令和2年市区町村別生命表」</a>の推定値です。対象1,875自治体には政令指定都市の区が含まれ、他の記事の母数とは単位が違います。</p>
+        <p>判断してよいのは「長生きの街ほど人口が保たれやすい傾向がある」までで、平均寿命から将来人口を判断することはできません。次の一手は、候補地の年齢構成と転入超過を将来推計と並べて見ることです。</p>
+      </div>
+
+      <div style={box}>
+        <h2>長生きの街は、2050年も人が残るのかの疑問に答える</h2>
         {faq.map((f) => (
           <p key={f.q}>
             <strong>Q. {f.q}</strong>

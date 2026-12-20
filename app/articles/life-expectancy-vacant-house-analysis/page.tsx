@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 
 import ArticleLayout from "@/components/ArticleLayout";
 import JsonLd from "@/components/JsonLd";
@@ -85,7 +86,7 @@ function BandChart() {
 export default function Page() {
   return (
     <ArticleLayout
-      title="空き家が多い街は短命なのか｜平均寿命×空き家率を1,207自治体で掛け合わせ分析"
+      title="空き家が多い街は短命なのか｜平均寿命と空き家率、軽井沢町が示す「空き家の中身」"
       summary="平均寿命と空き家率を1,207自治体で掛け合わせると、順位相関は-0.34。空き家が多いグループほど寿命はやや短い階段でした。ただし空き家率70.4%で全国最高の軽井沢町は平均寿命85.4歳と上位で、空き家率も寿命も上位25%に入る自治体は44。空き家の「中身」が街ごとに違うことが、数字の読み方を分けていました。"
       heroLabel="平均寿命と空き家率の順位相関(1,207自治体)"
       heroValue="-0.34"
@@ -100,6 +101,7 @@ export default function Page() {
         { rank: 3, name: "空き家率が全国最高(70.4%)の軽井沢町の平均寿命", value: "85.4歳" },
       ]}
     >
+      <ArticleDataNote slug="life-expectancy-vacant-house-analysis" />
       <div style={box}>
         <h2>結論:ゆるやかな逆向きの関係。ただし「空き家=短命」ではない</h2>
         <p>
@@ -312,7 +314,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>この分析の方法と限界</h2>
+        <h2>空き家が多い街は短命なのかの集計方法と、この数字で言えないこと</h2>
         <p>
           平均寿命は厚生労働省「令和2年市区町村別生命表」(2020年時点)の
           0歳の平均余命で、小規模自治体にはベイズ推定が使われています。
@@ -332,7 +334,14 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>Q&amp;A</h2>
+        <h2>軽井沢町という反例——空き家の「中身」が結論を分ける</h2>
+        <p>空き家率70.4%で最も高い軽井沢町は平均寿命85.4歳と上位に入り、空き家率も寿命も上位25%の自治体は人口1万人以上だけで44ありました。これは「空き家が多い街は短命」という単純な読み方への反例です。総務省統計局<a href="https://www.stat.go.jp/data/jyutaku/index.html" target="_blank" rel="noopener noreferrer" style={link}>「令和5年住宅・土地統計調査」</a>の空き家には、別荘などの二次的住宅や賃貸・売却用の住宅が含まれます。別荘地の空き家と、人口減少で残された空き家は、同じ率でも意味が正反対です。</p>
+        <p>平均寿命の側も、厚生労働省<a href="https://www.mhlw.go.jp/toukei/saikin/hw/life/ckts20/" target="_blank" rel="noopener noreferrer" style={link}>「令和2年市区町村別生命表」</a>のベイズ推定による推定値です。相関-0.34は「空き家率が高いグループほど寿命がやや短い階段」という集団の傾向を示すもので、個別の自治体の寿命を空き家率から予測する道具ではありません。</p>
+        <p>判断してよいのは「空き家率の高さは人口構造の影として読む」ことまでで、空き家率からその街の健康水準を判断することはできません。次の一手は、候補地の空き家の内訳(二次的住宅・賃貸用・その他)を確認することです。内訳が分かれば、同じ空き家率でも読み方が変わります。</p>
+      </div>
+
+      <div style={box}>
+        <h2>空き家が多い街は短命なのかについてよくある質問</h2>
         {faq.map((f) => (
           <p key={f.q}>
             <strong>Q. {f.q}</strong>

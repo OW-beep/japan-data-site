@@ -10,6 +10,7 @@ import Link from "next/link";
 import { getRealEstatePriceRanking } from "../../../lib/realEstatePrice";
 
 import RankingCommentary from "@/components/ranking/RankingCommentary";
+import RankingTools from "../RankingTools";
 import RankingEditorial from "@/components/ranking/RankingEditorial";
 export const metadata: Metadata = {
   alternates: { canonical: "/ranking/real-estate-price" },
@@ -106,6 +107,10 @@ export default function Page() {
           では相関が−0.48という結果も出ており、価格は「住む人の動き」
           とあわせて読むと理解しやすくなります。
         </p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}このページの価格は、公示地価のような公的な評価額ではなく、実際に取引された価格の平均です。宅地の1位・港区447万円/m²に対し中央値は3.2万円/m²で、100万円/m²を超えるのは対象1,241自治体のうち18だけです。つまり「土地が高い」のは東京23区を中心としたごく一部の例外で、全国の典型的な自治体では坪単価に直して10万円前後が目安になります。中古マンションは中央値29.6万円/m²、1位の港区227万円/m²と差が約8倍まで縮みますが、これはマンション取引自体が都市部に限られるためです。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}住宅購入や移住の予算を考える際、この数字は「その自治体で取引された物件の平均」であって、希望する条件の物件価格ではありません。駅近と郊外、築年数や広さによって価格は大きく変わりますし、取引件数が少ない自治体では高額な取引1件で平均が跳ね上がります。そのため件数の少ない自治体は対象から外していますが、それでも年ごとの振れはあります。価格の水準感をつかむ入口として使い、実際の物件探しでは個別の条件で比較するのが現実的です。空き家率や人口の動きと重ねると、価格が「住む人の動き」を映していることも見えてきます。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}出典は国土交通省「不動産情報ライブラリ」の取引データで、宅地（土地）と中古マンションの平米単価を市区町村別に集計しています。取引価格は届出に基づくもので、すべての取引が網羅されているわけではありません。また、政令指定都市は区ごとの値が掲載されるため、市全体の平均とは異なる姿が見えます。価格は金利や景気、再開発の動向で変わるため、このページの値は集計時点の姿として読んでください。年収ランキングと組み合わせると、地域ごとの「収入に対する住宅価格の重さ」という、暮らしの実感に近い比較もできます。</p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial-extra */}価格の地域差は、住宅ローンの負担や資産形成の前提を大きく変えます。都心部では価格の高さが購入のハードルになる一方、賃貸の選択肢や売却のしやすさは確保しやすい面があります。地方では購入価格は抑えられますが、将来の売却や賃貸化の見通しは人口動向に左右されます。どちらが有利かは、住む期間や働き方、家族構成で変わります。このランキングで価格水準の当たりを付け、人口の増減や空き家率と重ねることで、住まい選びの前提条件を整理できます。</p>
       </RankingEditorial>
 
       <AdSense />
@@ -232,6 +237,7 @@ export default function Page() {
 
       <CompareCTA />
 
+      <RankingTools slug="real-estate-price" />
       <RankingCommentary slug="real-estate-price" />
 
     </main>

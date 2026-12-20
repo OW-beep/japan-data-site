@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 import cities from "@/data/cities.json";
 import { getPrefectures } from "@/lib/getPrefecture";
 import { SITE_URL } from "@/lib/site";
-import { articleEntries } from "@/lib/articles";
+import { articleEntries, NOINDEX_ARTICLE_SLUGS } from "@/lib/articles";
 import { isCityIndexable } from "@/lib/indexPolicy";
-import { getAgriSlugs } from "@/lib/agriOutput";
+import { AGRI_INDEX_SLUGS, RANKING_INDEX_SLUGS } from "@/lib/rankingData";
 import { isReleased } from "@/lib/release";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -14,105 +14,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/en",
     "/en/akiya",
-    "/en/growing-towns",
-    "/en/hidden-gems",
     "/en/shrinking-towns",
-    "/en/cheapest-land",
-    "/en/most-expensive-land",
-    "/en/safest-towns",
-    "/en/oldest-towns",
-    "/en/youngest-towns",
     "/en/foreign-residents",
     "/en/income-and-population",
-    "/en/richest-towns",
-    "/en/emptiest-places",
-    "/en/biggest-cities",
-    "/en/island-villages",
-    "/en/farming-towns",
-    "/en/company-towns",
-    "/en/fiscal-health",
-    "/en/daytime-population",
-    "/en/recycling-champions",
     "/en/furusato-hometown-tax",
-    "/en/future-2050",
-    "/en/highest-towns",
-    "/en/names-trivia",
     "/en/tokyo-wards",
     "/en/water-bills",
-    "/en/municipal-savings",
     "/en/healthcare-access",
-    "/en/life-expectancy",
     "/en/life-expectancy-income",
-    "/en/life-expectancy-future-population",
     "/en/birth-rate-future-population",
     "/ranking",
-    "/ranking/population",
-    "/ranking/birth-rate",
-    "/ranking/child",
-    "/ranking/aging",
-    "/ranking/density",
-    "/ranking/area",
-    "/ranking/finance",
-    "/ranking/taxable-income",
-    "/ranking/light-car",
-    "/ranking/decline",
-    "/ranking/household",
-    "/ranking/household-size",
-    "/ranking/doctors",
-    "/ranking/life-expectancy",
-    "/ranking/unemployment",
-    "/ranking/manufacturing",
-    "/ranking/tax-ratio",
-    "/ranking/school-crowding",
-    "/ranking/welfare-ratio",
-    "/ranking/habitable-density",
-    "/ranking/natural-change",
-    "/ranking/decrease",
-    "/ranking/foreign-population",
-    "/ranking/retail-access",
-    "/ranking/balance-ratio",
-    "/ranking/debt-service-ratio",
-    "/ranking/education-expense",
-    "/ranking/marriage-rate",
-    "/ranking/divorce-rate",
-    "/ranking/daycare",
-    "/ranking/restaurant",
-    "/ranking/library",
-    "/ranking/vacant-house",
-    "/ranking/capital-elevation",
-    "/ranking/real-estate-price",
-    "/ranking/corporate-growth",
-    "/ranking/furusato-nozei",
-    "/ranking/daytime-ratio",
-    "/ranking/elderly-home",
-    "/ranking/dentist",
-    "/ranking/pharmacist",
-    "/ranking/hospital",
-    "/ranking/income",
-    "/ranking/crime-rate",
-    "/ranking/traffic-accident-rate",
-    "/ranking/fiscal-health-composite",
-    "/ranking/elderly-support-composite",
-    "/ranking/industry-diversity-index",
-    "/ranking/young-family-attractiveness-index",
-    "/ranking/living-infrastructure-index",
-    "/ranking/bedroom-town-finance",
-    "/ranking/retail-store",
-    "/ranking/young-adult-migration",
-    "/ranking/recycling-rate",
-    "/ranking/community-center",
-    "/ranking/large-cities",
-    "/ranking/mid-cities",
+    // v52: ランキングは lib/rankingData.ts の index 対象一覧から生成する
+    // (非農業32種＋農業親＋代表品目8種。noindex補助ページは載せない)
+    ...RANKING_INDEX_SLUGS.map((slug) => `/ranking/${slug}`),
     "/ranking/agri",
-    ...getAgriSlugs().map((s) => `/ranking/agri/${s}`),
-    "/ranking/smallest-cities",
-    "/ranking/churn",
-    "/ranking/traffic-accident-city",
-    "/ranking/icy-road-accident",
-    "/ranking/aging-gap",
-    "/prefecture",
-    "/search",
-    "/compare",
+    ...AGRI_INDEX_SLUGS.map((slug) => `/ranking/agri/${slug}`),
     "/articles",
     "/about",
     "/editorial-policy",
@@ -122,11 +38,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy",
     "/terms",
     "/contact",
-    "/reports",
+    "/guides",
+    "/guides/child-rearing-migration",
+    "/guides/elderly-healthcare",
+    "/guides/stable-finance-towns",
+    "/guides/relocation-costs",
+    "/guides/medical-access",
+    "/guides/vacant-houses-land-prices",
+    "/guides/business-location-sales",
+    "/guides/disaster-risk-check",
+    "/guides/education-childcare-systems",
+    "/guides/transport-car-dependence",
+    "/guides/corrections",
+    "/data",
+    "/data/indicators",
   ];
 
-  // /prefecture は引き続き noindex のため sitemap から除外(getPrefectures は復元用に import を残す)。
-  // index対象の自治体ページだけを載せる(lib/indexPolicy.ts。人口10万人以上の市・特別区)。
+  // /prefecture・/search・/compare は sitemap に載せない(/compare と
+  // /prefecture/[pref] は noindex、/search は検索用ユーティリティページのため。
+  // getPrefectures は復元用に import を残す)。
+  // index対象の自治体ページだけを載せる(lib/indexPolicy.ts。人口15万人以上の市・特別区)。
   // noindex のページを sitemap に載せると、Search Console に「除外」エラーが並ぶため。
   const cityPages: MetadataRoute.Sitemap = (cities as { code: string }[])
     .filter((c) => isCityIndexable(c.code))
@@ -140,7 +71,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 記事は lib/articles.ts を単一の情報源にする。
   // lastModified には公開日を使う(ビルドのたびに「全ページ更新」と
   // 申告すると、Googleが lastmod を信頼しなくなるため)。
-  const articlePages: MetadataRoute.Sitemap = articleEntries.map((a) => ({
+  // noindexにした重複記事はsitemapに載せない(Search Consoleの除外エラーを避ける)
+  const NOINDEX_ARTICLES = NOINDEX_ARTICLE_SLUGS;
+  const articlePages: MetadataRoute.Sitemap = articleEntries
+    .filter((a) => !NOINDEX_ARTICLES.has(a.slug))
+    .map((a) => ({
     url: `${baseUrl}/articles/${a.slug}`,
     lastModified: new Date(`${a.date}T00:00:00+09:00`),
   }));
@@ -150,7 +85,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .filter((p) => isReleased(p)) // 予約公開の日付が来ていないページは載せない
       .map((p) => ({
       url: `${baseUrl}${p}`,
-      lastModified: new Date(),
+      // デプロイのたびに「全ページ更新」と申告すると、クローラーが全ページを
+      // 巡回し直す。最新記事の公開日を上限として申告する。
+      lastModified: new Date(
+        `${articleEntries.reduce((m, a) => (a.date > m ? a.date : m), "2026-01-01")}T00:00:00+09:00`
+      ),
     })),
     ...articlePages,
     ...prefecturePages,

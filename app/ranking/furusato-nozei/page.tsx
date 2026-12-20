@@ -10,6 +10,7 @@ import JsonLd from "../../../components/JsonLd";
 import RankingInsightFAQ from "../../../components/ranking/RankingInsightFAQ";
 import RankingEditorial from "../../../components/ranking/RankingEditorial";
 import RankingCommentary from "../../../components/ranking/RankingCommentary";
+import RankingTools from "../RankingTools";
 import Link from "next/link";
 import { getFurusatoNozeiRanking } from "../../../lib/furusatoNozei";
 import { getMunicipalities } from "../../../lib/municipalities";
@@ -97,6 +98,10 @@ export default function Page() {
           では相関が−0.44で、財政力の弱い自治体ほど受け入れている
           傾向も確認されています。
         </p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}受入額の順位は、返礼品の魅力と自治体の取り組みの両方を映します。泉佐野市230億円、白糠町223億円、都城市217億円と上位は100億円を超えますが、全国総額1兆3,088億円に対する1位のシェアは1.8%で、上位10自治体でも13.1%にとどまります。中央値は2.6億円ですから、分布は「突出したトップ層と、薄く広い裾野」という形をしています。多くの自治体にとってふるさと納税は、財政を左右するほどの規模ではなく、特産品のPRや関係人口づくりの手段としての性格が強いと言えます。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}人口1人あたりに直すと、白糠町306万円のように小規模自治体が上位に来ます。総額は自治体の規模や返礼品の品揃え、1人あたりは住民にとっての存在感を示します。財政力指数との相関が−0.44という分析は、税収の厚くない自治体ほど受け入れが多い傾向を示しており、制度が財源の再配分として働いている面も見えます。ただし受入額はそのまま使える財源ではなく、返礼品の調達や送料、ポータルサイトの手数料などの経費が差し引かれます。自治体の財政への寄与を考える場合は、経費を除いた実質額や、寄付金の使い道の公表内容まで確認するのが正確です。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}出典は総務省「ふるさと納税に関する現況調査結果」で、このページは令和7年度の受入額を市区町村別に掲載しています。制度のルール変更（返礼品の基準や経費率の上限など）によって、年ごとに順位が大きく動くことがあるため、単年の順位だけで自治体の取り組みを評価するのは早計です。また、寄付件数と受入額では顔ぶれが異なり、少額の寄付を多く集める自治体と、高額返礼品で額を伸ばす自治体では性格が違います。寄付先を選ぶ読者は、返礼品だけでなく、寄付金の使い道や自治体の公表する実績報告をあわせて見ることで、制度の本来の趣旨に沿った選択ができます。</p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial-extra */}寄付する側の視点では、受入額の多い自治体は返礼品の品揃えや発送体制が整っていることが多く、初めての寄付先として選びやすい面があります。一方、受入額の小さい自治体には、数量の限られた特産品や、寄付金の使い道を具体的に示す取り組みが見られることがあります。どちらを選ぶかは、返礼品への関心と、応援したい地域・使い道への共感のバランスです。順位表は自治体の取り組みの規模を知る入口として使い、寄付の判断は返礼品と使い道の両方を確認してから行うのがおすすめです。</p>
       </RankingEditorial>
 
       <MetricBox
@@ -245,7 +250,8 @@ export default function Page() {
       <AffiliateSlot topic="furusato" />
 
       <CompareCTA />
-          <RankingCommentary slug="furusato-nozei" />
+          <RankingTools slug="furusato-nozei" />
+      <RankingCommentary slug="furusato-nozei" />
 
     </main>
   );

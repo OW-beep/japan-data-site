@@ -1,16 +1,17 @@
 import Link from "next/link";
+import ArticlePrimarySource from "@/components/ArticlePrimarySource";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 
 import ArticleLayout from "@/components/ArticleLayout";
 import JsonLd from "@/components/JsonLd";
 import CompareCTA from "@/components/CompareCTA";
-import RakutenGifts from "@/components/RakutenGifts";
 import { getMunicipalitiesPop } from "@/lib/cityPopulation";
 
 const PATH = "/articles/finance-population-cross-analysis";
 
 export const metadata = {
   alternates: { canonical: PATH },
-  title: "財政力が高い街ほど人は増えるのか？財政力指数と人口増減を掛け合わせた分析",
+  title: "財政力が高い街ほど人は増えるのか｜財政力指数と人口増減、約7割は人口減だった",
   description:
     "財政力指数と2020→2025年の人口増減を全国1,700超の自治体で掛け合わせると、相関は0.63と強い一方、財政力が高い自治体の約7割は人口が減っていました。原発・空港の立地町と、つくば・流山など「増えている豊かな街」の違いを分析します。",
 };
@@ -81,7 +82,7 @@ export default function Page() {
 
   return (
     <ArticleLayout
-      title="財政力が高い街ほど人は増えるのか？財政力指数と人口増減を掛け合わせた分析"
+      title="財政力が高い街ほど人は増えるのか｜財政力指数と人口増減、約7割は人口減だった"
       summary={`財政力指数と人口増減(2020→2025年)の相関は${r.toFixed(2)}と強いのに、財政力が高い自治体の約${100 - richGrowPct}%は人口が減っていました。「お金の集まる街」と「人の集まる街」は、重なるようで重なりません。その理由を、発電所・空港の立地町と、成長する郊外都市の対比から読み解きます。`}
       heroLabel="財政力指数と人口増減の相関係数"
       heroValue={r.toFixed(2)}
@@ -96,6 +97,7 @@ export default function Page() {
         { rank: 3, name: "財政力0.5未満で人口増の割合", value: `約${poorGrowPct}%` },
       ]}
     >
+      <ArticleDataNote slug="finance-population-cross-analysis" />
       <div style={box}>
         <h2>結論:関係は強い。でも「豊かな街=人が増える街」ではない</h2>
         <p>
@@ -212,7 +214,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>この分析の方法と限界</h2>
+        <h2>財政力指数と人口増減をどう集計したか、限界はどこか</h2>
         <p>
           相関係数は、財政力指数と人口増減率の両方が取得できる
           {data.length.toLocaleString()}自治体で計算しました。人口増減には
@@ -226,7 +228,14 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>Q&amp;A</h2>
+        <h2>財政力が強いのに人が減る街——4つの型で読み直す</h2>
+        <p>相関0.63と強いのに、財政力が高い自治体の約7割は人口減でした。発電所・空港の立地町は税源が強くても人口は減り、増えている豊かな街は雇用と住宅供給がそろっています。財政が弱くても人が増える街も例外として存在します。財政力と人口増減を2軸にした4つの型で読むと、「豊かな街=人が増える街」という単純な図式が崩れることが分かります。</p>
+        <p>財政力指数は総務省<a href="https://www.soumu.go.jp/iken/jokyo_chousa_shiryo.html" target="_blank" rel="noopener noreferrer" style={link}>「地方財政状況調査」</a>に基づく収録値、人口増減は令和2年から令和7年の国勢調査比較です。財政力指数は3か年平均の決算の姿であり、直近の企業立地や人口移動は反映しません。</p>
+        <p>判断してよいのは「財政力が強い街ほど人口が減りにくい傾向がある」までで、財政力から将来の人口を判断することはできません。次の一手は、候補地を4つの型のどこに入るかで見て、税源の中身と転入超過の内訳を確認することです。</p>
+      </div>
+
+      <div style={box}>
+        <h2>財政力が高い街ほど人は増えるのか？財政力指数と人口増減を掛け合わせたの疑問に答える</h2>
         {faq.map((f) => (
           <p key={f.q}>
             <strong>Q. {f.q}</strong>
@@ -236,11 +245,12 @@ export default function Page() {
         ))}
       </div>
 
-      {/* 自治体の財政に関心を持った人向けに、ふるさと納税の返礼品への導線を置く(APIキー未設定なら非表示) */}
-      <RakutenGifts
-        keyword="ふるさと納税 返礼品"
-        heading="楽天市場でふるさと納税の返礼品を見る"
-        hits={5}
+
+      <ArticlePrimarySource
+        source="福岡市「財政運営プラン」"
+        quote="市債発行の抑制などにより、市債残高は平成16年度をピークに着実に減少しています"
+        href="http://www.city.fukuoka.lg.jp/soki/manage/shisei/documents/04zaisei_yomiage.txt"
+        reading="財政力指数の水準だけでなく、借金の残高が減る方向に運営されているかは自治体の財政運営方針で確認できます。人口が保たれる街でも残高の方向は自治体ごとに違うため、この記事の相関を個別の街の判断に使うときは、中期財政計画や財政運営プランで市債・基金残高の推移を確かめることが次の手順です。"
       />
 
       <JsonLd

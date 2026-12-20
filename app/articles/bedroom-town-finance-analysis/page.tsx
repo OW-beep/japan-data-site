@@ -1,10 +1,10 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
 import PersonalNote from "@/components/PersonalNote";
 import JsonLd from "@/components/JsonLd";
-import RakutenGifts from "@/components/RakutenGifts";
 
 export const metadata = {
   alternates: { canonical: "/articles/bedroom-town-finance-analysis" },
@@ -89,6 +89,7 @@ export default function Page() {
         { rank: 3, name: top10Wealthy[2]?.name ?? "", value: top10Wealthy[2]?.financeIndex?.toFixed(2) ?? "" },
       ]}
     >
+      <ArticleDataNote slug="bedroom-town-finance-analysis" />
       <div style={box}>
         <p style={lead}>
           昼夜間人口比率ランキング分析の記事では、比率が低い
@@ -153,7 +154,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>データを読むときの注意点</h2>
+        <h2>「豊かなベッドタウン」で誤解しやすいポイント</h2>
 
         <p>
           財政力指数は住民税・固定資産税・法人関連税など
@@ -177,12 +178,6 @@ export default function Page() {
         ))}
       </div>
 
-      {/* ベッドタウンの住民は、ふるさと納税で他の自治体へ寄付する側でもある。その受け皿となる返礼品への導線を置く(APIキー未設定なら非表示) */}
-      <RakutenGifts
-        keyword="ふるさと納税 返礼品"
-        heading="楽天市場でふるさと納税の返礼品を見る"
-        hits={5}
-      />
 
       <JsonLd
         data={{
@@ -199,8 +194,23 @@ export default function Page() {
         }}
       />
 
-      <div style={box}>
-        <h2>まとめ</h2>
+            <div style={box}>
+        <h2>市川市・国分寺市・守谷市・朝霞市に共通する「住民税で立つ財政」</h2>
+        <p>豊かなベッドタウンの上位に並ぶ市川市・国分寺市・守谷市・朝霞市に共通するのは、昼間に人が出ていく構造そのものではなく、出ていく先が東京都心という大きな雇用圏だという点です。住民が都心で働き、住む自治体に住民税を納める形が成り立つため、地元に大規模な事業所がなくても税収基盤が細りません。逆に、同じように昼間人口が少ない自治体でも、通勤先の雇用圏が小さければ、住民税の土台そのものが薄くなります。昼夜間人口比率の低さだけを見て「ベッドタウンだから財政が弱い」と決めるのは、この違いを見落とす読み方です。</p>
+        <p>反例として押さえておきたいのは、昼夜間人口比率が下位20%に入りながら財政力指数が0.8を超えた自治体が50市町あったという事実です。平均では雇用の受け皿の自治体に劣っても、例外は決して珍しくありません。ただし50市町の多くは大都市圏の通勤圏にあり、地方のベッドタウンが同じ条件を再現できるわけではありません。交通アクセスと居住者の所得水準という二つの前提がそろって初めて成り立つ型だと理解するのが正確です。</p>
+        <p>もう一つ見落としやすいのは、豊かなベッドタウンの財政が住民の所得水準に依存しているため、居住者の高齢化が進むと住民税の土台が細っていく点です。通勤世代が厚いうちは強くても、世代交代が進まなければ、同じ昼夜間人口比率でも財政力は下がりかねません。市川市や朝霞市のような自治体を見る際は、現在の財政力指数だけでなく、生産年齢人口の割合や若い世帯の転入が続いているかもあわせて確認してください。逆に雇用の受け皿型の自治体は、企業の業績変動に税収が左右されやすく、安定性の面では別の弱さを持ちます。どちらの型が優れているという話ではなく、依存先の違いとして理解することが大切です。移住先として比べる場合も、財政の強さが住民税型か雇用型かで、将来の行政サービスの見通しは変わってきます。</p>
+        <ol>
+          <li>候補自治体の昼夜間人口比率を確認し、昼に人が集まる街か出ていく街かを分ける</li>
+          <li>出ていく街なら、主な通勤先がどこかと、そこまでの所要時間を見る</li>
+          <li>財政力指数が0.8を超えている場合は、その理由が住民税中心なのか、工場や施設の固定資産税なのかを決算資料で確かめる</li>
+          <li>比率と財政力の組み合わせで「雇用型」「居住型」「どちらも薄い型」のどれに当たるかを判定する</li>
+        </ol>
+        <p>財政力指数の定義と自治体別の決算数値は、総務省が公表する地方財政の資料で原典を確認できます。当サイトの数値と食い違う場合は、決算年度の違いをまず疑ってください。</p>
+        <p>出典の確認先：<a href="https://www.soumu.go.jp/iken/zaisei.html" target="_blank" rel="noopener noreferrer" style={link}>総務省「地方財政状況調査」関連資料</a></p>
+      </div>
+
+<div style={box}>
+        <h2>「豊かなベッドタウン」、数字の先にあるもの</h2>
 
         <p>
           ベッドタウンは平均的には財政力が弱いものの、

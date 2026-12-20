@@ -12,12 +12,27 @@ import JsonLd from "@/components/JsonLd";
 import { AGRI_GROUPS, AGRI_META, AGRI_RAKUTEN_PRODUCT, agriTitleName, getAgriItem, getAgriSlugs, oku, topPublished } from "@/lib/agriOutput";
 import AgriItemAnalysis from "@/components/ranking/AgriItemAnalysis";
 import { isCityIndexable } from "@/lib/indexPolicy";
+import { AGRI_NOINDEX_SLUGS } from "@/lib/rankingData";
+import RankingTools from "../../RankingTools";
 
 // 公開リスト(lib/agriOutput.ts の AGRI_PUBLISHED)以外は静的生成せず、アクセスされても 404 にする
 export const dynamicParams = false;
 
-/** 楽天ブロックの取得に失敗しても、6時間以内に自動で再生成されるようにする */
-export const revalidate = 21600;
+/** 楽天ブロックの取得に失敗しても、24時間以内に自動で再生成されるようにする */
+export const revalidate = 86400;
+
+/**
+ * 商品ブロック(楽天返礼品+A8ふるさと納税枠)を出す品目(v52)。
+ * 以前は楽天が商品名のある9品目、A8枠は全24品目に出ていたが、
+ * 審査期間中は「返礼品としての文脈が最も強い品目」だけに絞る。
+ * 残すのは、産地の顔ぶれと返礼品が直接結びつくブランド果物・牛肉の
+ * 4品目(りんご・みかん・ぶどう・肉用牛。いずれも1位の数値が公表され、
+ * index対象ページ)。外したもの: もも(noindexページ)、いちご
+ * (1位が数値非公表で、商品リンクの県名が2位基準になる)、
+ * 米・豚・鶏卵(日常食材で産地ページとの結びつきが相対的に弱い)。
+ * ランキング本文・集約には影響しない。
+ */
+const AGRI_PRODUCT_BLOCK_SLUGS = new Set(["apple", "mikan", "grape", "beef"]);
 
 export function generateStaticParams() {
   return getAgriSlugs().map((item) => ({ item }));
@@ -35,6 +50,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lead = first.v == null ? `1位は${first.city}(${first.pref}・数値非公表)` : `1位は${first.city}(${first.pref})${oku(first.v)}億円`;
   return {
     alternates: { canonical: `/ranking/agri/${slug}` },
+    // v52: 代表8品目(総合・米・野菜・果実・肉用牛・生乳・りんご・みかん)
+    // 以外は、検索の入口を親ページ /ranking/agri に集約し noindex(follow維持)。
+    // 順位表と上位100件の検索・CSVダウンロードは補助ページでも残す。
+    ...(AGRI_NOINDEX_SLUGS.includes(slug)
+      ? { robots: { index: false, follow: true } }
+      : {}),
     title: `${name}が多い市町村ランキング【令和6年】${first.city}が1位`,
     description: `${slug === "total" ? "農業産出額(総合)" : `${item.label}の産出額`}(推計)が多い市町村を全国順位で一覧。${lead}。${
       pub && pub !== first ? `数値が公表されている最上位は${pub.city}(${oku(pub.v!)}億円)。` : ""
@@ -85,6 +106,21 @@ export default async function AgriItemPage({ params }: Props) {
       <h1 style={{ fontSize: 32, fontWeight: 800, marginBottom: 10 }}>🌾 {name}が多い市町村ランキング</h1>
 
       <DataAsOf text="農林水産省「市町村別農業産出額(推計)」令和6年(2026年9月訂正反映)" />
+
+      <p style={{ fontSize: 14, lineHeight: 1.8, color: "#374151" }}>
+        このページは品目別の産地一覧です。品目を横断した産地の集中度や、
+        数値が非公表の市町村の多さは
+        <Link prefetch={false} href="/ranking/agri" style={a}>
+          農業産出額ランキング(品目別一覧)
+        </Link>
+        で比べられます。農業全体の規模は
+        <Link prefetch={false} href="/ranking/agri/total" style={a}>
+          農業産出額(総合)
+        </Link>
+        をご覧ください。
+        {AGRI_NOINDEX_SLUGS.includes(slug) &&
+          "この品目は補助ページとして残しており、検索の入口は品目別一覧に集約しています。順位表と上位100件の検索・CSVダウンロードはこのページでも使えます。"}
+      </p>
 
       <p style={{ lineHeight: 1.9, color: "#374151" }}>
         令和6年の{slug === "total" ? "農業産出額(総合)" : `${item.label}の産出額`}(推計)が全国で最も多いのは<strong>{first.city}({first.pref})</strong>
@@ -156,21 +192,10 @@ export default async function AgriItemPage({ params }: Props) {
       </p>
 
       {/* 品目データの形(公表値の上位のみ)に合わせた専用の集計解説。v37で追加 */}
+      <RankingTools slug={`agri-${slug}`} />
+
       <AgriItemAnalysis item={item} />
 
-      <section style={{ marginTop: 32 }}>
-        <p style={{ lineHeight: 1.9, color: "#374151" }}>
-          産地の自治体には、返礼品としてこうした農産物・畜産物を扱うところがあります。返礼品の有無や内容は自治体ごとに異なるため、
-          寄付先の条件はリンク先で確認してください。
-        </p>
-        {AGRI_RAKUTEN_PRODUCT[slug] && (
-          <RakutenGifts
-            keyword={`ふるさと納税 ${AGRI_RAKUTEN_PRODUCT[slug]} ${pub.pref}`}
-            heading={`${pub.pref}産の${AGRI_RAKUTEN_PRODUCT[slug]}を楽天市場で見る`}
-          />
-        )}
-        <AffiliateSlot topic="furusato" />
-      </section>
 
       <section style={{ marginTop: 40 }}>
         <h2 style={{ fontSize: 22 }}>Q&amp;A：{item.label}の産出額</h2>
@@ -219,6 +244,22 @@ export default async function AgriItemPage({ params }: Props) {
         </a>
         )を加工して作成。金額は元データの1,000万円単位を億円に換算しています。
       </p>
+
+
+      {AGRI_PRODUCT_BLOCK_SLUGS.has(slug) && AGRI_RAKUTEN_PRODUCT[slug] && (
+        <section style={{ marginTop: 32 }}>
+          <p style={{ lineHeight: 1.9, color: "#374151" }}>
+            産地の自治体には、返礼品としてこうした農産物・畜産物を扱うところがあります。返礼品の有無や内容は自治体ごとに異なるため、
+            寄付先の条件はリンク先で確認してください。
+          </p>
+          <RakutenGifts
+            hits={3}
+            keyword={`ふるさと納税 ${AGRI_RAKUTEN_PRODUCT[slug]} ${pub.pref}`}
+            heading={`${pub.pref}産の${AGRI_RAKUTEN_PRODUCT[slug]}を楽天市場で見る`}
+          />
+          <AffiliateSlot topic="furusato" />
+        </section>
+      )}
 
       <CompareCTA />
     </main>

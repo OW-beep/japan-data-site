@@ -1,4 +1,5 @@
 import { getMunicipalities } from "@/lib/municipalities";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
 import PersonalNote from "@/components/PersonalNote";
@@ -96,6 +97,7 @@ export default function Page() {
         },
       ]}
     >
+      <ArticleDataNote slug="finance-analysis" />
       <div style={box}>
         <h2>財政力指数TOP15</h2>
 
@@ -240,7 +242,15 @@ export default function Page() {
         </PersonalNote>
       </div>
 
+      
+
       <div style={box}>
+        <h2>飛島村2.02——財政力指数1位が小さな村である理由</h2>
+        <p>財政力指数1位は愛知県飛島村の2.02で、人口約4,600人の村です。上位には原子力発電所の立地自治体、高級リゾート地、製造業のまちが並びます。財政力指数は基準財政収入額を基準財政需要額で割った値で、人口が少なくても大きな税源があれば高くなります。逆に指数が控えめな自治体は、地方交付税で財源が補われる仕組みの中にあり、それ自体は制度の前提です。指数の低さを自治体の努力不足と読むことはできません。</p>
+        <p>財政指標の原典は総務省「地方財政状況調査」で、関連資料は<a href="https://www.soumu.go.jp/iken/jokyo_chousa_shiryo.html" target="_blank" rel="noopener noreferrer" style={link}>総務省の市町村財政関係資料</a>からたどれます。財政力指数は3か年平均で算出されるため、単年の好不調では大きく動きません。経常収支比率や実質公債費比率と重ねると、財源の余裕と支出の硬さの両面が見えます。</p>
+        <p>活用の手順は、①財政力指数で財源の土台の厚みを見る、②上位自治体は税源の中身（立地施設・産業）を確認する、③経常収支比率で支出の自由度を重ねる、④住民サービスの中身は自治体の予算・決算資料で確かめる、の順です。指数は自治体の「お財布の構造」を示す数字で、暮らしの良し悪しの順位ではありません。</p>
+      </div>
+<div style={box}>
         <h2>Q&amp;A：財政力指数についてよくある質問</h2>
 
         {faq.map((item) => (
@@ -314,7 +324,7 @@ export default function Page() {
           <Link prefetch={false} href="/reports" style={link}>
             自治体調査レポート
           </Link>
-          （単体1,980円〜）を用意しています。無料サンプル5件を公開中です。
+          を用意しています。無料サンプル5件を公開中です。
           自治体との商談や、進出先・移住先の検討の前にどうぞ。
         </p>
       </div>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 
 import ArticleLayout from "@/components/ArticleLayout";
 import CompareCTA from "@/components/CompareCTA";
@@ -209,6 +210,7 @@ top3={[
 { rank: 3, name: `最も狭い ${narrowest.name}`, value: `${fmt1(narrowest.area)}km²`},
 ]}
 >
+      <ArticleDataNote slug="designated-cities-area-analysis" />
 <div style={box}>
 <h2>結論:同じ政令指定都市でも、面積は10.9倍、密度は26.7倍違う</h2>
 <p>
@@ -424,7 +426,7 @@ displayValue: `${fmt1(r.area)}km²`,
 </div>
 
 <div style={box}>
-<h2>この分析の方法と限界</h2>
+<h2>政令指定都市 面積ランキング1位は浜松市1,558km²、川崎市の10.9倍の方法と、結果の受け取り方</h2>
 <p>
 対象は政令指定都市20市です。人口と高齢化率は令和7年国勢調査
 (確定値)、人口増減は令和2年国勢調査の人口との比較、
@@ -439,8 +441,16 @@ Spearmanの順位相関係数で、対象が20市と少ないため、
 <CompareCTA />
 </div>
 
+
+
+      <div style={box}>
+        <h2>浜松市と川崎市を、同じ物差しだけで比べないために</h2>
+        <p>面積1位の浜松市1,558.1km²と、最も狭い川崎市143.0km²は、どちらも政令指定都市という同じ制度の枠に入りますが、暮らしの単位としては別物です。浜松市の市域には山間部が広く含まれ、中心部と周辺部では通勤・買い物・医療への距離が大きく違います。逆に川崎市は市域が狭くても、昼は市外へ通う人が多いという、面積からは見えない姿があります。「広い市はのんびりしている」「狭い市は混んでいる」という読み方は、この2市を並べた時点で崩れます。</p>
+        <p>面積の原典は国土地理院の面積調で、人口・高齢化率は国勢調査です。数値の出どころと対象年は<a href="https://www.e-stat.go.jp/" target="_blank" rel="noopener noreferrer" style={link}>政府統計の総合窓口（e-Stat）</a>で確認できます。ここで大事なのは、可住地面積に農地も含まれるため、可住地密度も市街地だけの混み具合ではないことです。京都市・札幌市・静岡市で見かけの密度と可住地密度の印象が大きく変わったのは、その前提の違いが表れた例です。</p>
+        <p>転勤・進学・移住で政令指定都市を比べる手順は、①面積と人口密度で全体像をつかむ、②可住地密度で住める土地の混み具合を見直す、③高齢化率と人口増減で年齢構成と人の動きを重ねる、④最後に住む区を特定して通勤・通学条件を確認する、の順が安全です。市全体の平均から住む場所の姿を決めることはできませんが、候補を絞る出発点としては使えます。</p>
+      </div>
 <div style={box}>
-<h2>Q&amp;A</h2>
+<h2>政令指定都市 面積ランキング1位は浜松市1,558km²、川崎市の10.9倍についてよくある質問</h2>
 {faq.map((f) => (
 <p key={f.q}>
 <strong>Q. {f.q}</strong>

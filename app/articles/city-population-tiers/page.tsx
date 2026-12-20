@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { notFound } from "next/navigation";
 import { isReleased, releaseDate } from "@/lib/release";
 
@@ -118,6 +119,7 @@ export default function Page() {
         { rank: 3, name: "人口30万人以上", value: `${c(300_000).length}市` },
       ]}
     >
+      <ArticleDataNote slug="city-population-tiers" />
       <div style={box}>
         <h2>人口規模別の市の数</h2>
         <div style={{ overflowX: "auto" }}>
@@ -309,8 +311,16 @@ export default function Page() {
         </p>
       </div>
 
+      
+
       <div style={box}>
-        <h2>Q&amp;A</h2>
+        <h2>人口5万人未満の市が残る理由と、規模の読み方</h2>
+        <p>全国792市を規模で区切ると、100万人以上11市・50万人以上26市・30万人以上70市・10万人以上255市（2025年国勢調査）という分布になります。一方で人口5万人未満の市も少なくありません。市になる要件は人口5万人以上が原則ですが、合併や歴史的経緯で要件を下回っても市であり続ける自治体があります。つまり「市」という肩書きは現在の人口規模を保証せず、規模の小さい市と規模の大きい町が並存しています。</p>
+        <p>人口の原典は国勢調査で、結果は<a href="https://www.e-stat.go.jp/" target="_blank" rel="noopener noreferrer" style={link}>e-Stat</a>で確認できます。政令指定都市・中核市の人口要件は制度上の区分であり、要件を満たすことと指定を受けることは別です。規模の区分は行政サービスの範囲を考える目安にはなりますが、暮らしの質そのものではありません。</p>
+        <p>規模感を使う手順は、①候補地がどの規模帯かを確認する、②同規模帯の都市同士で比べる（100万人都市と5万人市を同じ物差しで比べない）、③規模が小さい場合は隣接する中核都市までの距離を測る、④将来推計で規模帯がどう動くかを見る、の順です。人口規模は、店や病院の集まりやすさの前提条件として読むのが適切です。</p>
+      </div>
+<div style={box}>
+        <h2>よくある質問：人口30万人・50万人・100万人以上の都市一覧何市ある？40万人台も</h2>
         {faq.map((f) => (
           <p key={f.q}>
             <strong>Q. {f.q}</strong>

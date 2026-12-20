@@ -1,4 +1,5 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
 
 import { SITE_NAME } from "@/lib/site";
 
@@ -6,6 +7,7 @@ const PATH = "/en/farming-towns";
 
 export const metadata = {
   alternates: { canonical: PATH },
+  robots: { index: false, follow: true },
   title: "Japan's Farming Powerhouses: The Towns That Feed the Country | Japan Municipal Data",
   description:
     "Tahara City produces ¥93 billion of farm output a year — cabbage, tomatoes, melons. The top 10 agricultural municipalities in Japan by output value, plus the villages where farming is worth over ¥4 million per resident.",
@@ -132,24 +134,7 @@ export default function Page() {
           </Link>
           .
         </p>
-        <p style={{ ...para, marginBottom: 0 }}>
-          More in English:{" "}
-          <Link prefetch={false} href="/en/furusato-hometown-tax" style={link}>
-            Furusato nozei, explained with data
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/highest-towns" style={link}>
-            Japan&apos;s highest towns
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/richest-towns" style={link}>
-            Japan&apos;s richest municipalities
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/company-towns" style={link}>
-            Where Japan&apos;s new companies are born
-          </Link>
-        </p>
+        <RepresentativeLinks current="farming-towns" />
       </section>
 
       <p style={{ fontSize: 12, color: "#9ca3af" }}>

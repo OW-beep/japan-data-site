@@ -1,4 +1,5 @@
 import { getCitiesPopWithTokyo23, getMunicipalitiesPop, shortName, changePct } from "@/lib/cityPopulation";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import ClusterLinks from "@/components/ClusterLinks";
 import { isReleased } from "@/lib/release";
 import ArticleLayout from "@/components/ArticleLayout";
@@ -39,7 +40,7 @@ export function generateMetadata() {
     // 上位クエリは「100万人都市 日本」「100万都市」「人口100万人以上の都市」のため、
     // タイトル冒頭を検索語そのものの「100万人都市一覧【日本・2025年】」に寄せ、
     // 説明文に上位3市の実数を入れて一覧の具体性が伝わる形にした。
-    title: `100万人都市一覧【日本・2025年】全${ranking.length - 1}市＋東京23区｜横浜・大阪・名古屋の人口ランキング`,
+    title: `100万人都市は日本に何市？【2025年】全${ranking.length - 1}市＋東京23区、千葉市はあと${gap.toLocaleString()}人｜人口ランキング`,
     description: `日本の100万人都市は${ranking.length - 1}市と東京都特別区部です(${year})。横浜市375万人・大阪市281万人・名古屋市235万人など全都市を一覧・ランキングで比較。100万人まであと${gap.toLocaleString()}人の${shortName(next?.name ?? "")}、2020年からの増減、2050年も100万人を保てる都市まで分析しました。`,
   };
 }
@@ -148,6 +149,7 @@ export default function Page() {
         },
       ]}
     >
+      <ArticleDataNote slug="million-cities" />
       <div style={box}>
         <h2>100万人都市とは</h2>
         <p>
@@ -412,7 +414,15 @@ export default function Page() {
         </p>
       </div>
 
+      
+
       <div style={box}>
+        <h2>千葉市は100万人まであと5,154人——境界線の読み方</h2>
+        <p>日本の100万人都市は11市と東京都特別区部（2025年国勢調査）で、千葉市は100万人まであと5,154人でした。境界線のすぐ下にある都市と、大きく下回る都市では、都市機能の実態は連続的です。100万人という区切りは制度や統計の便宜であり、99万人の都市と100万人の都市の暮らしに段差があるわけではありません。海外の大都市との比較でも、行政区域の切り方が国ごとに違うため、人口の単純比較は都市圏の規模を表しません。</p>
+        <p>人口の原典は国勢調査で、<a href="https://www.e-stat.go.jp/" target="_blank" rel="noopener noreferrer" style={link}>e-Stat</a>で確認できます。東京都特別区部は23区の合計値であり、単一の自治体ではありません。一覧に含めるかどうかで顔ぶれの印象が変わるため、比較の際は対象の定義をそろえることが先です。</p>
+        <p>読み方の手順は、①11市と特別区部の内訳を確認する、②2020年からの増減で方向を見る、③2050年推計で100万人を保てるかを確認する、④都市圏（通勤圏）の広がりは昼夜間人口比率などで補う、の順です。100万人都市の数は、日本の都市構造の要約として使うのが適切で、都市の格付けではありません。</p>
+      </div>
+<div style={box}>
         <h2>Q&amp;A：100万人都市についてよくある質問</h2>
 
         {faq.map((item) => (
@@ -493,7 +503,7 @@ export default function Page() {
       <BookRecommendation books={[BOOKS.chihouShoumetsu]} />
 
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>100万人都市一覧全11市＋東京23区を暮らしの判断に使うなら</h2>
 
         <p>
           人口100万人超の自治体は、日本の経済・行政・

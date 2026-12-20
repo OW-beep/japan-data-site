@@ -58,16 +58,19 @@ export function getCityRanking(code: string) {
           )
           .findIndex((c) => c.code === code) + 1;
 
+  // 高齢化率の順位は小数第1位に丸めた値ではなく、65歳以上人口÷人口の
+  // 実数で決める。丸めた値で並べると同点の並び順で順位が1つずれ、
+  // ページ内の別の順位表記と食い違う(横浜市で1,578位/1,579位の分裂)。
+  const preciseAging = (c: (typeof cities)[number]) =>
+    c.elderlyPopulation != null && c.population > 0
+      ? c.elderlyPopulation / c.population
+      : null;
   const agingRateRank =
-    city.agingRate == null
+    preciseAging(city) == null
       ? 0
       : [...cities]
-          .filter((c) => c.agingRate != null)
-          .sort(
-            (a, b) =>
-              (b.agingRate ?? 0) -
-              (a.agingRate ?? 0)
-          )
+          .filter((c) => preciseAging(c) != null)
+          .sort((a, b) => (preciseAging(b) ?? 0) - (preciseAging(a) ?? 0))
           .findIndex((c) => c.code === code) + 1;
 
   const financeRank =
@@ -133,15 +136,11 @@ export function getCityRanking(code: string) {
           .findIndex((c) => c.code === code) + 1;
 
   const prefAgingRateRank =
-    city.agingRate == null
+    preciseAging(city) == null
       ? 0
       : [...prefCities]
-          .filter((c) => c.agingRate != null)
-          .sort(
-            (a, b) =>
-              (b.agingRate ?? 0) -
-              (a.agingRate ?? 0)
-          )
+          .filter((c) => preciseAging(c) != null)
+          .sort((a, b) => (preciseAging(b) ?? 0) - (preciseAging(a) ?? 0))
           .findIndex((c) => c.code === code) + 1;
 
   const prefFinanceRank =

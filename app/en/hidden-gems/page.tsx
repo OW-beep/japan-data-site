@@ -1,4 +1,5 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
 
 import { getCity2025 } from "@/lib/city2025";
 import { SITE_NAME } from "@/lib/site";
@@ -7,9 +8,10 @@ const PATH = "/en/hidden-gems";
 
 export const metadata = {
   alternates: { canonical: PATH },
+  robots: { index: false, follow: true },
   title: "3 Japanese Towns the Crowds Haven't Found Yet — Picked by Data | Japan Municipal Data",
   description:
-    "Miyama's thatched-roof village, the Edo post town of Ouchi-juku, and Tsumago-juku on the Nakasendo. Three preserved historic towns in rural Japan, selected using census data from all 1,740 Japanese municipalities — not travel hype.",
+    "Miyama's thatched-roof village, the Edo post town of Ouchi-juku, and Tsumago-juku on the Nakasendo. Three preserved historic towns in rural Japan, selected using census data from all 1,741 Japanese municipalities — not travel hype.",
   openGraph: {
     title: "3 Japanese Towns the Crowds Haven't Found Yet",
     description:
@@ -103,7 +105,7 @@ export default function Page() {
       <p style={lead}>
         Japan&rsquo;s famous old towns are struggling with overtourism, while equally
         well-preserved places a few valleys away stay quiet. We maintain a database of
-        all 1,740 Japanese municipalities built from the national census, so we picked
+        all 1,741 Japanese municipalities built from the national census, so we picked
         three historic towns the data says are still genuinely rural — tiny populations,
         low density, and streetscapes that survived because these places were never
         on the main tourist route.
@@ -201,20 +203,7 @@ export default function Page() {
           Explore the full data (in Japanese) →
         </Link>
       </p>
-      <p style={{ fontSize: 14, color: "#4b5563", lineHeight: 1.9 }}>
-        More in English:{" "}
-        <Link prefetch={false} href="/en/akiya" style={{ color: "#2563eb" }}>
-          Akiya: where the empty houses really are
-        </Link>
-        {" · "}
-        <Link prefetch={false} href="/en/growing-towns" style={{ color: "#2563eb" }}>
-          Japan is shrinking — but these towns are growing
-        </Link>
-        {" · "}
-        <Link prefetch={false} href="/en" style={{ color: "#2563eb" }}>
-          All English guides
-        </Link>
-      </p>
+      <RepresentativeLinks current="hidden-gems" />
     </main>
   );
 }

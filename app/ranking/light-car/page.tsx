@@ -8,10 +8,13 @@ import { getMunicipalities } from "../../../lib/municipalities";
 import { getTax } from "../../../lib/taxableIncome";
 
 import RankingCommentary from "@/components/ranking/RankingCommentary";
+import RankingTools from "../RankingTools";
 import RankingEditorial from "@/components/ranking/RankingEditorial";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/ranking/light-car" },
+  // v52: 車社会の代理指標で単独意図が弱いためnoindex(follow維持)。順位表と道具は残す。
+  robots: { index: false, follow: true },
   title: "全国市区町村 軽自動車が多い街ランキング(人口100人あたり・令和7年度)",
   description:
     "全国の市区町村を、軽四輪乗用(自家用)の台数(人口100人あたり)でランキング。総務省「市町村税課税状況等の調」令和7年度のデータから、軽自動車が多い街・少ない街がわかります。",
@@ -56,6 +59,8 @@ export default function LightCarRankingPage() {
         <p style={{ margin: "0 0 10px" }}>
           この数字は普通車を含まないため、「車社会かどうか」そのものではありません。とはいえ、鉄道やバスで代替しにくい地域ほど軽自動車への依存が高まる傾向は表れています。移住先の生活費を考えるとき、車が必須かどうかは家計に直結する論点です。
         </p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}軽四輪（乗用・自家用）の人口100人あたり台数の中央値は5.5台、1位の北谷町17.7台、北中城村12.8台、宮古島市10.1台、恩納村9.1台と沖縄県が上位を占めます。この数字は普通車を含まないため「車社会かどうか」そのものではありませんが、鉄道やバスで代替しにくい地域ほど軽自動車への依存が高まる傾向は表れています。観光地ではレンタカーが含まれる可能性もあります。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}移住先の生活費を考えるとき、車が必須かどうかは家計に直結します。軽自動車の多さは、維持費を抑えながら車を持つ選択が広がっている地域の姿でもあります。出典は総務省「市町村税課税状況等の調」令和7年度で、令和7年4月1日現在の台数を人口で割った値です。対象は人口3,000人以上の市町村と東京23区で、政令指定都市は市全体の値です。普通車や軽貨物、営業用は含みません。公共交通の状況とあわせて、移動手段の前提を確認してください。</p>
       </RankingEditorial>
 
       <MetricBox
@@ -83,6 +88,7 @@ export default function LightCarRankingPage() {
         ))}
       </div>
 
+      <RankingTools slug="light-car" />
       <RankingCommentary slug="light-car" />
     </main>
   );

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { RANKING_NOINDEX_SLUGS } from "@/lib/rankingData";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/ranking" },
@@ -51,6 +52,7 @@ const rankings = [
   { href: "/ranking/real-estate-price", emoji: "🏠", label: "不動産価格ランキング" },
   { href: "/ranking/corporate-growth", emoji: "🏢", label: "新設法人純増数ランキング" },
   { href: "/ranking/furusato-nozei", emoji: "🎁", label: "ふるさと納税受入額ランキング" },
+  { href: "/ranking/agri", emoji: "🌾", label: "農業産出額ランキング(品目別)" },
   { href: "/ranking/daytime-ratio", emoji: "🌆", label: "昼夜間人口比率ランキング" },
   { href: "/ranking/elderly-home", emoji: "🏡", label: "高齢者施設数ランキング" },
   { href: "/ranking/dentist", emoji: "🦷", label: "歯科医師数ランキング" },
@@ -69,7 +71,15 @@ const rankings = [
   { href: "/ranking/young-family-attractiveness-index", emoji: "👨‍👩‍👧", label: "子育て世代吸引力指数(複合指数)" },
   { href: "/ranking/living-infrastructure-index", emoji: "🏘️", label: "生活基盤充実度指数(複合指数)" },
   { href: "/ranking/bedroom-town-finance", emoji: "💼", label: "ベッドタウン財政力ランキング(複合指数)" },
+  { href: "/ranking/mid-cities", emoji: "🏙️", label: "人口30万人以上の都市ランキング" },
+  { href: "/ranking/smallest-cities", emoji: "🏘️", label: "人口が少ない市ランキング" },
 ];
+
+// 代表ページと重複が強い補助ページ(noindex,follow)。検索の入口は代表ページに
+// 集約し、一覧では下段に分けて置く。v52でindex対象は非農業32種と
+// 農業の親・代表8品目の合計41種に集約した(lib/rankingData.ts)。
+const isAuxiliary = (href: string) =>
+  RANKING_NOINDEX_SLUGS.includes(href.replace("/ranking/", ""));
 
 export default function Page() {
   return (
@@ -77,16 +87,39 @@ export default function Page() {
       <h1 style={title}>📊 ランキング一覧</h1>
 
       <p style={lead}>
-        全国自治体データランキングで公開している、すべてのランキングコンテンツです。
-        気になる指標から自治体を比較してみてください。
+        全国自治体データランキングのランキング一覧です。検索の入口として厚く解説している
+        代表ページを上段に、代表ページと重なる切り口の補助ページを下段に分けています。
+        補助ページでも順位表と全件検索・絞り込み・CSVダウンロードはそのまま使えます。
       </p>
 
       <div style={grid}>
-        {rankings.map((r) => (
-          <Link prefetch={false} key={r.href} href={r.href} style={card}>
-            {r.emoji} {r.label}
-          </Link>
-        ))}
+        {rankings
+          .filter((r) => !isAuxiliary(r.href))
+          .map((r) => (
+            <Link prefetch={false} key={r.href} href={r.href} style={card}>
+              {r.emoji} {r.label}
+            </Link>
+          ))}
+      </div>
+
+      <h2 style={{ fontSize: 18, marginTop: 36, marginBottom: 8 }}>
+        補助ページ(代表ページと重なる切り口)
+      </h2>
+      <p style={lead}>
+        下のページは、代表ページと上位の顔ぶれが大きく重なる、構成指標である、
+        対象が47都道府県や一部の自治体に限られる、といった理由で、検索の入口を
+        代表ページに集約しています。分母や切り口の違いを確認したいときの補助として
+        残しており、各ランキングの全件検索・絞り込みとCSVダウンロードは使えます。
+        農業の個別品目も同様に、親ページと代表8品目を入口とし、残りは補助ページです。
+      </p>
+      <div style={grid}>
+        {rankings
+          .filter((r) => isAuxiliary(r.href))
+          .map((r) => (
+            <Link prefetch={false} key={r.href} href={r.href} style={card}>
+              {r.emoji} {r.label}
+            </Link>
+          ))}
       </div>
     </main>
   );

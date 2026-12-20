@@ -6,6 +6,8 @@ import AdSense from "../../../components/AdSense";
 import DataAsOf from "../../../components/DataAsOf";
 import RankingEditorial from "../../../components/ranking/RankingEditorial";
 import RankingCommentary from "../../../components/ranking/RankingCommentary";
+import RankingTools from "../RankingTools";
+import { AgeClusterNav } from "../ClusterNav";
 import JsonLd from "../../../components/JsonLd";
 import CompareCTA from "../../../components/CompareCTA";
 import { dataSources } from "../../../lib/dataSources";
@@ -14,6 +16,10 @@ import { withTop1 } from "@/lib/rankingMeta";
 
 const baseMetadata: Metadata = {
   alternates: { canonical: "/ranking/aging-gap" },
+  // v50: 高齢化率ランキングと上位100の92自治体が重なる派生指標のため、
+  // 検索の入口は高齢化率・子ども人口割合に集約し、このページは
+  // noindex(follow維持)とする。分析記事 /articles/aging-gap は入口として残る。
+  robots: { index: false, follow: true },
   title: "少子高齢化ギャップランキング｜高齢化率と子ども人口割合の差が大きい自治体",
   description:
     "高齢化率から子ども人口割合(0〜14歳)を引いた「少子高齢化ギャップ」を全国の自治体で比較。差が大きい自治体と、子どもの割合が高齢者の割合を上回る自治体がわかります。",
@@ -93,6 +99,8 @@ export default function AgingGapRankingPage() {
         <p style={{ margin: "0 0 10px" }}>
           このギャップは、少子化と高齢化の進み方を1つの数字で見るための指標です。<a href="/ranking/aging" style={{ color: "#2563eb" }}>高齢化率</a>が同程度でも、子どもが多い自治体と少ない自治体では将来の姿が異なります。ギャップの小さい側には、中央区、長久手市、三島村のように、子育て世代の流入や若い年齢構成を持つ自治体が並びます。
         </p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}このギャップは、高齢化率と子ども割合という二つの率の差です。南牧村66.6ポイント（高齢化率68.9%、子ども2.3%）と中央値26.5ポイントでは、年齢構成の偏り方がまったく違います。ただし差だけでは、高齢者が多いのか子どもが少ないのかは分かりません。同じギャップでも、両方が中程度の自治体と、極端に偏った自治体では姿が異なります。高齢化率ランキングと子ども人口割合ランキングを個別に確認した上で、このページで「偏りの大きさ」を捉えるのが正しい順序です。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}子どもの割合が高齢者を上回る自治体が2025年データで1つもないという事実は、日本の年齢構成の現在地を示しています。最もギャップの小さい中央区でも0.5ポイントと高齢者が多い側です。子育て世帯の移住先選びでは、ギャップの小ささは同世代の多さの手がかりになりますが、保育の受け皿や学校規模は別指標で確認が必要です。出典は令和7年国勢調査（確定値）、対象は全国1,741市区町村です。</p>
       </RankingEditorial>
 
       <MetricBox
@@ -167,7 +175,9 @@ export default function AgingGapRankingPage() {
       />
 
       <CompareCTA />
-          <RankingCommentary slug="aging-gap" />
+          <AgeClusterNav current="/ranking/aging-gap" />
+      <RankingTools slug="aging-gap" />
+      <RankingCommentary slug="aging-gap" />
 
     </main>
   );

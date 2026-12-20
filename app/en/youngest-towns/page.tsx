@@ -1,4 +1,5 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
 
 import { SITE_NAME } from "@/lib/site";
 
@@ -6,6 +7,7 @@ const PATH = "/en/youngest-towns";
 
 export const metadata = {
   alternates: { canonical: PATH },
+  robots: { index: false, follow: true },
   title: "Where Japan's Children Are: The Youngest Towns in the Country | Japan Municipal Data",
   description:
     "Only 10.8% of Japan is under 15 — but in Mishima Village 24.7% of residents are children, and Okinawa towns fill most of the top 10. The youngest municipalities in the 2025 census, and the two very different reasons they are young.",
@@ -141,31 +143,14 @@ export default function Page() {
         <h2 style={h2}>Method and sources</h2>
         <p style={para}>
           Age shares are computed from the 2025 national census (Statistics
-          Bureau of Japan) for all 1,740 municipalities. The full dataset, in
+          Bureau of Japan) for all 1,741 municipalities. The full dataset, in
           Japanese, is behind the{" "}
           <Link prefetch={false} href="/ranking/child" style={link}>
             child-population ranking
           </Link>
           .
         </p>
-        <p style={{ ...para, marginBottom: 0 }}>
-          More in English:{" "}
-          <Link prefetch={false} href="/en/oldest-towns" style={link}>
-            Japan&apos;s oldest towns
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/growing-towns" style={link}>
-            Japan is shrinking — but these towns are growing
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/island-villages" style={link}>
-            Life on Japan&apos;s island villages
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/future-2050" style={link}>
-            Japan in 2050: the projection map
-          </Link>
-        </p>
+        <RepresentativeLinks current="youngest-towns" />
       </section>
 
       <p style={{ fontSize: 12, color: "#9ca3af" }}>

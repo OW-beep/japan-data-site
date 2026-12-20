@@ -4,6 +4,7 @@ import { getAgriCity } from "@/lib/agriCity";
 import { getCity } from "@/lib/getCity";
 import { getCityInsight } from "@/lib/cityInsight";
 import { getFurusatoNozeiRanking } from "@/lib/furusatoNozei";
+import { shouldShowCityAgriRakuten } from "@/lib/cityAffiliatePolicy";
 
 /**
  * 自治体ごとの「ふるさと納税 返礼品」楽天ブロック(その自治体自身の返礼品)。
@@ -17,6 +18,7 @@ import { getFurusatoNozeiRanking } from "@/lib/furusatoNozei";
  *   (ふるさと納税の寄付先は市町村単位のため)。
  * ・CityStrengths と同じく全自治体ページで表示する(index 対象かどうかは
  *   lib/indexPolicy.ts の人口基準のみで決まり、アフィリエイトの有無では変えない)。
+ *   配置はページ最下部近く(RelatedArticles より後)、表示は3点まで(v49)。
  * ・返礼品ブロックの下に、その自治体の受入額と全国順位(総務省 令和7年度)を
  *   1行添え、受入額ランキングへの導線にする。順位表はモジュール読み込み時に
  *   1回だけ集計する(ビルド時のみ評価される)。
@@ -49,8 +51,7 @@ function formatAmount(amountYen: number): string {
 }
 
 export default function CityFurusato({ code }: { code: string }) {
-  const a = getAgriCity(code);
-  if (a && a.strengths.length > 0) return null; // CityStrengths のブロックと重ねない
+  if (shouldShowCityAgriRakuten(code)) return null; // CityStrengths の楽天ブロックと重ねない(v51: 農業品目1位のみ)
 
   if (!getCityInsight(code)) return null; // 区・集計行など
 

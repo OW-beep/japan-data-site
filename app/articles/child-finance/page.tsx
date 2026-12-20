@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -82,6 +83,7 @@ export default function Page() {
         { rank: 3, name: exceptions[2].name, value: `財政力${(exceptions[2].financeIndex ?? 0).toFixed(2)}` },
       ]}
     >
+      <ArticleDataNote slug="child-finance" />
       <div style={box}>
         <p style={lead}>
           子育て支援が手厚い自治体は財政的にも豊かなのでは
@@ -275,7 +277,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>データを読むときの注意点</h2>
+        <h2>子ども人口割合と財政力指数の順位が語らないこと</h2>
 
         <p>
           子ども人口割合と財政力指数の相関係数0.41は、
@@ -290,7 +292,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>子ども人口割合と財政力指数の結論と、次の確認先</h2>
 
         <p>
           子ども人口割合と財政力指数には相関係数0.41という

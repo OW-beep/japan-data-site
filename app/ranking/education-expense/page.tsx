@@ -3,15 +3,17 @@ import type { Metadata } from "next";
 import RankCard from "../../../components/RankCard";
 import MetricBox from "../../../components/MetricBox";
 import { dataSources } from "../../../lib/dataSources";
-import EducationExpenseSummary from "../../../components/ranking/EducationExpenseSummary";
 import AdSense from "../../../components/AdSense";
 import DataAsOf from "../../../components/DataAsOf";
 import { getMunicipalities } from "../../../lib/municipalities";
 
 import RankingCommentary from "@/components/ranking/RankingCommentary";
+import RankingTools from "../RankingTools";
 import RankingEditorial from "@/components/ranking/RankingEditorial";
 export const metadata: Metadata = {
   alternates: { canonical: "/ranking/education-expense" },
+  // v52: 歳出の内訳指標のため、財政の入口は財政力指数・財政健全度スコアに集約しnoindex(follow維持)。
+  robots: { index: false, follow: true },
   title: "全国自治体 教育費ランキング｜住民一人あたりで比較",
   description:
     "住民一人あたりの教育費(小中学校の運営・整備等にかかる支出)をランキング形式で比較。学校の統廃合コストや施設更新の負担が大きい自治体ほど、一人あたりの金額が高くなる傾向があります。",
@@ -75,6 +77,8 @@ export default function EducationExpenseRankingPage() {
         <p style={{ margin: "0 0 10px" }}>
           教育費の多さは、そのまま教育の手厚さとは限りません。建設費のような一時的な支出と、毎年かかる運営の支出が合算されているためです。子育て環境を見るときは、<a href="/ranking/school-crowding" style={{ color: "#2563eb" }}>小学校あたりの子ども数</a>など、日常の姿を映す指標とあわせて確認することをおすすめします。
         </p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}住民1人あたり教育費の中央値は59,052円、1位の豊頃町691,045円は中央値の11倍を超えます。上位に小規模自治体が並ぶのは、校舎の建て替えや学校整備といった単年度の大きな支出が、少ない人口で割られるためです。教育費には建設費のような一時的な支出と、毎年かかる運営費が合算されています。そのため金額の多さは、そのまま教育の手厚さとは限りません。逆に、施設更新が一段落した自治体では金額が下がりますが、教育環境が悪化したわけではありません。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}子育て環境を見る読者は、小学校1校あたり子ども人口や保育の受け皿など、日常の姿を映す指標と組み合わせてください。教育費の推移を自治体の決算資料で複数年追うと、投資の波が見えてきます。出典は総務省「地方財政状況調査」2022年度決算で、対象は人口3,000人以上の市区町村です。人口の少ない自治体は数値が不安定なため対象外です。単年の順位よりも、支出の中身（建設か運営か）を確認することが、この指標の正しい使い方です。</p>
       </RankingEditorial>
 
       <MetricBox
@@ -89,12 +93,6 @@ export default function EducationExpenseRankingPage() {
       source={dataSources["education-expense"]}
       />
 
-      <EducationExpenseSummary
-        ranking={ranking.map((c) => ({
-          name: c.name,
-          value: c.perCapita,
-        }))}
-      />
 
       <AdSense />
 
@@ -111,6 +109,7 @@ export default function EducationExpenseRankingPage() {
         ))}
       </div>
 
+      <RankingTools slug="education-expense" />
       <RankingCommentary slug="education-expense" />
 
     </main>

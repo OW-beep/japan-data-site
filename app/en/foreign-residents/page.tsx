@@ -1,4 +1,6 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
+import OverseasContext from "../OverseasContext";
 
 import JsonLd from "@/components/JsonLd";
 import { getMunicipalities } from "@/lib/municipalities";
@@ -11,7 +13,7 @@ export const metadata = {
   alternates: { canonical: PATH },
   title: "Foreign Residents Are Quietly Slowing Japan's Population Decline | Japan Municipal Data",
   description:
-    "Across all 1,740 Japanese municipalities, towns with more foreign residents shrank more slowly between the 2020 and 2025 censuses (correlation 0.30). The reason is not a wave of arrivals — it is the age structure. Census cross-analysis, with the honest caveats.",
+    "Across 1,740 of Japan's 1,741 municipalities (Futaba Town in Fukushima is excluded: its 2020 census population was recorded as zero, so no population-change rate can be defined), towns with more foreign residents shrank more slowly between the 2020 and 2025 censuses (correlation 0.30). The reason is not a wave of arrivals — it is the age structure. Census cross-analysis, with the honest caveats.",
   openGraph: {
     title: "Foreign Residents Are Quietly Slowing Japan's Population Decline",
     description:
@@ -77,7 +79,7 @@ export default function Page() {
     },
     {
       q: "Does a high foreign-resident share mean a town will grow?",
-      a: "No. It means decline tends to be slower, which is a different claim. Of the 44 municipalities where foreign residents were at least 5% of the population in 2020, 36.4% grew over the next five years — far above the 9.7% national rate — but most still shrank, and the highest-share village of all, Kawakami, lost 3.9%. A correlation of 0.30 is a tendency across 1,740 municipalities, not a promise about any single town.",
+      a: "No. It means decline tends to be slower, which is a different claim. Of the 44 municipalities where foreign residents were at least 5% of the population in 2020, 36.4% grew over the next five years — far above the 9.7% national rate — but most still shrank, and the highest-share village of all, Kawakami, lost 3.9%. A correlation of 0.30 is a tendency across the 1,740 municipalities covered, not a promise about any single town.",
     },
     {
       q: "If it is not mainly people moving in, why does the share matter?",
@@ -85,7 +87,7 @@ export default function Page() {
     },
     {
       q: "Where does this data come from?",
-      a: "Japan's national censuses (Statistics Bureau of Japan). The foreign-resident share is from the 2020 census; population change compares the 2020 and 2025 censuses for all 1,740 municipalities, with Tokyo's special wards counted individually. The full analysis, including the breakdown by natural and social change, is published in Japanese on this site.",
+      a: "Japan's national censuses (Statistics Bureau of Japan). The foreign-resident share is from the 2020 census; population change compares the 2020 and 2025 censuses for 1,740 of Japan's 1,741 municipalities (Futaba Town in Fukushima is excluded: its 2020 census population was recorded as zero, so no population-change rate can be defined), with Tokyo's special wards counted individually. The full analysis, including the breakdown by natural and social change, is published in Japanese on this site.",
     },
   ];
 
@@ -234,9 +236,7 @@ export default function Page() {
           <strong>mirror</strong> of how much of a town&apos;s population is
           of working and child-raising age — the same quality that marks the
           towns in our guide to{" "}
-          <Link prefetch={false} href="/en/youngest-towns" style={link}>
-            where Japan&apos;s children are
-          </Link>
+          where Japan&apos;s children are
           .
         </p>
       </section>
@@ -277,9 +277,7 @@ export default function Page() {
           local experience of residents who arrived from elsewhere. But read
           it alongside the fundamentals — the population trend itself and
           whether the town is growing or holding, as in our guide to the{" "}
-          <Link prefetch={false} href="/en/growing-towns" style={link}>
-            towns that are still growing
-          </Link>
+          towns that are still growing
           . A high share in a fast-shrinking town (Kawakami is the standing
           example) is a different proposition from a moderate share in a
           stable one. The number shows where a town stands; it is not a
@@ -302,8 +300,7 @@ export default function Page() {
         <h2 style={h2}>Method and sources</h2>
         <p style={para}>
           Foreign-resident shares are from the 2020 national census;
-          population change compares the 2020 and 2025 censuses, for all{" "}
-          {rows.length.toLocaleString()} municipalities in our database
+          population change compares the 2020 and 2025 censuses, for the {rows.length.toLocaleString()} municipalities covered — 1,740 of Japan&apos;s 1,741, excluding Futaba Town in Fukushima, whose 2020 census population was recorded as zero so no change rate can be defined
           (Tokyo&apos;s special wards counted individually, designated-city
           wards within their cities). Correlations are Pearson coefficients;
           the share is measured in 2020 and set against the five years that
@@ -318,24 +315,7 @@ export default function Page() {
           </Link>
           .
         </p>
-        <p style={{ ...para, marginBottom: 0 }}>
-          More in English:{" "}
-          <Link prefetch={false} href="/en/growing-towns" style={link}>
-            Japan is shrinking — but these towns are growing
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/shrinking-towns" style={link}>
-            The fastest-shrinking towns in Japan
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/youngest-towns" style={link}>
-            Where Japan&apos;s children are
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en" style={link}>
-            All English guides
-          </Link>
-        </p>
+        <RepresentativeLinks current="foreign-residents" />
       </section>
 
       <p style={{ fontSize: 12, color: "#9ca3af" }}>
@@ -353,6 +333,9 @@ export default function Page() {
           })),
         }}
       />
+      <OverseasContext>
+        <p style={{ margin: 0 }}>Japan is often described as closed to immigration, yet foreign residents are now a visible share of many towns' populations, including factory and farming towns far from Tokyo. Unlike countries where newcomers concentrate in a few gateway cities, Japan's foreign population is spread across industrial municipalities. The key mechanism in this analysis is age structure: foreign residents are disproportionately of working age, which softens natural decrease even where total population still falls.</p>
+      </OverseasContext>
     </main>
   );
 }

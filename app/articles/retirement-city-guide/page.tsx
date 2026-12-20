@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -136,6 +137,7 @@ export default function Page() {
         value: `医師 ${Math.round(c.doctors!)}人/10万人`,
       }))}
     >
+      <ArticleDataNote slug="retirement-city-guide" />
       <div style={box}>
         <h2>結論:老後の街選びは「医療の拠点」と「生活コスト」の掛け合わせで見る</h2>
         <p>
@@ -182,7 +184,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>掛け合わせで分かったこと:「高齢化が進んだ街=医療が薄い」ではない</h2>
+        <h2>「高齢化が進んだ街=医療が薄い」ではない</h2>
         <p>
           「高齢化率が高い街は、医師も少なくて不安」という見方は、
           データでは裏付けられません。人口10万人以上の市で高齢化率と
@@ -373,8 +375,16 @@ export default function Page() {
         </p>
       </div>
 
+      
+
       <div style={box}>
-        <h2>Q&amp;A</h2>
+        <h2>橿原市・米子市・松本市が示す「医療の拠点は県単位」という反例</h2>
+        <p>老後の移住先というと人口の多い大都市が有利に思えますが、この記事の掛け合わせでは、奈良県橿原市（医師770人/10万人）、鳥取県米子市（同624人）、長野県松本市（同569人）のような地方の中核都市が上位に来ました。医師は人口の多さそのものではなく、中核病院のある拠点に集まるためです。高齢化率と医師数がほぼ無関係だったことも、「高齢者が多い街ほど医療が手厚い」とも「薄い」とも言えないことを示しています。反対に、地価の安さだけで選んだ街では、通院と買い物の距離が後から負担になる場合があります。</p>
+        <p>候補を絞った後の確認先として、医療機関は厚生労働省の<a href="https://www.iryou.teikyouseido.mhlw.go.jp/znk-web/juminkanja/S2300/initialize" target="_blank" rel="noopener noreferrer" style={link}>医療情報ネット</a>、介護事業所は<a href="https://www.kaigokensaku.mhlw.go.jp/" target="_blank" rel="noopener noreferrer" style={link}>介護サービス情報公表システム</a>で、住所単位の実在と診療科・サービス内容を確認できます。医師数という自治体単位の数字は「拠点があるか」の目安で、自分の持病に対応できるかどうかまでは教えてくれません。</p>
+        <p>判断の手順としては、①持病と通院頻度から必要な診療科を先に決める、②医師数と地価の掛け合わせで候補タイプを分ける、③将来推計人口で20年後の店・バス・診療所の持続性を見る、④短期滞在で坂・雪・夜の明るさなど数字にない条件を確かめる、の順を勧めます。つくば市のような若く財政力の高いバランス型と、釧路市のような住居費を抑えられる一方で人口減少の速い型は、どちらが正解ではなく、優先順位で選ぶものです。</p>
+      </div>
+<div style={box}>
+        <h2>老後の移住先・セカンドライフの街選びについてよくある質問</h2>
         {faq.map((f) => (
           <p key={f.q}>
             <strong>Q. {f.q}</strong>

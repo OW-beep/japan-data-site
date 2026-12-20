@@ -6,6 +6,7 @@ import { getMunicipalities } from "@/lib/municipalities";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/prefecture" },
+  robots: { index: false, follow: true },
   title: "都道府県から探す",
   description:
     "全国47都道府県から、自治体データ・ランキングを探せます。",

@@ -1,10 +1,10 @@
 import Link from "next/link";
+import { PopulationClusterNav } from "../ClusterNav";
 import type { Metadata } from "next";
 
 import RankCard from "../../../components/RankCard";
 import MetricBox from "../../../components/MetricBox";
 import { dataSources } from "../../../lib/dataSources";
-import PopulationSummary from "../../../components/ranking/PopulationSummary";
 import AdSense from "../../../components/AdSense";
 import DataAsOf from "../../../components/DataAsOf";
 import CompareCTA from "../../../components/CompareCTA";
@@ -12,6 +12,7 @@ import CompareCTA from "../../../components/CompareCTA";
 import { getMunicipalitiesPop } from "../../../lib/cityPopulation";
 import { isReleased } from "../../../lib/release";
 import RankingCommentary from "../../../components/ranking/RankingCommentary";
+import RankingTools from "../RankingTools";
 import RankingEditorial from "../../../components/ranking/RankingEditorial";
 import RankingJsonLd from "../../../components/RankingJsonLd";
 import { withTop1 } from "@/lib/rankingMeta";
@@ -79,6 +80,8 @@ export default function Page() {
       </p>
 
       <RankingEditorial>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial-role */}このページの役割は、全国の市区町村を人口の多い順に一望することです。50万人以上の都市だけを比べたい場合は大都市ランキング、人口の少ない側を見たい場合は人口が少ない自治体ランキング、市の区分に限って小さい順に見る場合は人口が少ない市ランキングが対応します。同じ人口データでも、切り取る範囲で見える姿が変わります。</p>
+
         <p style={{ margin: "0 0 10px" }}>
           人口は、少数の大きな自治体に集中しています。上位10自治体だけで
           全国の人口の約16%を占め、人口10万人以上の自治体は277と
@@ -97,6 +100,10 @@ export default function Page() {
           「大きさ」だけでなく、増減率のランキングとあわせて見ることで、
           街の現在地と方向性の両方が分かります。
         </p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}順位表の上と下では、自治体という単位の意味そのものが違います。横浜市や大阪市のような政令指定都市は、区役所を持つ大きな行政体であり、人口数百万人規模の予算と職員で運営されています。一方、順位表の下の方にある数千人規模の町村は、役場の職員が住民の顔を知っている距離感で行政が行われます。どちらが良いという話ではなく、人口の順位は「行政の規模の順位」でもあるため、サービスの中身や住民と行政の距離は規模に応じて変わる、という前提で読む必要があります。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}移住先を考える読者にとって、人口の多さは「選択肢の多さ」の目安にはなります。病院、学校、商業施設、公共交通は、一定の人口が集まる場所に集積しやすいからです。ただし、人口が多い市でも住む地区によって利便性は大きく異なりますし、人口が少なくても近隣の中心市と生活圏を共有している町は少なくありません。順位表で候補を絞ったら、次に人口密度や昼夜間人口比率、財政力指数を重ねて、その街が「住む場所」なのか「働く・集まる場所」なのかを確認するのが実践的な使い方です。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}データの扱いにも注意点があります。このページは令和7年国勢調査（確定値）を出典とし、全国1,741市区町村を対象にしています。東京都の特別区は独立した自治体として個別に数え、政令指定都市の区は市に含めています。そのため、23区を合計した「特別区部」は順位に入っていません。国勢調査は5年に1度のため、直近の開発や転入による変化は次の調査まで反映されません。住民基本台帳の人口とは数え方が異なる点も、自治体公表値と比べる際には意識しておきたいところです。</p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial-extra */}候補地を絞る段階では、順位そのものより「どの規模の街で暮らしたいか」を先に決めるのが近道です。数百万人規模の政令指定都市、30万〜50万人規模の県庁所在地・中核市、10万人前後の地方都市、数万人規模の市町村では、商業・医療・交通の集積の仕方が段階的に変わります。このページで規模の当たりを付け、関連ランキングで年齢構成や財政、密度を重ねていくと、候補の姿が具体化します。人口は街の「大きさ」を測る最初の物差しであり、最後の判断材料ではない、という位置づけで使ってください。</p>
       </RankingEditorial>
 
       <MetricBox
@@ -111,14 +118,6 @@ export default function Page() {
         source={dataSources.population}
       />
 
-      <PopulationSummary
-        average={average}
-        cityCount={ranking.length}
-        top3={top50.slice(0, 3).map((c) => ({
-          name: c.name,
-          population: c.population,
-        }))}
-      />
 
       <div
         style={{
@@ -154,6 +153,7 @@ export default function Page() {
         </Link>
       </div>
 
+      <PopulationClusterNav current="/ranking/population" />
       <CompareCTA />
 
       <AdSense />
@@ -208,6 +208,7 @@ export default function Page() {
         </div>
       </section>
 
+      <RankingTools slug="population" />
       <RankingCommentary slug="population" />
 
     </main>

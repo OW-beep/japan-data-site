@@ -1,15 +1,12 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 
 import ArticleLayout from "@/components/ArticleLayout";
-import RakutenGifts from "@/components/RakutenGifts";
 import JsonLd from "@/components/JsonLd";
 import CompareCTA from "@/components/CompareCTA";
 import { DENSITY_EDGES, densityLabel, getDerivedData } from "@/lib/accidentDerived";
 import { ACCIDENT_YEAR_LABEL, SOURCE_NOTE } from "@/lib/trafficAccident";
 import { describeCorrelation, median, pearson } from "@/lib/rankingAnalysis";
-
-/** 楽天ブロックの取得に失敗しても、6時間以内に自動で再生成されるようにする */
-export const revalidate = 21600;
 
 export const metadata = {
   alternates: { canonical: "/articles/bicycle-accident-analysis" },
@@ -108,6 +105,7 @@ export default function Page() {
         value: `${r.share.toFixed(1)}%`,
       }))}
     >
+      <ArticleDataNote slug="bicycle-accident-analysis" />
       <p style={prNote}>
         ※本記事には広告(PR)が含まれます。広告を経由して購入された場合、
         当サイトが報酬を受け取ることがあります。データの分析内容は、広告主の
@@ -227,13 +225,9 @@ export default function Page() {
         </ul>
       </div>
 
-      <RakutenGifts
-        keyword="自転車 ヘルメット"
-        heading="自転車の安全に:ヘルメットを楽天市場で見る"
-      />
 
       <div style={box}>
-        <h2>この記事のデータについて(独自の加工)</h2>
+        <h2>自転車が関わる事故の割合が高い街はどこの集計の前提と出典</h2>
 
         <ul>
           <li>
@@ -281,8 +275,24 @@ export default function Page() {
         }}
       />
 
-      <div style={box}>
-        <h2>まとめ</h2>
+            <div style={box}>
+        <h2>自転車事故の割合が高い街・低い街——人口密度と年齢構成で分ける読み方</h2>
+        <p>人身事故のうち自転車が関わる事故の割合は、自治体ごとに大きく異なります。この割合には、自転車が被害者になる事故と加害側になる事故の両方が含まれます。割合が高い街は、自転車の利用そのものが多い街である可能性が高く、単純に「危険な街」と決めつけることはできません。学生の通学や駅へのアクセスに自転車が欠かせない地域では、利用の多さが割合を押し上げます。反対に割合が低い街は、自転車利用が少ないか、車同士の事故が多いために分母が大きくなっている場合があります。</p>
+        <p>人口密度との関係を見る際も、密度が高い街ほど歩行者や自転車の交通量が多く、事故の当事者になりやすいという前提があります。高齢化率との関係も含め、地域の特徴と割合の結びつきは一つの要因では説明できません。人身事故の件数が少ない自治体では数件の違いで割合が大きく動くため、一定件数未満の自治体を除いて集計しています。順位の小さな差を危険度の優劣と受け取らないことが大切です。</p>
+        <p>自転車に乗る側の備えとしては、ヘルメットの着用、交差点での一時停止と左右確認、夜間のライト点灯といった基本が、どの街でも共通して重要です。自治体全体の割合は街の交通の性格を知る手がかりであり、自分の通学・通勤経路の危険は、交差点の見通しや自転車通行空間の有無といった現場の条件で決まります。引っ越し先を考える場合は、割合だけでなく自転車事故の件数そのものと、日常の移動経路の条件をあわせて確認してください。</p>
+        <p>自転車事故の割合を街の評価に使う際は、自転車の利用環境そのものもあわせて見てください。自転車通行空間が整備され、通学・通勤に自転車が広く使われている街では、利用の多さゆえに割合が高く出る場合があります。反対に自転車利用が少ない街の低さは、安全の証拠とは限りません。件数・割合・利用環境の三つを分けて読むことが、この指標の正しい使い方です。</p>
+        <ol>
+          <li>自転車事故の割合を見たら、人身事故の件数そのものも確認する</li>
+          <li>人口密度と高齢化率を並べて、利用の多さによる割合かを見分ける</li>
+          <li>通学・通勤経路の交差点と自転車通行空間の有無を現地で確かめる</li>
+          <li>ヘルメット着用など個人の備えを、街の数字とは分けて考える</li>
+        </ol>
+        <p>事故データの原典は警察庁の交通事故統計情報のオープンデータです。当事者の種別が記録されているため、自転車が関わる事故を切り分けて集計できます。物損事故は含まれません。</p>
+        <p>出典の確認先：<a href="https://www.npa.go.jp/publications/statistics/koutsuu/opendata/index_opendata.html" target="_blank" rel="noopener noreferrer" style={link}>警察庁 交通事故統計情報のオープンデータ</a></p>
+      </div>
+
+<div style={box}>
+        <h2>自転車が関わる事故の割合が高い街はどこの要点を振り返る</h2>
 
         <p>
           令和7年の人身事故のうち、約{nationalShare.toFixed(1)}%に自転車が関わっていました。
@@ -295,11 +305,11 @@ export default function Page() {
             市区町村別 交通事故ランキング
           </Link>
           {" ｜ "}
-          <Link prefetch={false} href="/articles/fatal-accident-rate-analysis" style={link}>
+          <Link prefetch={false} href="/articles/traffic-accident-analysis" style={link}>
             事故の致死率の分析
           </Link>
           {" ｜ "}
-          <Link prefetch={false} href="/articles/accident-daytime-population" style={link}>
+          <Link prefetch={false} href="/articles/traffic-accident-analysis" style={link}>
             昼間人口あたりの事故の分析
           </Link>
           {" ｜ "}

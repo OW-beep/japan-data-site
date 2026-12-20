@@ -1,4 +1,6 @@
 import Link from "next/link";
+import ArticlePrimarySource from "@/components/ArticlePrimarySource";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 
 import ArticleLayout from "@/components/ArticleLayout";
 import JsonLd from "@/components/JsonLd";
@@ -81,7 +83,7 @@ function BandChart() {
 export default function Page() {
   return (
     <ArticleLayout
-      title="外国人が多い街ほど、会社は生まれるのか｜外国人比率×新設法人を1,553自治体で掛け合わせ分析"
+      title="外国人が多い街ほど会社は生まれるのか｜外国人比率と新設法人、川上村とニセコ町の違い"
       summary="外国人比率と人口1,000人あたりの新設法人数を1,553自治体で掛け合わせると、順位相関は0.30。比率が高いグループほど新設は多いものの、5%以上では頭打ちでした。比率が全国1位の川上村(18.99%)は新設2件で純減の一方、ニセコ町・白馬村など国際リゾートは比率3〜5%で新設が中央値の6〜8倍。「外国人が多い」の中身の違いが、起業の活発さを分けていました。"
       heroLabel="外国人比率と新設法人数の順位相関(1,553自治体)"
       heroValue="0.30"
@@ -96,6 +98,7 @@ export default function Page() {
         { rank: 3, name: "ニセコ町(北海道)の新設法人数(人口1,000人あたり、全体中央値の約8倍)", value: "4.93件" },
       ]}
     >
+      <ArticleDataNote slug="foreign-corporate-cross-analysis" />
       <div style={box}>
         <h2>結論:関係はある。ただし「比率が高いほど増える」は途中まで</h2>
         <p>
@@ -293,7 +296,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>この分析の方法と限界</h2>
+        <h2>外国人が多い街ほど、会社は生まれるのかの方法と、結果の受け取り方</h2>
         <p>
           外国人比率は令和2年(2020年)国勢調査の外国人人口を総人口で割った値、
           新設法人数は国税庁「法人番号公表サイト」の全件データから、
@@ -314,7 +317,14 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>Q&amp;A</h2>
+        <h2>川上村とニセコ町——「外国人が多い」の中身が違う</h2>
+        <p>外国人比率が全国1位の川上村(18.99%)は新設法人が2件で純減の一方、ニセコ町・白馬村など国際リゾートは比率3〜5%で新設が中央値の6〜8倍でした。比率5%以上で頭打ちになる帯域の形も含め、農業・製造業の労働力として集まる外国人住民と、観光・投資と結びつく国際化は、同じ比率でも起業との関係が正反対です。</p>
+        <p>新設法人数は国税庁<a href="https://www.houjin-bangou.nta.go.jp/pc/index.html" target="_blank" rel="noopener noreferrer" style={link}>「法人番号公表サイト」</a>の全件データから集計した直近12か月の件数で、登記ベースです。事業の実態や雇用数は分からず、本店所在地の移転も新設に含まれ得ます。</p>
+        <p>判断してよいのは「外国人比率3〜5%の帯域では新設法人が多い傾向がある」までで、比率を上げれば会社が増えるとは判断できません。次の一手は、候補地の新設法人の業種と、外国人住民の在留資格の構成を確認することです。</p>
+      </div>
+
+      <div style={box}>
+        <h2>よくある質問：外国人が多い街ほど、会社は生まれるのか</h2>
         {faq.map((f) => (
           <p key={f.q}>
             <strong>Q. {f.q}</strong>
@@ -323,6 +333,13 @@ export default function Page() {
           </p>
         ))}
       </div>
+
+      <ArticlePrimarySource
+        source="札幌市「第2次札幌市産業振興ビジョン」"
+        quote="令和3年（2021年）には札幌市は初めて人口減少に転じ、労働力不足といった課題に加え、不安定な世界情勢など社会経済情勢も大きく変化しています"
+        href="https://www.city.sapporo.jp/s383/193027.html"
+        reading="新設法人の多さは、自治体の産業振興の重点分野や労働力不足への対応と切り離して読めません。候補地では産業振興ビジョンで重点分野と計画期間を確認し、統計上の新設の多さが自社の事業と接続するかを見てください。外国人比率の高さだけでは、起業環境の良し悪しは決まりません。"
+      />
 
       <JsonLd
         data={{

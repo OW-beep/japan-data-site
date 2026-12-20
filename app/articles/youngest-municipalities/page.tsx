@@ -1,4 +1,5 @@
 import { getMunicipalities2025 } from "@/lib/city2025"; // 人口・年齢は令和7年国勢調査(確定値)
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
 import BookRecommendation from "@/components/BookRecommendation";
@@ -6,6 +7,8 @@ import { BOOKS } from "@/lib/amazonBooks";
 import Link from "next/link";
 
 export const metadata = {
+    // 子ども人口割合ランキングと検索意図が重なるためnoindex(follow維持)。
+    robots: { index: false, follow: true },
   alternates: { canonical: "/articles/youngest-municipalities" },
   title: "若い自治体ランキング",
   description:
@@ -54,6 +57,7 @@ export default function Page() {
         },
       ]}
     >
+      <ArticleDataNote slug="youngest-municipalities" />
       <div style={box}>
         <h2>高齢化率が低い自治体TOP15</h2>
 
@@ -188,7 +192,7 @@ export default function Page() {
       <BookRecommendation books={[BOOKS.chihouShoumetsu2]} />
 
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>若い自治体の要点を振り返る</h2>
 
         <p>
           今回のTOP30(平均高齢化率{average.toFixed(1)}%)には、

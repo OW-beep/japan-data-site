@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -83,6 +84,7 @@ export default function Page() {
         { rank: 3, name: exceptions[2].name, value: `財政力${(exceptions[2].financeIndex ?? 0).toFixed(2)}` },
       ]}
     >
+      <ArticleDataNote slug="density-finance" />
       <div style={box}>
         <p style={lead}>
           財政力指数ランキング分析の記事では人口規模と財政力の
@@ -274,7 +276,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>データを読むときの注意点</h2>
+        <h2>人口密度と財政力指数の順位が語らないこと</h2>
 
         <p>
           今回の相関係数の計算には、人口密度の分布が極めて
@@ -289,7 +291,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>人口密度と財政力指数の要点を振り返る</h2>
 
         <p>
           人口密度と財政力指数には、対数変換した値で見ると

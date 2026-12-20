@@ -12,6 +12,8 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import ClusterLinks from "@/components/ClusterLinks";
 import RankingEditorial from "@/components/ranking/RankingEditorial";
 import RankingCommentary from "@/components/ranking/RankingCommentary";
+import RankingTools from "../RankingTools";
+import { PopulationClusterNav } from "../ClusterNav";
 import { isDesignatedCity } from "@/lib/designatedCities";
 import { getMunicipalitiesPop, isShi, shortName, changePct, type CityWithPop } from "@/lib/cityPopulation";
 
@@ -28,6 +30,9 @@ function getRows() {
 export function generateMetadata(): Metadata {
   const { list, use2025 } = getRows();
   return {
+    // 人口ランキング・50万人以上ランキング・人口規模別記事と内容が重なるため、
+    // 検索の入口はそちらに集約し、このページはnoindex(follow維持)にする。
+    robots: { index: false, follow: true },
     alternates: { canonical: "/ranking/mid-cities" },
     title: `人口30万人以上の都市ランキング${use2025 ? "(2025年国勢調査)" : ""}｜全国${list.length}市を人口順に`,
     description: `人口30万人以上の市を人口順にランキング(${use2025 ? "令和7年国勢調査" : "令和2年国勢調査"})。政令指定都市・中核市クラスを中心に、全都市を一覧で掲載。2020年からの増減も比較できます。`,
@@ -92,6 +97,8 @@ export default function MidCitiesPage() {
       </p>
 
       <RankingEditorial>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial-role */}このページの役割は、人口30万人以上の市を規模の区分ごとに一覧することです。全自治体の順位は人口ランキング、50万人以上に限った比較は大都市ランキング、少ない側は人口が少ない自治体ランキングと人口が少ない市ランキングが担います。内容が人口ランキングと重なるため、このページは検索の入口にはせず、関連ページからたどる一覧として位置づけています。</p>
+
         <p style={{ margin: "0 0 10px" }}>
           30万人以上の都市は、県庁所在地と、大都市近郊のベッドタウンが中心です。
           40万人台は18市あり、そのうち松山市(497,067人)・松戸市(496,374人)・
@@ -102,6 +109,8 @@ export default function MidCitiesPage() {
           一番下は春日井市(302,914人)です。30万人という規模は、商業施設や
           総合病院がそろい、単独で生活圏が成り立つ目安でもあります(2025年国勢調査)。
         </p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}30万人以上の都市は、県庁所在地と大都市近郊のベッドタウンが中心です。40万人台は18市あり、松山市497,067人、松戸市496,374人、市川市494,354人は50万人まで1万人未満と目前です。一番下は春日井市302,914人です。30万人という規模は、商業施設や総合病院がそろい、単独で生活圏が成り立つ目安でもあります。2020年と比べて人口が増えた市と減った市の違いも、規模の区分ごとに確認できます。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}移住や転勤の候補を比べる際は、人口規模に加えて、政令指定都市かどうか、県庁所在地かどうかで行政サービスの性格が変わる点に注目してください。出典は令和7年国勢調査で、東京都の特別区は「市」ではないため含めていません。50万人以上の都市だけを詳しく見たい場合は大都市ランキング、100万人以上の都市は分析記事が対応します。</p>
       </RankingEditorial>
 
       <AdSense />
@@ -174,7 +183,9 @@ export default function MidCitiesPage() {
 
       <ClusterLinks current="/ranking/mid-cities" />
       <CompareCTA />
-          <RankingCommentary slug="mid-cities" />
+          <PopulationClusterNav current="/ranking/mid-cities" />
+      <RankingTools slug="mid-cities" />
+      <RankingCommentary slug="mid-cities" />
 
     </main>
   );

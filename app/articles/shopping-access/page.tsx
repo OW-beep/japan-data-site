@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -83,6 +84,7 @@ export default function Page() {
         { rank: 3, name: bottom15[2].name, value: `${bottom15[2].per1000elderly.toFixed(1)}店` },
       ]}
     >
+      <ArticleDataNote slug="shopping-access" />
       <div style={box}>
         <p style={lead}>
           「買い物難民」とは、日常の買い物に不便を感じる高齢者
@@ -247,7 +249,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>データを読むときの注意点</h2>
+        <h2>買い物難民を読む前に押さえる前提</h2>
 
         <p>
           小売店数は経済センサスなどに基づく事業所単位の
@@ -264,7 +266,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>買い物難民、数字の先にあるもの</h2>
 
         <p>
           高齢者あたり小売店数ランキングでは、過疎の山村

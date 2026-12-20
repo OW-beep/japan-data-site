@@ -7,7 +7,7 @@ import Link from "next/link";
  */
 const ITEMS = [
   { href: "/articles/million-cities", title: "人口100万人以上の都市は12市｜全国一覧とランキング" },
-  { href: "/articles/designated-cities-comparison", title: "政令指定都市20市を人口・面積・高齢化率で比べる" },
+  { href: "/articles/designated-cities-area-analysis", title: "政令指定都市の面積1位は浜松市1,558km²、川崎市の10.9倍" },
   { href: "/articles/birth-rate", title: "出生率ランキング分析：なぜ鹿児島・沖縄の島しょ部が上位なのか" },
   { href: "/articles/doctors-analysis", title: "医師数ランキング分析：千代田区が全国1位" },
   { href: "/articles/daytime-ratio-analysis", title: "千代田区の昼間人口は夜間人口の13.5倍" },

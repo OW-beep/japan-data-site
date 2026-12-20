@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -57,6 +58,7 @@ export default function Page() {
         { rank: 3, name: top15[2].name, value: `${top15[2].taxRatio.toFixed(1)}%` },
       ]}
     >
+      <ArticleDataNote slug="tax-composition" />
       <div style={box}>
         <p style={lead}>
           これまでの財政力指数関連の記事では、財政力指数
@@ -216,7 +218,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>データを読むときの注意点</h2>
+        <h2>財政の中身で誤解しやすいポイント</h2>
 
         <p>
           自主財源比率は、歳入決算総額に占める地方税の割合
@@ -248,7 +250,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>財政の中身を暮らしの判断に使うなら</h2>
 
         <p>
           地方税自主財源比率ランキングでは、全国平均

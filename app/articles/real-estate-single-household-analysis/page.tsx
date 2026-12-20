@@ -1,14 +1,11 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getRealEstatePriceRanking } from "@/lib/realEstatePrice";
 import { getCities } from "@/lib/getCities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
-import RakutenGifts from "@/components/RakutenGifts";
 import JsonLd from "@/components/JsonLd";
 import CompareCTA from "@/components/CompareCTA";
-
-/** 楽天ブロックの取得に失敗しても、6時間以内に自動で再生成されるようにする */
-export const revalidate = 21600;
 
 export const metadata = {
   alternates: { canonical: "/articles/real-estate-single-household-analysis" },
@@ -128,6 +125,7 @@ export default function Page() {
         value: `単身世帯率${c.household.rate.toFixed(1)}%`,
       }))}
     >
+      <ArticleDataNote slug="real-estate-single-household-analysis" />
       <div style={box}>
         <h2>地価が高い自治体ほど、単身世帯が多い</h2>
 
@@ -196,10 +194,6 @@ export default function Page() {
         </p>
       </div>
 
-      <RakutenGifts
-        keyword="コンパクト家電 一人暮らし 新生活"
-        heading="新生活・一人暮らしの部屋づくりに人気の家電を楽天市場で見る"
-      />
 
       <div style={box}>
         <h2>Q&amp;A：地価と単身世帯率の関係についてよくある質問</h2>
@@ -229,7 +223,37 @@ export default function Page() {
       />
 
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>住まい探しでこの掛け合わせをどう使うか</h2>
+        <p>
+          単身世帯率が高い街は、単身者向けの賃貸や生活サービスが
+          そろっている可能性が高い一方で、家賃水準も上がりやすくなります。
+          一人暮らしの候補地を比べるときは、単身世帯率の高さだけで
+          選ばず、地価や家賃の水準とセットで見ることが大切です。
+          地価が高く単身世帯も多い街は利便性と引き換えに住居費がかさみ、
+          地価が低く単身世帯が多い街は単独世帯の割合が高い場合が
+          あるため、同じ「単身世帯が多い」でも暮らしの実態は
+          まったく異なります。年齢構成まで確認して初めて、
+          自分の生活に合う街かどうかを判断できます。
+        </p>
+      </div>
+
+            <div style={box}>
+        <h2>港区・千代田区・渋谷区の単身世帯と、離島の単身世帯は中身が正反対</h2>
+        <p>地価と単身世帯率の相関係数+0.54という関係の裏側には、性質の違う二つの単身世帯が混ざっています。地価の高い東京都港区・千代田区・渋谷区などの都心区では、進学・就職で集まった若年層や、世帯を持つ前の単身者が中心です。一方、地価の安い離島や過疎地域で単身世帯率が高い場合は、配偶者に先立たれた独居高齢者が中心で、ライフステージの両端が同じ数字を作っています。地価上位の中で単身世帯率が最も高い自治体が都心区であることも、若年単身の集積を示しています。</p>
+        <p>住まい探しでこの掛け合わせを使うなら、単身世帯率の高さだけで「一人暮らしに便利な街」と判断しないことが重要です。地価が高く単身世帯も多い街は、単身向け賃貸や生活サービスがそろう反面、家賃水準も上がります。地価が低く単身世帯が多い街は、単独世帯の割合が高い場合があり、若い単身者向けのサービスがそろっているとは限りません。年齢構成まで確認して初めて、自分の生活に合う街かどうかを判断できます。</p>
+        <p>地価の測り方にも注意が必要です。不動産価格は取引事例や公示価格をもとにした平米単価であり、自治体内のどの地点を代表させるかで数値が変わります。都心区では商業地の価格が全体を押し上げ、住宅地の実感とは差が出る場合があります。単身世帯率についても、学生の単身世帯と社会人の単身世帯、高齢者の単独世帯が混ざっています。相関係数+0.54という関係は、地価TOP20%の自治体群とBOTTOM20%の自治体群で平均単身世帯率に明確な差があることを示しますが、個々の自治体に当てはめると例外も多くなります。住まい探しでは、自治体平均の数字を入口にして、実際に住む地域の家賃相場と生活サービスのそろい具合を現地で確かめる順序が現実的です。</p>
+        <ol>
+          <li>単身世帯率が高い候補地では、地価や家賃の水準をあわせて確認する</li>
+          <li>高齢化率を見て、単身世帯の中心が若年層か高齢層かを分ける</li>
+          <li>昼夜間人口比率で、通勤・通学の利便性も確かめる</li>
+          <li>単独世帯割合と高齢化率の関係を扱った記事で、都心型と過疎型の見分け方を補う</li>
+        </ol>
+        <p>世帯構成の原典は総務省統計局の国勢調査、地価は国土交通省の地価公示などが原典です。単身世帯率は世帯数に対する割合であり、人口に対する割合ではない点に注意してください。</p>
+        <p>出典の確認先：<a href="https://www.stat.go.jp/data/kokusei/index.html" target="_blank" rel="noopener noreferrer" style={link}>総務省統計局「国勢調査」</a></p>
+      </div>
+
+<div style={box}>
+        <h2>地価が高い自治体ほど単身世帯が多いから言えること</h2>
 
         <p>
           地価と単身世帯率には、無視できない正の相関がありました。

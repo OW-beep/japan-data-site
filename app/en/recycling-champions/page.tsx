@@ -1,4 +1,5 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
 
 import { SITE_NAME } from "@/lib/site";
 
@@ -6,9 +7,12 @@ const PATH = "/en/recycling-champions";
 
 export const metadata = {
   alternates: { canonical: PATH },
+  // v50: English pages are narrowed to 10 flagship guides for indexing
+  // (niche reported-rate topic); this page stays reachable from /en with follow.
+  robots: { index: false, follow: true },
   title: "Japan's Recycling Champions: Towns Reporting 99% Recycling Rates | Japan Municipal Data",
   description:
-    "The median Japanese municipality recycles 17.5% of its waste — but Hidaka City reports 99.7% and Osaki Town's 27-category sorting system is studied worldwide. The reported recycling-rate ranking for 1,717 municipalities, with an honest note on what the numbers count.",
+    "The median Japanese municipality recycles 17.5% of its waste — but Hidaka City reports 99.7% and Osaki Town's 27-category sorting system is studied worldwide. The reported recycling-rate ranking for 1,716 municipalities — of 1,741 in total, excluding Tokyo's 23 special wards, which have no individual values, and 2 municipalities reporting 0.0% — with an honest note on what the numbers count.",
   openGraph: {
     title: "Japan's Recycling Champions",
     description:
@@ -117,33 +121,22 @@ export default function Page() {
       <section style={card}>
         <h2 style={h2}>Method and sources</h2>
         <p style={para}>
-          Recycling rates are as reported in the Ministry of the
-          Environment&apos;s municipal waste statistics, compiled for 1,717
-          municipalities in our database; the median is computed across the
-          same set. The full dataset, in Japanese, is behind the{" "}
+          Recycling rates are from the FY2024 General Waste Treatment
+          Survey, via e-Stat&apos;s Social and Demographic Statistics
+          (indicator H5614) — the same figures as our Japanese
+          recycling-rate analysis. Of Japan&apos;s 1,741 municipalities,
+          1,716 are covered here: Tokyo&apos;s 23 special wards have no
+          individual values (waste is handled by a joint union; only a
+          combined special-wards figure exists, which is not a
+          municipality and is excluded), and 2 municipalities reporting
+          0.0% are excluded from the ranked set, as in the Japanese
+          analysis. The median is computed across the same 1,716. The full dataset, in Japanese, is behind the{" "}
           <Link prefetch={false} href="/ranking/recycling-rate" style={link}>
             recycling-rate ranking
           </Link>
           .
         </p>
-        <p style={{ ...para, marginBottom: 0 }}>
-          More in English:{" "}
-          <Link prefetch={false} href="/en/safest-towns" style={link}>
-            Where is Japan safest?
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/akiya" style={link}>
-            The truth about Japan&apos;s empty houses
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/hidden-gems" style={link}>
-            3 towns the crowds haven&apos;t found yet
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/fiscal-health" style={link}>
-            Fiscal strength: the towns that fund themselves
-          </Link>
-        </p>
+        <RepresentativeLinks current="recycling-champions" />
       </section>
 
       <p style={{ fontSize: 12, color: "#9ca3af" }}>

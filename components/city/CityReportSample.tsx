@@ -92,7 +92,7 @@ export default function CityReportSample({
             borderRadius: 8,
           }}
         >
-          レポートの詳細・料金を見る →
+          レポートの詳細を見る →
         </Link>
       </div>
     </section>

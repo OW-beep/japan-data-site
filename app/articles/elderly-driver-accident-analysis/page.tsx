@@ -1,7 +1,7 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 
 import ArticleLayout from "@/components/ArticleLayout";
-import RakutenGifts from "@/components/RakutenGifts";
 import RankingBarChart from "@/components/RankingBarChart";
 import JsonLd from "@/components/JsonLd";
 import CompareCTA from "@/components/CompareCTA";
@@ -18,9 +18,6 @@ import {
   getAgeGroups2025,
 } from "@/lib/population2025";
 import { describeCorrelation, median, pearson } from "@/lib/rankingAnalysis";
-
-/** 楽天ブロックの取得に失敗しても、6時間以内に自動で再生成されるようにする */
-export const revalidate = 21600;
 
 const MIN_ACCIDENTS = 100;
 
@@ -165,6 +162,7 @@ export default function Page() {
         value: `${p.share.toFixed(1)}%`,
       }))}
     >
+      <ArticleDataNote slug="elderly-driver-accident-analysis" />
       <p style={prNote}>
         ※本記事には広告(PR)が含まれます。広告を経由して購入された場合、
         当サイトが報酬を受け取ることがあります。データの分析内容は、広告主の
@@ -283,7 +281,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>データを読むときの注意点</h2>
+        <h2>高齢ドライバーの事故が多いのはどこの数字の限界と、確かめ方</h2>
 
         <ul>
           <li>
@@ -321,10 +319,6 @@ export default function Page() {
         </ul>
       </div>
 
-      <RakutenGifts
-        keyword="ドライブレコーダー"
-        heading="運転の記録に:ドライブレコーダーを楽天市場で見る"
-      />
 
       <div style={box}>
         <h2>Q&amp;A：高齢ドライバーの事故についてよくある質問</h2>
@@ -350,8 +344,23 @@ export default function Page() {
         }}
       />
 
-      <div style={box}>
-        <h2>まとめ</h2>
+            <div style={box}>
+        <h2>高齢ドライバーの事故割合が高い県・低い県——運転機会の差をどう読むか</h2>
+        <p>75歳以上の運転者が第1当事者だった事故の割合は、都道府県別で最も高い県と最も低い県に大きな開きがあります。背景には、公共交通機関の整備状況や、車を運転する高齢者の割合の違いが考えられます。車が生活に欠かせない地域では高齢者の運転機会そのものが多く、割合が高くなりやすい構造があります。反対に公共交通が発達した地域では、運転をやめる選択がしやすく、割合が低くなります。割合の差を、そのまま運転の上手下手の差と読むことはできません。</p>
+        <p>市区町村単位で高齢化率と比べると、高齢化が進んだ自治体ほど割合が高い傾向が見られます。ただしこれは集計上の傾向であり、個人や個々の地域にそのまま当てはまるとは限りません。第1当事者は過失が最も重いとされた人であり、ここでの高齢ドライバーは原付以上の車両を運転していた75歳以上を指し、自転車や歩行者は含みません。人身事故の件数が少ない自治体では割合が大きく振れるため、一定件数未満の自治体は除いています。</p>
+        <p>大切なのは、数字を高齢の方への批判にすることではなく、運転を続ける人と家族が無理なく安全に暮らせる方法を考えることです。運転免許の自主返納を考える際は、返納後の移動手段が確保できるかが現実的な決め手になります。家族で話し合う際は、事故の割合という抽象的な数字より、日常の運転経路や時間帯、体調の変化といった具体的な条件を共有することが役立ちます。</p>
+        <ol>
+          <li>割合の順位を見たら、公共交通の整備状況と運転機会の多さを確認する</li>
+          <li>高齢化率と並べて、地域の年齢構成の影響を分ける</li>
+          <li>家族の運転については、経路・時間帯・体調など具体的な条件で話し合う</li>
+          <li>返納を考える場合は、返納後の移動手段を先に確保できるか確かめる</li>
+        </ol>
+        <p>原典は警察庁が公開する交通事故統計情報のオープンデータです。当事者の年齢と種別が記録されているため、75歳以上の運転者を切り分けて集計できます。</p>
+        <p>出典の確認先：<a href="https://www.npa.go.jp/publications/statistics/koutsuu/opendata/index_opendata.html" target="_blank" rel="noopener noreferrer" style={link}>警察庁 交通事故統計情報のオープンデータ</a></p>
+      </div>
+
+<div style={box}>
+        <h2>高齢ドライバーの事故が多いのはどこで分かったこと、残る問い</h2>
 
         <p>
           75歳以上の運転者が第1当事者の事故は、全体の約{s.nationalShare.toFixed(1)}%でした。

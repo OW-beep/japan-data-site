@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -62,6 +63,7 @@ export default function Page() {
         { rank: 3, name: ranking[2].name, value: `${ranking[2].rate.toFixed(1)}%` },
       ]}
     >
+      <ArticleDataNote slug="unemployment-analysis" />
       <div style={box}>
         <p style={lead}>
           完全失業率は、労働力人口(就業者+完全失業者)に占める
@@ -218,8 +220,22 @@ export default function Page() {
         </p>
       </div>
 
-      <div style={box}>
-        <h2>まとめ</h2>
+            <div style={box}>
+        <h2>上砂川町と筑豊地方、七飯町——旧産炭地に雇用課題が残る構造</h2>
+        <p>完全失業率は全国平均3.6%に対し上位は8〜10%台に達し、1位の北海道上砂川町は平均の3倍近い水準です。上位15自治体のうち福岡県の自治体が多くを占め、なかでも筑豊地方の旧産炭地が集中しています。1960年代のエネルギー政策転換で炭鉱が閉山し基幹産業を失った地域では、半世紀以上を経た今も雇用の構造的な課題が続いています。隣接する自治体同士が軒並み上位に並ぶ偏りは、他のランキングにはない際立った特徴です。</p>
+        <p>北海道七飯町のように産炭地以外の自治体も上位に含まれるため、旧産炭地だけが要因のすべてではありません。雇用の厳しさが続けば住民の税収基盤も弱くなり、財政力指数の低さにもつながります。炭鉱閉山という一つの出来事が、雇用・財政・人口動態という複数の統計に長期にわたって影響し続けている様子は、産業転換の難しさを象徴しています。失業率は労働力人口に占める割合であり、高齢化で労働力人口自体が小さい自治体では数値の性格が変わる点も限界です。</p>
+        <ol>
+          <li>失業率の順位を見たら、旧産炭地など産業転換の歴史がある地域かを確認する</li>
+          <li>財政力指数と並べて、雇用と税収基盤の関係を把握する</li>
+          <li>労働力人口の規模で、率の振れやすさを割り引いて読む</li>
+          <li>近隣自治体も同じ水準かで、地域全体の課題かどうかを判定する</li>
+        </ol>
+        <p>完全失業率の原典は総務省統計局の国勢調査です。労働力人口の定義を確認すると、率の意味を正確に理解できます。</p>
+        <p>出典の確認先：<a href="https://www.stat.go.jp/data/kokusei/index.html" target="_blank" rel="noopener noreferrer" style={link}>総務省統計局「国勢調査」</a></p>
+      </div>
+
+<div style={box}>
+        <h2>完全失業率、数字の先にあるもの</h2>
 
         <p>
           今回のランキングは、単に「失業率が高い・低い」を

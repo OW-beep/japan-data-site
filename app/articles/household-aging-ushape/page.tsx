@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -96,6 +97,7 @@ export default function Page() {
         { rank: 3, name: topOldSingle[2].name, value: `単独世帯${topOldSingle[2].singleRatio.toFixed(1)}%` },
       ]}
     >
+      <ArticleDataNote slug="household-aging-ushape" />
       <div style={box}>
         <p style={lead}>
           単独世帯(一人暮らし世帯)というと、都市部の若い
@@ -266,7 +268,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>データを読むときの注意点</h2>
+        <h2>単独世帯割合と高齢化率のU字関係の数字の限界と、確かめ方</h2>
 
         <p>
           この分析で使った相関係数は、2つの変数の間に直線的な
@@ -283,7 +285,14 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>U字の両端——都市の若年単身と地方の高齢単身</h2>
+        <p>単独世帯割合と高齢化率の相関係数はほぼ0でも、分布はU字型でした。左端は都市部の若い単身者、右端は地方の高齢単身者で、谷にあたる自治体は家族世帯の多い郊外型です。同じ「一人暮らし」でも背景のライフステージが正反対であるため、相関係数だけを見ると関係がないように見えます。これは相関が分布の形を捉えられない典型例です。</p>
+        <p>世帯データは令和2年国勢調査に基づく収録値です。国勢調査の世帯は住居と生計を共にする単位であり、施設入所者は世帯の数え方が異なります。総務省統計局の国勢調査の説明で定義を確認できます。</p>
+        <p>判断してよいのは「単独世帯割合の高い自治体には2つの型がある」ことまでで、割合の高さから街の姿を一方向に判断することはできません。次の一手は、候補地の年齢別世帯構成を見て、どちらの型に近いかを確認することです。支援の必要性も型で変わります。</p>
+      </div>
+
+      <div style={box}>
+        <h2>単独世帯割合と高齢化率のU字関係、結局どう読めばよいか</h2>
 
         <p>
           単独世帯割合と高齢化率の相関係数は{r.toFixed(2)}

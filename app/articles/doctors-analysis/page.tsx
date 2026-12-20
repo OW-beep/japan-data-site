@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -113,6 +114,7 @@ export default function Page() {
         { rank: 3, name: ranking[2].name, value: `${ranking[2].per10k.toFixed(0)}人` },
       ]}
     >
+      <ArticleDataNote slug="doctors-analysis" />
       <div style={box}>
         <p style={lead}>
           「医師数(人口10万人あたり)」は、その地域でどれだけ
@@ -289,6 +291,14 @@ export default function Page() {
           <Link prefetch={false} href="/articles/dentist-access-analysis" style={link}>
             歯科医師数ランキング分析を見る
           </Link>
+          {" ｜ "}
+          <Link
+            prefetch={false}
+            href="/articles/doctors-life-expectancy-analysis"
+            style={link}
+          >
+            医師が多い街ほど長生きなのかを見る
+          </Link>
         </p>
       </div>
 
@@ -337,7 +347,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>データを読むときの注意点</h2>
+        <h2>医師数の数字を鵜呑みにしないために</h2>
 
         <p>
           この医師数データは、医療施設に従事する医師が
@@ -361,7 +371,15 @@ export default function Page() {
         </p>
       </div>
 
+      
+
       <div style={box}>
+        <h2>千代田区が1位、医師ゼロが29町村——勤務地で数える統計の読み方</h2>
+        <p>医師数（人口10万人あたり）1位は千代田区で、上位は医科大学の城下町が占めます。一方で医師が1人もいない町村が29あります。医師数は勤務地ベースの集計のため、大学病院のある自治体に集中し、住民が実際に受診する病院が隣の市にある地域では、数字と実感がずれます。医師ゼロの町村でも、隣接自治体の病院を使う生活圏が成り立っている場合があります。逆に医師が多い街でも、診療科の偏りや予約の取りにくさは別問題です。</p>
+        <p>原典は厚生労働省「医師・歯科医師・薬剤師統計」で、概要は<a href="https://www.mhlw.go.jp/toukei/saikin/hw/ishi/22/dl/R04_2houdou.pdf" target="_blank" rel="noopener noreferrer" style={link}>厚生労働省の公表資料（PDF）</a>で確認できます。実際の医療機関の所在地と診療科は<a href="https://www.iryou.teikyouseido.mhlw.go.jp/znk-web/juminkanja/S2300/initialize" target="_blank" rel="noopener noreferrer" style={link}>医療情報ネット</a>で住所単位に調べられます。自治体単位の順位と、自分の生活圏の医療は、確認の道具が違います。</p>
+        <p>医療アクセスを見る手順は、①医師数で拠点の有無を掴む、②病院数・診療所数と重ねる、③医療圏（隣接自治体を含む範囲）で中核病院までの時間を測る、④必要な診療科が実在するか医療情報ネットで確認する、の順です。医師数の多さと暮らしやすさは別問題であり、順位は拠点の位置を知る入口として使うのが適切です。</p>
+      </div>
+<div style={box}>
         <h2>Q&amp;A：医師数ランキングについてよくある質問</h2>
 
         {faq.map((item) => (
@@ -389,7 +407,7 @@ export default function Page() {
       />
 
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>医師数から言えること</h2>
 
         <p>
           人口10万人あたりの医師数ランキングは、都市部の

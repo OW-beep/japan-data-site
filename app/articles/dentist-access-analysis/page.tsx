@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -93,6 +94,7 @@ export default function Page() {
         { rank: 3, name: top10[2].name, value: `${top10[2].per100k.toFixed(1)}人` },
       ]}
     >
+      <ArticleDataNote slug="dentist-access-analysis" />
       <div style={box}>
         <p style={lead}>
           歯科医師数(人口10万人あたり)を見ると、医師数
@@ -176,7 +178,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>データを読むときの注意点</h2>
+        <h2>歯科医師数を読む前に押さえる前提</h2>
 
         <p>
           医師数ランキング分析の記事と同様、この統計は
@@ -188,7 +190,17 @@ export default function Page() {
         </p>
       </div>
 
+      
+
       <div style={box}>
+        <h2>当別町が2位に入る理由——大学城下町パターンは歯科にも表れる</h2>
+        <p>歯科医師数（人口10万人あたり）1位は東京都千代田区、2位は人口1.6万人の北海道当別町です。当別町には北海道医療大学の歯学部があり、大学附属の歯科診療施設に多くの歯科医師が勤務しています。医師数ランキングの「医科大学の城下町」と同じパターンで、勤務地ベースの統計では大学所在地に数字が集中します。一方で歯科医師ゼロの自治体も少なくなく、近隣自治体の歯科医院に頼る地域があります。医師と歯科医師の両方が手薄な自治体は限定的で、医科と歯科の分布は完全には重なりません。</p>
+        <p>原典は厚生労働省「医師・歯科医師・薬剤師統計」で、概要は<a href="https://www.mhlw.go.jp/toukei/saikin/hw/ishi/22/dl/R04_2houdou.pdf" target="_blank" rel="noopener noreferrer" style={link}>厚生労働省の公表資料（PDF）</a>で確認できます。歯科医院の実在と診療内容は<a href="https://www.iryou.teikyouseido.mhlw.go.jp/znk-web/juminkanja/S2300/initialize" target="_blank" rel="noopener noreferrer" style={link}>医療情報ネット</a>で住所単位に調べられます。</p>
+        <p>読み方の手順は、①歯科医師数で分布の偏りを掴む、②上位の理由が大学・病院の立地かどうかを確認する、③自分の生活圏で通える歯科医院の距離と診療日を見る、④小児歯科・口腔外科など必要な診療内容があるか確かめる、の順です。順位の高さが予約の取りやすさを保証するわけではありません。</p>
+              <p>歯科医師ゼロの自治体は人口規模の小さな町村が中心で、近隣自治体の歯科医院に頼る地域です。ただし歯科は定期的な受診が中心であり、通院距離の負担は医科の救急とは性質が違います。医科と歯科の両方が手薄な自治体は限定的であることは、どちらか一方の分布だけでは医療アクセス全体を語れないことを示しています。移住候補地では、かかりつけの歯科医院までの距離と、子どもの矯正や高齢者の訪問歯科など、年代に応じた診療内容があるかを確認するのが現実的です。順位は分布の偏りを知る入口として使ってください。</p>
+              <p>歯科医師の分布は、大学と病院の立地に引っ張られる一方で、開業医の分布は人口と所得水準にも左右されます。千代田区の1位は昼間人口の多さとも関係し、勤務先の近くで受診する需要が集まります。住む場所と受診する場所がずれる都市部と、生活圏の中で完結する地方では、同じ順位でも意味が違います。</p>
+      </div>
+<div style={box}>
         <h2>Q&amp;A：歯科医師数ランキングについてよくある質問</h2>
 
         {faq.map((item) => (
@@ -216,7 +228,7 @@ export default function Page() {
       />
 
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>歯科医師数を暮らしの判断に使うなら</h2>
 
         <p>
           歯科医師数ランキングからも、医師数ランキングと

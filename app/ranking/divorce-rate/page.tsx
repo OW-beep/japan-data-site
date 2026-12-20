@@ -3,16 +3,18 @@ import type { Metadata } from "next";
 import RankCard from "../../../components/RankCard";
 import MetricBox from "../../../components/MetricBox";
 import { dataSources } from "../../../lib/dataSources";
-import DivorceRateSummary from "../../../components/ranking/DivorceRateSummary";
 import AdSense from "../../../components/AdSense";
 import DataAsOf from "../../../components/DataAsOf";
 import { getMunicipalities2025 } from "../../../lib/city2025";
 
 import RankingCommentary from "@/components/ranking/RankingCommentary";
+import RankingTools from "../RankingTools";
 import RankingEditorial from "../../../components/ranking/RankingEditorial";
 import RankingInsightFAQ from "../../../components/ranking/RankingInsightFAQ";
 export const metadata: Metadata = {
   alternates: { canonical: "/ranking/divorce-rate" },
+  // v52: 婚姻率と対の指標のため、検索の入口は婚姻率に集約しnoindex(follow維持)。
+  robots: { index: false, follow: true },
   title: "全国自治体 離婚率ランキング｜人口千人あたりで比較",
   description:
     "人口千人あたりの離婚件数をランキング形式で比較。西日本の都市部で高く、東北・北陸地方で低いという地域差が見られます。人口規模の小さい自治体では数値が振れやすい点にご注意ください。",
@@ -89,6 +91,8 @@ export default function DivorceRateRankingPage() {
           </a>
           とあわせて見ると、地域ごとの家族形成の姿が見えてきます。
         </p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}離婚率は人口千人あたりの離婚件数で、地域差がはっきりしています。九州・沖縄の平均1.70、近畿1.51、北海道1.50、関東と四国1.45、中国1.36、東北1.29、中部1.26の順で、上位30自治体のうち22は西日本にあります。和泊町3.38、石垣市3.38など南の島しょ部や都市が上位で、中央値は1.44です。人口の少ない自治体では数件の差で順位が大きく動く点にも注意が必要です。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}この統計は家族の形や世代構成の地域差を示すもので、街の住みやすさや治安を測る物差しではありません。婚姻率ランキングとあわせて見ると、家族形成の動きの全体像が見えてきます。出典は離婚件数が2023年、人口は令和7年国勢調査で、対象は全国の市区町村です。届出地と居住地の関係や、単年の振れを意識し、順位の細かな差よりも地域ブロック単位の傾向として読むのが適切です。</p>
       </RankingEditorial>
 
       <MetricBox
@@ -103,12 +107,6 @@ export default function DivorceRateRankingPage() {
         source={dataSources["divorce-rate"]}
       />
 
-      <DivorceRateSummary
-        ranking={ranking.map((c) => ({
-          name: c.name,
-          value: c.rate,
-        }))}
-      />
 
       <AdSense />
 
@@ -135,6 +133,7 @@ export default function DivorceRateRankingPage() {
         ))}
       </div>
 
+      <RankingTools slug="divorce-rate" />
       <RankingCommentary slug="divorce-rate" />
 
     </main>

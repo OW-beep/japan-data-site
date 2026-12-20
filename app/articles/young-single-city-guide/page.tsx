@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -147,6 +148,7 @@ export default function Page() {
         value: `20代純移動 +${(c.youngMig ?? 0).toFixed(1)}‰`,
       }))}
     >
+      <ArticleDataNote slug="young-single-city-guide" />
       <div style={box}>
         <h2>結論:「家賃の安さ」ではなく「地価と若者の動き」の両方を見る</h2>
         <p>
@@ -212,7 +214,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>掛け合わせで分かったこと:地価が高い街ほど、若者が集まっている</h2>
+        <h2>地価が高い街ほど、若者が集まっている</h2>
         <p>
           直感に反するようですが、人口10万人以上の市で地価と20代の
           純移動率(人口千人あたり)の相関を取ると、{corrLandYoung.toFixed(2)}という
@@ -382,8 +384,16 @@ export default function Page() {
         </p>
       </div>
 
+      
+
       <div style={box}>
-        <h2>Q&amp;A</h2>
+        <h2>「地価が安い街ほど一人暮らし向き」とは限らない理由</h2>
+        <p>地価と20代の転入を掛け合わせると相関は0.73で、地価が高い街ほど若者が集まっていました。家賃の安さだけを追うと、仕事や学校への距離、夜の買い物、帰宅時の明るさといった毎日の条件を犠牲にしやすくなります。この記事で拾った「地価は東京の3分の1以下なのに20代が集まる市」39市は、その中間にある反例の集まりです。安さと集まりやすさは両立する場所があり、順位の端だけ見ると見落とします。</p>
+        <p>地価は取引や公示の地点価格が土台で、実際の家賃は駅距離・築年数・間取りで大きく変わります。候補地の取引事例は国土交通省の<a href="https://www.reinfolib.mlit.go.jp/" target="_blank" rel="noopener noreferrer" style={link}>不動産情報ライブラリ</a>で確認でき、地価ランキングの数字が「その街の家賃そのもの」ではないことを確かめる材料になります。</p>
+        <p>初めての一人暮らしでは、①通勤・通学先までの実時間（乗り換えと徒歩込み）を決める、②地価と20代の動きで候補を数市に絞る、③家賃に交通費・光熱費・自炊のしやすさを足した月額で比べる、④夜と休日に現地を歩く、の順が失敗を減らします。昼夜間人口比率が低いベッドタウン型は夜が静かな反面、昼の店が少ないことがあり、生活リズムとの相性で評価が分かれます。</p>
+      </div>
+<div style={box}>
+        <h2>初めての一人暮らしの街選びの疑問に答える</h2>
         {faq.map((f) => (
           <p key={f.q}>
             <strong>Q. {f.q}</strong>

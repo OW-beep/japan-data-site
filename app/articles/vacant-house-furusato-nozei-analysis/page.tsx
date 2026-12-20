@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import { getFurusatoNozeiRanking } from "@/lib/furusatoNozei";
 import ArticleLayout from "@/components/ArticleLayout";
@@ -126,6 +127,7 @@ export default function Page() {
         value: `空き家率${c.vacantRate.toFixed(1)}%`,
       }))}
     >
+      <ArticleDataNote slug="vacant-house-furusato-nozei-analysis" />
       <div style={box}>
         <h2>空き家率が高いほど、受入額も多い</h2>
 
@@ -269,8 +271,22 @@ export default function Page() {
         }}
       />
 
-      <div style={box}>
-        <h2>まとめ</h2>
+            <div style={box}>
+        <h2>偏相関係数+0.28が残す問い——人口規模だけでは説明しきれない部分</h2>
+        <p>空き家率と住民1人あたりふるさと納税受入額の相関係数+0.37は、人口規模の影響を取り除いた偏相関係数では+0.28まで下がります。人口が少ない自治体ほど、住宅の流通量が少なく空き家率が数字上大きくなりやすく、1人あたり受入額の分母も小さいため少数の人気返礼品で数値が跳ね上がりやすいという、共通要因による見かけの相関が一部を説明しています。</p>
+        <p>ただし偏相関がゼロにならないことは、人口規模だけでは説明しきれない関連が残っていることも示しています。空き家率が高い理由自体が自治体によってまったく異なり、別荘地の空き家と過疎地の放置空き家では意味が正反対です。特産品を持つ農村部・漁村部で受入額が多いという事情も重なります。因果の向きを決めつけず、共通要因を一つずつ取り除いて残る関連を確かめることが、この種の掛け合わせの正しい読み方です。</p>
+        <ol>
+          <li>相関を見たら、人口規模のような共通要因がないかをまず疑う</li>
+          <li>空き家率が高い理由が別荘型か過疎型かを分ける</li>
+          <li>受入額は総額と1人あたりの両方で確認する</li>
+          <li>返礼品の品目構成で、特産品の強さに依存していないかを見る</li>
+        </ol>
+        <p>空き家率は総務省統計局の住宅・土地統計調査、受入額は総務省の現況調査が原典です。偏相関係数は当サイトの計算であり、前提を理解して読む必要があります。</p>
+        <p>出典の確認先：<a href="https://www.stat.go.jp/data/jyutaku/index.html" target="_blank" rel="noopener noreferrer" style={link}>総務省統計局「住宅・土地統計調査」</a></p>
+      </div>
+
+<div style={box}>
+        <h2>空き家率とふるさと納税受入額の相関、結局どう読めばよいか</h2>
 
         <p>
           空き家率とふるさと納税受入額の間には、見かけ上の正の

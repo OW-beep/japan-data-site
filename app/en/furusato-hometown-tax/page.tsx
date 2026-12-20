@@ -1,4 +1,6 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
+import OverseasContext from "../OverseasContext";
 
 import { SITE_NAME } from "@/lib/site";
 
@@ -109,9 +111,7 @@ export default function Page() {
           (Shiranuka, Betsukai, Monbetsu, Nemuro) convert scallops, crab and
           milk into municipal revenue, and Miyakonojo (Miyazaki) does the
           same with beef and pork — it is also #2 in our{" "}
-          <Link prefetch={false} href="/en/farming-towns" style={link}>
-            farming output ranking
-          </Link>
+          farming output ranking
           .
         </p>
       </section>
@@ -128,17 +128,13 @@ export default function Page() {
           is real: every yen redirected is a yen of residence tax that a big
           city does not collect from the donor who actually uses its services
           (the imbalance our{" "}
-          <Link prefetch={false} href="/en/daytime-population" style={link}>
-            daytime population
-          </Link>{" "}
+          daytime population{" "}
           data makes vivid).
         </p>
         <p style={{ ...para, marginBottom: 0 }}>
           Cross-reference one more table and a curiosity appears: Shiranuka
           is also #2 on our{" "}
-          <Link prefetch={false} href="/en/cheapest-land" style={link}>
-            cheapest land
-          </Link>{" "}
+          cheapest land{" "}
           ranking, at ¥1,022 per m². Some of Japan&apos;s fiscally luckiest
           towns sit on some of its cheapest land — wealth by catalogue, not
           by location.
@@ -159,29 +155,15 @@ export default function Page() {
           </Link>
           .
         </p>
-        <p style={{ ...para, marginBottom: 0 }}>
-          More in English:{" "}
-          <Link prefetch={false} href="/en/farming-towns" style={link}>
-            Japan&apos;s farming powerhouses
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/fiscal-health" style={link}>
-            Fiscal strength: the towns that fund themselves
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/cheapest-land" style={link}>
-            The cheapest land in Japan
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/daytime-population" style={link}>
-            Daytime population extremes
-          </Link>
-        </p>
+        <RepresentativeLinks current="furusato-hometown-tax" />
       </section>
 
       <p style={{ fontSize: 12, color: "#9ca3af" }}>
         {SITE_NAME} — data on all 1,741 Japanese municipalities, from official statistics.
       </p>
+      <OverseasContext>
+        <p style={{ margin: 0 }}>Few countries let taxpayers redirect part of their local tax to a municipality of their choice and receive local produce in return. Furusato nozei is best understood as a competition among 1,741 municipalities for donations, run inside the tax system: the receiving town gains revenue, the donor's home town loses it, and national rules cap how generous the return gifts may be. The ranking therefore measures marketing and gift appeal as much as need.</p>
+      </OverseasContext>
     </main>
   );
 }

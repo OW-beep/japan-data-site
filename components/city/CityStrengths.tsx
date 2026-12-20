@@ -1,6 +1,7 @@
 import LazyGifts from "@/components/city/LazyGifts";
 import { getAgriCity } from "@/lib/agriCity";
 import { oku } from "@/lib/agriOutput";
+import { shouldShowCityAgriRakuten } from "@/lib/cityAffiliatePolicy";
 
 const SOURCE_URL = "https://www.maff.go.jp/j/tokei/kouhyou/sityoson_sansyutu/index.html";
 
@@ -10,7 +11,8 @@ const SOURCE_URL = "https://www.maff.go.jp/j/tokei/kouhyou/sityoson_sansyutu/ind
  * ・強みは、品目別の全国順位が30位以内のもの。順位は農林水産省の公表値で、数字から機械的に決めている。
  * ・楽天の商品ブロックは、強みの1番目の品目だけ。検索は「ふるさと納税 {品目} {市町村名}」。
  *   ビルド時ではなく、ブロックの近くまでスクロールされたときに /api/city-gifts/[code] から取得する(LazyGifts)。
- *   このブロックがあるページは index する(lib/indexPolicy.ts の cityHasAffiliate)。
+ *   index 対象かどうかは人口基準のみで決まる(lib/indexPolicy.ts)。
+ *   配置はページ最下部近く、表示は3点まで(v49。app/city/[code]/page.tsx と LazyGifts)。
  * ・強みがない自治体では、何も表示しない。
  */
 export default function CityStrengths({ code }: { code: string }) {
@@ -44,7 +46,9 @@ export default function CityStrengths({ code }: { code: string }) {
         と、全国の上位に入っています。
       </p>
 
-      <LazyGifts code={code} heading={`${a.city}の${top.product}を楽天市場で見る`} />
+      {shouldShowCityAgriRakuten(code) && (
+        <LazyGifts code={code} heading={`${a.city}の${top.product}を楽天市場で見る`} />
+      )}
 
       <p style={{ fontSize: 13, color: "#6b7280", lineHeight: 1.9, marginTop: 14 }}>
         農林水産省の推計は、都道府県の産出額を作付面積や飼養頭数などで市町村に割り振ったもので、価格や単収の違いは反映されません。

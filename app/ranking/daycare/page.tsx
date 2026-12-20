@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 import RankCard from "../../../components/RankCard";
 import MetricBox from "../../../components/MetricBox";
 import { dataSources } from "../../../lib/dataSources";
-import DaycareSummary from "../../../components/ranking/DaycareSummary";
 import AdSense from "../../../components/AdSense";
 import DataAsOf from "../../../components/DataAsOf";
 import { getMunicipalities2025 } from "../../../lib/city2025";
 import RankingCommentary from "../../../components/ranking/RankingCommentary";
+import RankingTools from "../RankingTools";
 import RankingEditorial from "../../../components/ranking/RankingEditorial";
 import RankingInsightFAQ from "../../../components/ranking/RankingInsightFAQ";
 import { withTop1 } from "@/lib/rankingMeta";
@@ -96,12 +96,18 @@ export default function DaycareRankingPage() {
           </a>
           にまとめています。
         </p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}保育園1施設あたり子ども人口は、小さいほど余裕があるとは限りません。室戸市72人/施設、周防大島町73人/施設のような上位は、施設が多いというより子どもの絶対数が減っている地域です。中央値は528人/施設、人口10万人以上の市では624人/施設です。下位の泉佐野市9,751人/施設のように、子育て世代が集まる都市では数字が大きくなります。この指標は子ども人口を施設数で割った目安で、施設ごとの定員や実際の待機児童数とは別の数字です。定員の大きい園が多い地域では、施設数が少なくても受け皿は確保されている場合があります。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}子育て世帯の移住先選びでは、自治体が公表する待機児童数や申込倍率、保育料の水準とあわせて確認してください。入りやすさは年齢クラスによっても異なり、0〜2歳児の枠が特に論点になります。出典は保育所等数が2023年（社会福祉施設等調査）、子ども人口は令和7年国勢調査で、対象は全国の市区町村です。施設数には認可保育所などの区分が含まれ、認定こども園の扱いなど集計の範囲を意識して読む必要があります。子ども人口割合と組み合わせると、需要と受け皿のバランスが見えてきます。</p>
+              <p style={{ margin: "0 0 10px" }}>{/* v52-deepening */}対象は子ども人口500人以上で保育施設が1つ以上ある1,305自治体に限られます。中央値は施設1つあたり528人、低い側10%の境目は242人、高い側10%の境目は1,127人です。下位の泉佐野市9,751人や三木市6,639人は、子どもの数に対して施設数が少ない都市の姿を示しています。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v52-deepening */}判断手順は、この数値で候補を絞り、施設ごとの定員を確認し、待機児童数と申込倍率を自治体の公表資料で確かめることです。室戸市72人や周防大島町73人のような上位は、施設の多さというより子どもの絶対数の少なさを反映しています。入りやすさと子どもが少ないことの両方が混ざる指標である点を意識してください。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v52-deepening */}候補地選びでは、保育の入りやすさに加えて、子どもの同世代がどれくらいいるかも確認してください。施設に余裕があっても子どもの数が減っている地域では、小学校の規模や習い事の選択肢が限られる場合があります。子ども人口割合と出生率を重ねると、保育の受け皿と子育て世帯の集まりの両面が見えてきます。</p>
+              <p style={{ margin: "0 0 10px" }}>{/* v52-deepening */}分布の低い側10%の境目は242人、高い側10%の境目は1,127人であり、自治体間で保育の受け皿の厚みに大きな開きがあります。子育て世帯の転入が続く郊外では、施設の整備が子どもの増加に追いつかない場合があります。候補地では待機児童数の推移もあわせて確認してください。</p>
       </RankingEditorial>
 
       <MetricBox
         title="指標定義"
         unit="人"
-        definition="保育園(保育所)1施設あたりの子ども人口(15歳未満人口)です。数字が小さいほど、子どもの数に対して保育施設に余裕があることを意味します。子ども人口500人未満の自治体は母数が小さく数値が不安定になるため対象から除外しています。"
+        definition="保育園(保育所)1施設あたりの子ども人口(15歳未満人口)です。施設1つで受け持つ子どもの人数の目安で、小さいほど余裕があるように見えますが、定員や待機児童数とは別の数字です。子ども人口500人未満の自治体は母数が小さく数値が不安定になるため対象から除外しています。"
         formula="子ども人口(15歳未満) ÷ 保育園数"
         example={{
           name: ranking[0]?.name ?? "",
@@ -110,12 +116,6 @@ export default function DaycareRankingPage() {
       source={dataSources["daycare"]}
       />
 
-      <DaycareSummary
-        ranking={ranking.map((c) => ({
-          name: c.name,
-          value: c.childPerDaycare,
-        }))}
-      />
 
       <AdSense />
 
@@ -142,6 +142,7 @@ export default function DaycareRankingPage() {
         ))}
       </div>
 
+      <RankingTools slug="daycare" />
       <RankingCommentary slug="daycare" />
 
     </main>

@@ -11,6 +11,8 @@ import type { RakutenItem } from "@/lib/rakuten";
  *  ・ビルドで楽天APIを呼ばない(ビルド時間の短縮)
  *  ・ページを開いただけでは、画像や通信が増えない(表示の軽量化)
  * 取得に失敗した場合や商品がない場合は、何も表示しない。
+ * 表示は3点までに制限する(v49。API側は最大5点返すが、自治体ページでは
+ * 分析コンテンツが主役で、返礼品ブロックは最下部の補助導線にとどめる)。
  */
 export default function LazyGifts({ code, heading }: { code: string; heading: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -29,7 +31,7 @@ export default function LazyGifts({ code, heading }: { code: string; heading: st
         .then((j: { items?: RakutenItem[]; heading?: string } | null) => {
           if (j?.items && j.items.length > 0) {
             if (j.heading) setTitle(j.heading); // 都道府県単位で見つかったときは、見出しもそれに合わせて返ってくる
-            setItems(j.items);
+            setItems(j.items.slice(0, 3));
           }
         })
         .catch(() => {});

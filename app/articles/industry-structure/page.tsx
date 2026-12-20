@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -83,6 +84,7 @@ export default function Page() {
         { rank: 3, name: secondaryTop[2].name, value: `${secondaryTop[2].secondaryShare.toFixed(1)}%` },
       ]}
     >
+      <ArticleDataNote slug="industry-structure" />
       <div style={box}>
         <p style={lead}>
           自治体の経済は、人口や財政力だけでなく「住民がどんな
@@ -247,7 +249,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>データを読むときの注意点</h2>
+        <h2>産業構造を読む前に押さえる前提</h2>
 
         <p>
           産業別就業者数は、その自治体に「居住する」就業者を
@@ -266,8 +268,22 @@ export default function Page() {
         </p>
       </div>
 
-      <div style={box}>
-        <h2>まとめ</h2>
+            <div style={box}>
+        <h2>川上村・大潟村、忍野村・大泉町、草津町・箱根町と千代田区——産業の個性の読み方</h2>
+        <p>第1次産業の町では、標高1000m超の高原気候を活かしたレタス栽培の長野県川上村や、八郎潟を干拓した計画農村である秋田県大潟村のように、土地の条件を活かした農業が主役です。第2次産業の町では、ファナックの本社・工場がある山梨県忍野村、SUBARUの主力工場を抱える群馬県大泉町、愛知県高浜市・碧南市の自動車部品産業、静岡県湖西市のヤマハ発動機・スズキ関連など、特定の大手メーカーを核とした企業城下町が並びます。愛知県の自治体が上位に多く入ることは、トヨタグループの集積が県内の広い範囲の産業構造を形作っていることを示しています。</p>
+        <p>第3次産業の町には、群馬県草津町・神奈川県箱根町や沖縄県渡嘉敷村・座間味村のような観光型と、東京都千代田区・渋谷区・港区・新宿区のような業務中心型が混ざっています。同じサービス業中心でも経済構造はまったく異なります。なお大多数の自治体は3産業をバランスよく組み合わせた標準的な構造であり、上位の極端な例は個性の紹介として読むのが適切です。全国平均に近い構成の自治体こそ、最も典型的な日本の町だと言えます。</p>
+        <ol>
+          <li>産業構成を見たら、特定企業や観光への依存度を確認する</li>
+          <li>第3次産業中心の場合は、観光型か業務中心型かを分ける</li>
+          <li>企業城下町では、その企業の業績変動が地域に与える影響を考える</li>
+          <li>全国平均との差で、その町の個性の強さを把握する</li>
+        </ol>
+        <p>産業別就業者数の原典は総務省統計局の国勢調査です。就業者の居住地ベースの集計であり、事業所の所在地ベースとは異なる点に注意してください。</p>
+        <p>出典の確認先：<a href="https://www.stat.go.jp/data/kokusei/index.html" target="_blank" rel="noopener noreferrer" style={link}>総務省統計局「国勢調査」</a></p>
+      </div>
+
+<div style={box}>
+        <h2>産業構造を暮らしの判断に使うなら</h2>
 
         <p>
           全国の自治体を産業構造で見ると、平均的には

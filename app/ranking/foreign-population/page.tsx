@@ -3,12 +3,12 @@ import type { Metadata } from "next";
 import RankCard from "../../../components/RankCard";
 import MetricBox from "../../../components/MetricBox";
 import { dataSources } from "../../../lib/dataSources";
-import ForeignPopulationSummary from "../../../components/ranking/ForeignPopulationSummary";
 import AdSense from "../../../components/AdSense";
 import DataAsOf from "../../../components/DataAsOf";
 import { getMunicipalities } from "../../../lib/municipalities";
 
 import RankingCommentary from "@/components/ranking/RankingCommentary";
+import RankingTools from "../RankingTools";
 import RankingEditorial from "@/components/ranking/RankingEditorial";
 import RankingJsonLd from "../../../components/RankingJsonLd";
 export const metadata: Metadata = {
@@ -74,6 +74,11 @@ export default function Page() {
           44自治体です。外国人比率が2桁に届く自治体は、
           全国的に見るとごく一部であることが分かります。
         </p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}外国人比率10%以上は全国で4自治体だけです。川上村19.0%、大泉町17.6%、南牧村13.9%、占冠村11.1%で、5%以上まで広げても44自治体にとどまります。川上村や南牧村は農業の担い手、大泉町は製造業の働き手、占冠村はリゾート関連というように、比率の高い自治体には産業側の理由があります。一方、人数で見れば大都市圏が圧倒的に多く、比率の順位と人数の順位では顔ぶれがまったく異なります。どちらの物差しで見るかで、「外国人住民が多い街」の答えは変わります。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}この数字は、地域の産業と人の動きを映す指標として読むのが適切です。技能実習や特定技能の制度で働く人が多い地域では、住まいや生活支援、多言語対応といった行政・地域の取り組みが論点になります。大学や国際機関、観光地を抱える街では、留学生や専門職など構成が異なります。移住や就職で地域を選ぶ際は、比率そのものよりも、自分が関わる産業やコミュニティの実態を確認することが大切です。比率の高低で地域を評価するのではなく、その土地の成り立ちを理解する手がかりとして使ってください。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}出典は統計センターSSDSE-市区町村で、令和2年国勢調査（2020年）に基づく値です。対象は全国1,741市区町村です。国勢調査の外国人人口は調査時点の居住実態に基づくため、住民基本台帳の外国人住民数とは数え方が異なります。また、2020年以降の入国制限の緩和や制度変更による変化は反映されていないため、現在の比率とはずれている可能性があります。人口の少ない自治体では、事業所の寮の有無などで比率が大きく動きます。順位は産業構成とセットで読み、最新の状況は自治体の公表資料で確認してください。</p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial-extra */}外国人住民の受け入れは、自治体の多言語対応や生活支援の体制にも表れます。比率の高い自治体では、ごみ出しや防災情報の多言語化、相談窓口の整備が進んでいる場合があります。比率が低くても、人数の多い大都市では対応の規模が大きくなります。地域の国際化の姿は、比率と人数の両方を見て初めて分かります。このランキングは産業と人の動きの関係を知る入口として使い、個別の自治体の取り組みは公表資料で確認してください。数字は地域を評価する物差しではなく、成り立ちを理解する手がかりです。</p>
+              <p style={{ margin: "0 0 10px" }}>{/* v52-deepening */}判断の際は、比率と人数の両方を確認してください。豊島区8.5%のように人口の多い区でも比率が高い例があり、川上村19.0%のような農業の担い手が中心の村とは背景が異なります。3%以上の自治体は135あり、中央値は1.0%です。産業の顔ぶれとあわせて読むことで、その地域の働き手の構成が見えてきます。</p>
       </RankingEditorial>
 
       <a
@@ -105,13 +110,6 @@ export default function Page() {
       source={dataSources["foreign-population"]}
       />
 
-      <ForeignPopulationSummary
-        ranking={ranking.map((c) => ({
-          name: c.name,
-          ratio: c.ratio,
-        }))}
-        average={average}
-      />
 
       <section id="over10" style={{ margin: "28px 0" }}>
         <h2 style={{ fontSize: 24, marginBottom: 10 }}>
@@ -166,6 +164,7 @@ export default function Page() {
         ))}
       </div>
 
+      <RankingTools slug="foreign-population" />
       <RankingCommentary slug="foreign-population" />
 
     </div>

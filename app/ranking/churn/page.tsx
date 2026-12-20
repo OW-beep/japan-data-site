@@ -6,6 +6,7 @@ import AdSense from "../../../components/AdSense";
 import DataAsOf from "../../../components/DataAsOf";
 import RankingEditorial from "../../../components/ranking/RankingEditorial";
 import RankingCommentary from "../../../components/ranking/RankingCommentary";
+import RankingTools from "../RankingTools";
 import JsonLd from "../../../components/JsonLd";
 import CompareCTA from "../../../components/CompareCTA";
 import { dataSources } from "../../../lib/dataSources";
@@ -100,6 +101,9 @@ export default function ChurnRankingPage() {
         <p style={{ margin: "0 0 10px" }}>
           入れ替わりが激しいことと、人口が増えることは別です。上位100自治体のうち36は、転入超過率が±0.5%以内に収まる「人は動くが人口はほぼ変わらない」タイプでした。人口の純増減だけでは見えない、その街の流動性の姿を映す指標です。
         </p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}入れ替わり率は、転入者数と転出者数の合計を人口で割った値です。中央値5.8%に対し、大熊町35.6%、浪江町30.8%、富岡町30.7%と帰還の動きが続く福島県の自治体が上位を占め、竹富町30.4%、田尻町26.1%が続きます。最も低い勝山市2.9%とは10倍以上の開きがあります。ただし入れ替わりが激しいことと人口が増えることは別で、上位100自治体のうち36は転入超過率が±0.5%以内、つまり「人は動くが人口はほぼ変わらない」タイプでした。純増減だけでは見えない流動性の姿がここに表れます。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}移住先選びでは、入れ替わり率の高さは「新しく来る人が多い街」の手がかりにもなります。転勤や進学で人の出入りが多い地域は、賃貸住宅や単身向けサービスの供給が厚い一方、地域コミュニティの結びつきは薄くなりがちです。逆に率の低い地域は、住民の定着が進み、顔の見える関係が濃い反面、新規参入の受け入れ方は地域ごとに異なります。出典は総務省「住民基本台帳人口移動報告」で、人口1,000人以上の市区町村が対象です。同一市区町村内の移動は含みません。</p>
+              <p style={{ margin: "0 0 10px" }}>{/* v52-deepening */}例外として、中央区19.4%や千代田区18.4%のように大規模な区でも入れ替わり率は高く出ます。竹富町30.9%や与那国町28.2%は離島の観光や異動の動きを映した値です。中央値は5.5%、高い側10%の境目は9.0%であり、上位は分布から大きく離れた顔ぶれになっています。</p>
       </RankingEditorial>
 
       <MetricBox
@@ -179,7 +183,8 @@ export default function ChurnRankingPage() {
       />
 
       <CompareCTA />
-          <RankingCommentary slug="churn" />
+          <RankingTools slug="churn" />
+      <RankingCommentary slug="churn" />
 
     </main>
   );

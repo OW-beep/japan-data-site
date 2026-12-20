@@ -1,4 +1,6 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
+import OverseasContext from "../OverseasContext";
 
 import JsonLd from "@/components/JsonLd";
 import { getMunicipalities } from "@/lib/municipalities";
@@ -10,9 +12,9 @@ const PATH = "/en/income-and-population";
 
 export const metadata = {
   alternates: { canonical: PATH },
-  title: "Do Richer Towns in Japan Grow? Income × Population Across 1,740 Municipalities | Japan Municipal Data",
+  title: "Do Richer Towns in Japan Grow? Income × Population Across 1,740 Municipalities (Futaba Excluded) | Japan Municipal Data",
   description:
-    "Cross-referencing taxable income per taxpayer with 2020→2025 population change across all 1,740 Japanese municipalities gives a correlation of 0.40: higher-income towns shrink more slowly, and 72.8% of the towns that grew sit in the top income quarter. But a rich town hall, rich residents and a growing town are three different things.",
+    "Cross-referencing taxable income per taxpayer with 2020→2025 population change across 1,740 of Japan's 1,741 municipalities (Futaba Town in Fukushima is excluded: its 2020 census population was recorded as zero, so no population-change rate can be defined) gives a correlation of 0.40: higher-income towns shrink more slowly, and 72.8% of the towns that grew sit in the top income quarter. But a rich town hall, rich residents and a growing town are three different things.",
   openGraph: {
     title: "Do Richer Towns in Japan Grow?",
     description:
@@ -109,7 +111,7 @@ export default function Page() {
     },
     {
       q: "So do rich towns in Japan actually grow?",
-      a: "Mostly, they shrink more slowly — which in today's Japan is the realistic version of the claim. The correlation across 1,740 municipalities is 0.40. The highest-income quarter lost on average 1.9% of its population between 2020 and 2025, against 10.6% for the lowest quarter, and 72.8% of the 169 municipalities that did grow are in the top income quarter. But even in that top quarter, the average town still lost people.",
+      a: "Mostly, they shrink more slowly — which in today's Japan is the realistic version of the claim. The correlation across the 1,740 municipalities covered (Futaba Town excluded, as explained below) is 0.40. The highest-income quarter lost on average 1.9% of its population between 2020 and 2025, against 10.6% for the lowest quarter, and 72.8% of the 169 municipalities that did grow are in the top income quarter. But even in that top quarter, the average town still lost people.",
     },
     {
       q: "Which places are both high-income and growing?",
@@ -160,7 +162,7 @@ export default function Page() {
         {" / "}Income and population
       </p>
       <h1 style={{ fontSize: 34, fontWeight: 800, lineHeight: 1.35, marginBottom: 8 }}>
-        Do Richer Towns in Japan Grow? Income × Population Across 1,740 Municipalities
+        Do Richer Towns in Japan Grow? Income × Population Across 1,740 Municipalities (Futaba Excluded)
       </h1>
       <p style={{ fontSize: 13, color: "#9ca3af", marginBottom: 20 }}>Published November 21, 2026</p>
       <p style={lead}>
@@ -192,9 +194,7 @@ export default function Page() {
           followed, remarkably, by villages. Sarufutsu in northern Hokkaido
           averages ¥7.52M on the strength of its scallop fishery, which is
           why Japan&apos;s income ranking (covered in our guide to the{" "}
-          <Link prefetch={false} href="/en/richest-towns" style={link}>
-            richest municipalities
-          </Link>
+          richest municipalities
           ) mixes celebrity wards with fishing villages of a few thousand
           people.
         </p>
@@ -276,9 +276,7 @@ export default function Page() {
           <em>fiscal strength index</em> (2.02), because port and industrial
           taxes fill the village office&apos;s coffers; it is the star of our
           guide to{" "}
-          <Link prefetch={false} href="/en/fiscal-health" style={link}>
-            fiscal strength
-          </Link>
+          fiscal strength
           . But its residents&apos; average taxable income is{" "}
           {fmtInc(byCode.get("23427")?.inc ?? 0)} — near the national
           average — and its population fell{" "}
@@ -313,9 +311,7 @@ export default function Page() {
           people. If your life in Japan depends on local employment, it is
           one of the first numbers worth checking — alongside the population
           trend itself, as in our guide to the{" "}
-          <Link prefetch={false} href="/en/growing-towns" style={link}>
-            towns that are still growing
-          </Link>
+          towns that are still growing
           .
         </p>
         <p style={{ ...para, marginBottom: 0 }}>
@@ -354,8 +350,7 @@ export default function Page() {
           Bureau of Japan) for the {rows.length.toLocaleString()}{" "}
           municipalities covered by both datasets — Tokyo&apos;s special
           wards counted individually, designated-city wards within their
-          cities; Futaba Town in Fukushima is excluded because the census
-          records no resident population for it. Correlations are Pearson
+          cities; Futaba Town in Fukushima is excluded because its 2020 census population was recorded as zero, so no population-change rate can be defined for it (1,740 of Japan&apos;s 1,741 municipalities are covered). Correlations are Pearson
           coefficients. The full analysis is published in Japanese as{" "}
           <Link prefetch={false} href="/articles/income-population-analysis" style={link}>
             the income × population-change cross-analysis
@@ -366,24 +361,7 @@ export default function Page() {
           </Link>
           .
         </p>
-        <p style={{ ...para, marginBottom: 0 }}>
-          More in English:{" "}
-          <Link prefetch={false} href="/en/richest-towns" style={link}>
-            Japan&apos;s richest municipalities by income
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/fiscal-health" style={link}>
-            Fiscal strength: the towns that fund themselves
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/growing-towns" style={link}>
-            Japan is shrinking — but these towns are growing
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en" style={link}>
-            All English guides
-          </Link>
-        </p>
+        <RepresentativeLinks current="income-and-population" />
       </section>
 
       <p style={{ fontSize: 12, color: "#9ca3af" }}>
@@ -401,6 +379,9 @@ export default function Page() {
           })),
         }}
       />
+      <OverseasContext>
+        <p style={{ margin: 0 }}>The income figure here is taxable income per taxpayer from municipal tax records — a residence-based measure, not wages paid by local employers. That distinction matters when comparing with other countries' regional income data, which is often workplace-based. A town can have rich residents and a weak town hall, or the reverse; this page separates those three things — resident income, municipal finances, and population growth.</p>
+      </OverseasContext>
     </main>
   );
 }

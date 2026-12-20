@@ -1,4 +1,5 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
 
 import { getCities } from "@/lib/getCities";
 import { getMunicipalities } from "@/lib/municipalities";
@@ -9,13 +10,16 @@ const PATH = "/en/growing-towns";
 
 export const metadata = {
   alternates: { canonical: PATH },
+  // v50: English pages are narrowed to 10 flagship guides for indexing
+  // (reverse side of shrinking-towns (same census change)); this page stays reachable from /en with follow.
+  robots: { index: false, follow: true },
   title: "Japan Is Shrinking — But These Towns Are Still Growing | Japan Municipal Data",
   description:
-    "Between the 2020 and 2025 censuses, 9 in 10 Japanese municipalities lost population. The 169 that grew tell you where Japan's future is being built: a science city, a childcare-first commuter city, and Tokyo's returning centre. Census data for all 1,740 municipalities.",
+    "Between the 2020 and 2025 censuses, 9 in 10 Japanese municipalities lost population. The 169 that grew tell you where Japan's future is being built: a science city, a childcare-first commuter city, and Tokyo's returning centre. Census data for 1,740 of Japan's 1,741 municipalities (Futaba Town in Fukushima is excluded: its 2020 census population was recorded as zero, so no population-change rate can be defined).",
   openGraph: {
     title: "Japan Is Shrinking — But These Towns Are Still Growing",
     description:
-      "Only 169 of 1,740 municipalities grew between the 2020 and 2025 censuses. Here is who they are, and why.",
+      "Only 169 of the 1,740 municipalities covered grew between the 2020 and 2025 censuses. Here is who they are, and why.",
     images: ["/images/og-default.png"],
   },
 };
@@ -135,8 +139,7 @@ export default function Page() {
         <h2 style={h2}>Method and sources</h2>
         <p style={para}>
           Population figures are from Japan&apos;s national censuses of 2020
-          and 2025 (Statistics Bureau of Japan), covering all{" "}
-          {rows.length.toLocaleString()} municipalities in our database
+          and 2025 (Statistics Bureau of Japan), covering {rows.length.toLocaleString()} municipalities — 1,740 of Japan&apos;s 1,741, excluding Futaba Town in Fukushima, whose 2020 census population was recorded as zero so no growth rate can be defined
           (Tokyo&apos;s special wards counted individually). Growth rates are
           computed on each municipality&apos;s census population. The full
           dataset, in Japanese, is behind the{" "}
@@ -145,16 +148,7 @@ export default function Page() {
           </Link>
           .
         </p>
-        <p style={{ ...para, marginBottom: 0 }}>
-          More in English:{" "}
-          <Link prefetch={false} href="/en/akiya" style={link}>
-            Akiya: where the empty houses really are
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/hidden-gems" style={link}>
-            3 towns the crowds haven&apos;t found yet
-          </Link>
-        </p>
+        <RepresentativeLinks current="growing-towns" />
       </section>
 
       <p style={{ fontSize: 12, color: "#9ca3af" }}>

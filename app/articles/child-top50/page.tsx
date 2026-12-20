@@ -1,4 +1,5 @@
 import { getMunicipalities } from "@/lib/municipalities";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getAgeRows } from "@/lib/ageRates";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -8,6 +9,8 @@ import { BOOKS } from "@/lib/amazonBooks";
 import Link from "next/link";
 
 export const metadata = {
+    // 子ども人口割合ランキングと対象・結論が重複するためnoindex(follow維持)。入口は/ranking/childへ集約。
+    robots: { index: false, follow: true },
   alternates: { canonical: "/articles/child-top50" },
   title: "子供が多い市町村TOP50｜子ども人口割合ランキング【2025年国勢調査】",
   description:
@@ -114,6 +117,7 @@ export default function Page() {
         },
       ]}
     >
+      <ArticleDataNote slug="child-top50" />
       <div style={box}>
         <h2>子ども比率TOP15</h2>
 
@@ -338,7 +342,7 @@ export default function Page() {
       <BookRecommendation books={[BOOKS.chihouShoumetsu2]} />
 
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>子ども人口を暮らしの判断に使うなら</h2>
 
         <p>
           子ども人口割合ランキングTOP50のうち、

@@ -25,7 +25,7 @@ type Raw = {
 };
 const data = raw as unknown as Raw;
 
-/** 値がほぼ全市町村(約1,740のうち1,500以上)にあるグループだけ「使える」とみなす */
+/** 値がほぼ全市町村(約1,741のうち1,500以上)にあるグループだけ「使える」とみなす */
 const MIN_CODES = 1500;
 
 const applied = new Map<EstatGroup, number>();

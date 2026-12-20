@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -97,6 +98,7 @@ export default function Page() {
         { rank: 3, name: exceptions[2].name, value: `高齢化率${exceptions[2].agingRate.toFixed(1)}%` },
       ]}
     >
+      <ArticleDataNote slug="density-aging" />
       <div style={box}>
         <p style={lead}>
           人口密度が高い都市部は若く、密度が低い地方は高齢化が
@@ -297,7 +299,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>データを読むときの注意点</h2>
+        <h2>人口密度と高齢化率の相関で見落としやすい前提</h2>
 
         <p>
           相関係数の計算には、人口密度の分布が広範囲(数人/km²
@@ -314,7 +316,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>人口密度と高齢化率の相関を一言で言うと</h2>
 
         <p>
           人口密度と高齢化率には、対数変換した値で見ると

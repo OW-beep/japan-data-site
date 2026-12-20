@@ -35,7 +35,7 @@ export function getFiscalHealthScores() {
     .sort((a, b) => b.score - a.score);
 }
 
-/** 高齢者支援体制スコア:医師数・老人ホーム定員・独居高齢者率を統合(高齢化率TOP300限定) */
+/** 高齢者支援体制スコア:医師数・老人ホーム施設数・単独世帯割合を統合(高齢化率TOP300限定) */
 export function getElderlySupportScores() {
   const base = getMunicipalities().filter(
     (c) =>
@@ -110,7 +110,7 @@ export function getIndustryDiversityScores() {
     .sort((a, b) => b.score - a.score);
 }
 
-/** 子育て世代吸引力指数:保育所定員・20代純移動率・婚姻率を統合 */
+/** 子育て世代吸引力指数:保育施設数・20代純移動率・婚姻率を統合 */
 export function getYoungFamilyAttractivenessScores() {
   const base = getMunicipalities().filter(
     (c) =>

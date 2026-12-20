@@ -1,4 +1,5 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
 
 import { SITE_NAME } from "@/lib/site";
 
@@ -6,6 +7,7 @@ const PATH = "/en/most-expensive-land";
 
 export const metadata = {
   alternates: { canonical: PATH },
+  robots: { index: false, follow: true },
   title: "Japan's Most Expensive Land: Inside Tokyo's ¥4.5 Million Square Metres | Japan Municipal Data",
   description:
     "Minato Ward trades residential land at an average of ¥4.47 million per m² — about $29,800. The top-10 most expensive municipalities are all Tokyo wards; the priciest town outside Tokyo, Ashiya, costs a tenth as much. Official transaction data, ranked.",
@@ -174,24 +176,7 @@ export default function Page() {
           </Link>
           .
         </p>
-        <p style={{ ...para, marginBottom: 0 }}>
-          More in English:{" "}
-          <Link prefetch={false} href="/en/cheapest-land" style={link}>
-            The cheapest land in Japan
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/richest-towns" style={link}>
-            Japan&apos;s richest municipalities
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/tokyo-wards" style={link}>
-            Tokyo&apos;s 23 wards, compared
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/akiya" style={link}>
-            Akiya: where the empty houses really are
-          </Link>
-        </p>
+        <RepresentativeLinks current="most-expensive-land" />
       </section>
 
       <p style={{ fontSize: 12, color: "#9ca3af" }}>

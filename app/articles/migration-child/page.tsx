@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -102,6 +103,7 @@ export default function Page() {
         { rank: 3, name: familyBoomtowns[2].name, value: `子ども${familyBoomtowns[2].childRatio.toFixed(1)}%` },
       ]}
     >
+      <ArticleDataNote slug="migration-child" />
       <div style={box}>
         <p style={lead}>
           「転入超過(社会増)が続いている町は、子育て世代に
@@ -292,7 +294,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>データを読むときの注意点</h2>
+        <h2>転入超過と子ども人口割合の数字の限界と、確かめ方</h2>
 
         <p>
           転入超過率は、その自治体の人口に対する転入者数と
@@ -309,7 +311,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>転入超過と子ども人口割合、結局どう読めばよいか</h2>
 
         <p>
           転入超過率と子ども人口割合の相関係数は0.30と、

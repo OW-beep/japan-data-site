@@ -1,4 +1,6 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
+import OverseasContext from "../OverseasContext";
 
 import { getCities } from "@/lib/getCities";
 import { getMunicipalities } from "@/lib/municipalities";
@@ -204,21 +206,15 @@ export default function Page() {
           </Link>
           .
         </p>
-        <p style={{ ...para, marginBottom: 0 }}>
-          More in English:{" "}
-          <Link prefetch={false} href="/en/growing-towns" style={link}>
-            Japan is shrinking — but these towns are growing
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/hidden-gems" style={link}>
-            3 towns the crowds haven&apos;t found yet
-          </Link>
-        </p>
+        <RepresentativeLinks current="akiya" />
       </section>
 
       <p style={{ fontSize: 12, color: "#9ca3af" }}>
         {SITE_NAME} — data on all 1,741 Japanese municipalities, from official statistics.
       </p>
+      <OverseasContext>
+        <p style={{ margin: 0 }}>Vacant houses (akiya) exist in many countries, but Japan's version is distinctive: houses are often demolished and rebuilt rather than renovated and resold, inheritance can leave a house co-owned by relatives who live far away, and a shrinking population means some towns have more houses than households. Read the vacancy rate as a housing-stock story, not simply a poverty map — the highest rates are in resort and second-home areas, not only in depopulating villages.</p>
+      </OverseasContext>
     </main>
   );
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
 
 import { SITE_NAME } from "@/lib/site";
 
@@ -6,6 +7,7 @@ const PATH = "/en/highest-towns";
 
 export const metadata = {
   alternates: { canonical: PATH },
+  robots: { index: false, follow: true },
   title: "Japan's Highest Towns: Living at 1,600 Metres | Japan Municipal Data",
   description:
     "Kawakami Village averages 1,615 m of elevation — every part of it is highland. The municipalities with the highest average elevation in Japan, computed from the national 1 km mesh elevation dataset, plus the towns that contain Mt Fuji's summit.",
@@ -147,26 +149,9 @@ export default function Page() {
           <Link prefetch={false} href="/ranking/population" style={link}>
             the population ranking
           </Link>{" "}
-          leads to all 1,740 municipality pages.
+          leads to all 1,741 municipality pages.
         </p>
-        <p style={{ ...para, marginBottom: 0 }}>
-          More in English:{" "}
-          <Link prefetch={false} href="/en/emptiest-places" style={link}>
-            Japan&apos;s emptiest places
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/farming-towns" style={link}>
-            Japan&apos;s farming powerhouses
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/oldest-towns" style={link}>
-            Japan&apos;s oldest towns
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/safest-towns" style={link}>
-            Where is Japan safest?
-          </Link>
-        </p>
+        <RepresentativeLinks current="highest-towns" />
       </section>
 
       <p style={{ fontSize: 12, color: "#9ca3af" }}>

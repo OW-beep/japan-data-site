@@ -1,4 +1,5 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
 
 import { SITE_NAME } from "@/lib/site";
 
@@ -6,6 +7,7 @@ const PATH = "/en/daytime-population";
 
 export const metadata = {
   alternates: { canonical: PATH },
+  robots: { index: false, follow: true },
   title: "Daytime Population: The Ward That Multiplies by 13.5 Every Morning | Japan Municipal Data",
   description:
     "Chiyoda Ward sleeps 66,680 people and hosts 903,780 by day — a daytime population ratio of 1,355%. Japan's census counts both populations; here are the extremes, from nuclear-recovery towns at 589% to bedroom towns that empty to 67%.",
@@ -158,24 +160,7 @@ export default function Page() {
           </Link>
           .
         </p>
-        <p style={{ ...para, marginBottom: 0 }}>
-          More in English:{" "}
-          <Link prefetch={false} href="/en/tokyo-wards" style={link}>
-            Tokyo&apos;s 23 wards, compared
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/company-towns" style={link}>
-            Where Japan&apos;s new companies are born
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/fiscal-health" style={link}>
-            Fiscal strength: the towns that fund themselves
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/biggest-cities" style={link}>
-            Japan&apos;s biggest cities in 2025
-          </Link>
-        </p>
+        <RepresentativeLinks current="daytime-population" />
       </section>
 
       <p style={{ fontSize: 12, color: "#9ca3af" }}>

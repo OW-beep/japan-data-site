@@ -3,12 +3,13 @@ import type { Metadata } from "next";
 import RankCard from "../../../components/RankCard";
 import MetricBox from "../../../components/MetricBox";
 import { dataSources } from "../../../lib/dataSources";
-import DoctorsSummary from "../../../components/ranking/DoctorsSummary";
 import AdSense from "../../../components/AdSense";
 import DataAsOf from "../../../components/DataAsOf";
 import { getMunicipalities } from "../../../lib/municipalities";
 
 import RankingCommentary from "@/components/ranking/RankingCommentary";
+import RankingTools from "../RankingTools";
+import { MedicalClusterNav } from "../ClusterNav";
 import RankingEditorial from "@/components/ranking/RankingEditorial";
 export const metadata: Metadata = {
   alternates: { canonical: "/ranking/doctors" },
@@ -79,6 +80,12 @@ export default function Page() {
           でも相関は−0.14と弱く、高齢化が進んだ自治体ほど医師が
           少ないとは限らないことが分かっています。
         </p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}医師数は「勤務地」で数えられています。千代田区2,902人（人口10万人あたり）という突出した数字は、住民の数に対して病院や診療所、大学病院が集中しているためで、住民がそれだけ手厚い医療を受けているという意味ではありません。永平寺町や矢巾町、壬生町のように、人口の少ない町に医科大学の附属病院があると値は跳ね上がります。上位の顔ぶれは「医療が充実した街」というより「拠点病院の所在地」を示しており、近隣自治体を含めた医療圏全体の受け皿として読むのが正確です。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}下位の読み方も同様です。医師が0人の自治体が29、100人を下回る自治体が592ありますが、受診は自治体の境界を越えて行われるのが通常です。隣の市に中核病院があり、車で15分で通える地域と、山を越えなければ病院に着かない地域では、同じ「医師が少ない」でも意味が違います。老後や子育てで医療アクセスを考える場合は、医師数に加えて、病院・診療所の数、救急対応の有無、実際の移動時間を地図で確認することが欠かせません。高齢化率との相関が弱いという分析結果も、単一指標で判断しないことの裏付けです。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}出典は2022年の医師・歯科医師・薬剤師統計（e-Stat「社会・人口統計体系」経由）で、対象は全国1,741市区町村、自治体の中央値は142人です。勤務地ベースのため、常勤・非常勤の別や診療科の構成はこの数字からは分かりません。小児科や産科といった特定の診療科の有無は、子育て世帯にとって総数以上に重要です。また、医師数は年ごとに少しずつ変わり、病院の開設・閉鎖で一気に動くこともあります。順位は医療資源の「偏在の姿」を知るための入口として使い、実際の受診環境は医療機関の個別情報で確かめてください。</p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial-extra */}医療資源の偏在は、医師個人の選択だけでなく、研修制度や病院の立地、人口分布の結果として生じています。大学病院のある地域に医師が集まるのは、教育・研究の場がそこにあるためです。地域医療の将来を考える場合は、医師数の順位よりも、自治体や都道府県が進める医師確保策、病院の再編・連携の動きを見る方が実態に近づきます。受診する側としては、かかりつけ医を持ち、紹介の仕組みを理解しておくことが、医師数の多い少ないにかかわらず有効な備えになります。</p>
+              <p style={{ margin: "0 0 10px" }}>{/* v52-deepening */}分布の中央値は人口10万人あたり142.4人、高い側10%の境目は311.6人です。千代田区2,901.9人は中央値のおよそ20倍であり、東温市1,746.2人や中央市1,579.3人のように大学病院の立地が順位を決める例が続きます。上位は住民向けの医療の手厚さというより、医療圏全体の受け皿の所在地を示しています。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v52-deepening */}判断手順は、医師数で受け皿の規模を見て、病院数で施設の形を確かめ、隣接自治体を含めた医療圏で距離を確認することです。医師が0人の自治体は29ありますが、受診は境界を越えて行われます。診療科の偏りや休日・夜間の対応はこの数字に含まれないため、最終的には医療機関ごとの情報を確かめる必要があります。</p>
       </RankingEditorial>
 
       <MetricBox
@@ -93,13 +100,6 @@ export default function Page() {
       source={dataSources["doctors"]}
       />
 
-      <DoctorsSummary
-        ranking={ranking.map((c) => ({
-          name: c.name,
-          per10k: c.per10k,
-        }))}
-        average={average}
-      />
 
       <AdSense />
 
@@ -116,6 +116,8 @@ export default function Page() {
         ))}
       </div>
 
+      <MedicalClusterNav current="/ranking/doctors" />
+      <RankingTools slug="doctors" />
       <RankingCommentary slug="doctors" />
 
     </div>

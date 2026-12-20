@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import { getPrefectureStats } from "@/lib/prefectureStats";
 import ArticleLayout from "@/components/ArticleLayout";
@@ -122,6 +123,7 @@ export default function Page() {
         { rank: 3, name: top10Income[2].pref, value: `${(top10Income[2].income / 10).toFixed(1)}万円` },
       ]}
     >
+      <ArticleDataNote slug="prefecture-income-analysis" />
       <div style={box}>
         <p style={lead}>
           本サイトではこれまで市区町村単位のデータを中心に
@@ -186,7 +188,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>データを読むときの注意点</h2>
+        <h2>都道府県別 平均年収を読む前に押さえる前提</h2>
 
         <p>
           今回の年収データは、市区町村単位では公表されて
@@ -231,8 +233,23 @@ export default function Page() {
         books={[BOOKS.toukeigakuSaikyou, BOOKS.chiikiJinkouGensyou]}
       />
 
-      <div style={box}>
-        <h2>まとめ</h2>
+            <div style={box}>
+        <h2>静岡県の多面性と、大阪府が示す年収・犯罪率の関係の読み方</h2>
+        <p>都道府県別の推計年収と出生率には負の関係、犯罪率には正の関係が見られますが、これは「稼ぐ県ほど子どもが少なく治安が悪い」という因果ではありません。年収の高い県は都市化が進み、住宅価格や共働きの労働時間が出生率を押し下げやすく、人や物が集まることで犯罪の機会も増えやすいという、都市化という共通要因が両方に効いています。大阪府が犯罪率で全国最多であることも、経済活動の活発さと切り離して読むことはできません。</p>
+        <p>静岡県はこの関係の数少ない例外で、年収は全国上位でありながら犯罪率は中央値を下回ります。ところが交通事故発生件数では全国ワースト1位であり、「稼げて治安も良いが事故は多い」という多面的な姿になっています。1つの指標で県を評価すると、別の指標ではまったく違う顔が見えるという典型例です。年収TOP10の中で犯罪率が中央値以下に収まる県が限られることも、都市化の負の側面が広く共有されていることを示しています。</p>
+        <p>推計年収の算出方法にも限界があります。賃金構造基本統計調査は常用労働者の賃金をもとにしており、パートタイム労働者や自営業者の所得は十分に反映されません。産業構成の違いによって、平均賃金が高くても世帯所得の実感とは差が出る場合があります。出生率や犯罪率との相関も、都道府県という大きな単位での関係であり、市区町村単位では別の姿が見える可能性があります。静岡県のように指標ごとに顔が違う県があることは、単一の順位で県を評価することの危うさを示しています。年収の高さと子育てのしやすさ、治安、交通安全は、それぞれ別の要因で決まります。複数の指標を横断して見ることで、地域の多面性が見えてきます。</p>
+        <ol>
+          <li>年収の順位を見たら、出生率・犯罪率・交通事故率など別の指標でも同じ県の位置を確認する</li>
+          <li>相関の向きだけでなく、都市化という共通要因で説明できないか考える</li>
+          <li>例外の県では、産業構造や交通事情など個別の事情を調べる</li>
+          <li>都道府県単位の数値を、市区町村単位の暮らしの実感にそのまま当てはめない</li>
+        </ol>
+        <p>年収の原典は厚生労働省の賃金構造基本統計調査です。都道府県単位でしか公表されていないため、市区町村単位の分析とは粒度が違う点に注意してください。</p>
+        <p>出典の確認先：<a href="https://www.mhlw.go.jp/toukei/list/55-24.html" target="_blank" rel="noopener noreferrer" style={link}>厚生労働省「賃金構造基本統計調査」</a></p>
+      </div>
+
+<div style={box}>
+        <h2>都道府県別 平均年収の結論と、次の確認先</h2>
 
         <p>
           都道府県別の年収データを新たに取得し、出生率・

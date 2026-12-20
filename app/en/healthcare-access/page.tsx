@@ -1,4 +1,6 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
+import OverseasContext from "../OverseasContext";
 
 import { SITE_NAME } from "@/lib/site";
 
@@ -8,25 +10,25 @@ export const metadata = {
   alternates: { canonical: PATH },
   title: "Growing Old in Japan: How Far Is the Doctor? | Japan Municipal Data",
   description:
-    "Japan's longevity is famous. Its geography is less discussed: 472 of 1,740 municipalities have no hospital, and in towns where over 40% of residents are elderly, the median is 2.5 doctors per 1,000 elderly residents — against 8.0 in young towns. Municipal data on where care actually is.",
+    "Japan's longevity is famous. Its geography is less discussed: 473 of 1,741 municipalities have no hospital, and in towns where over 40% of residents are elderly, the median is 2.7 doctors per 1,000 elderly residents — against 8.0 in young towns. Municipal data on where care actually is.",
   openGraph: {
     title: "Growing Old in Japan: How Far Is the Doctor?",
     description:
-      "472 of Japan's 1,740 municipalities have no hospital. In the oldest towns, doctors per elderly resident run at a third of the level in young towns. The map behind the longevity story.",
+      "473 of Japan's 1,741 municipalities have no hospital. In the oldest towns, doctors per elderly resident run at a third of the level in young towns. The map behind the longevity story.",
     images: ["/images/og-default.png"],
   },
 };
 
 const BANDS: [string, string, string][] = [
-  ["Under 25% elderly", "183", "8.0"],
-  ["All municipalities", "1,740", "4.1"],
-  ["40% or more elderly", "442", "2.5"],
+  ["Under 25% elderly", "161", "8.0"],
+  ["All municipalities", "1,741", "4.2"],
+  ["40% or more elderly", "611", "2.7"],
 ];
 
 const WELL_SUPPLIED: [string, string, string, string][] = [
-  ["Kunimi", "Fukushima", "13.5", "49 doctors for 3,642 elderly residents"],
-  ["Aki", "Kochi", "11.0", "73 doctors for 6,638 elderly residents"],
-  ["Minamata", "Kumamoto", "10.8", "104 doctors for its elderly population"],
+  ["Kunimi", "Fukushima", "14.2", "49 doctors for 3,457 elderly residents"],
+  ["Aki", "Kochi", "11.6", "73 doctors for 6,301 elderly residents"],
+  ["Minamata", "Kumamoto", "11.3", "104 doctors for its elderly population"],
 ];
 
 export default function Page() {
@@ -48,11 +50,11 @@ export default function Page() {
         insurance. What the story leaves out is geography. Medical care in
         Japan is delivered town by town, and the towns that are ageing
         fastest are, on average, the towns with the fewest doctors per
-        elderly resident. Of Japan&apos;s 1,740 municipalities,{" "}
-        <strong>472 have no hospital at all</strong>. In municipalities
+        elderly resident. Of Japan&apos;s 1,741 municipalities,{" "}
+        <strong>473 have no hospital at all</strong>. In municipalities
         where 40% or more of residents are 65 or older, the median supply
-        is <strong>2.5 doctors per 1,000 elderly residents</strong> — less
-        than a third of the 8.0 found in young towns. This page puts the
+        is <strong>2.7 doctors per 1,000 elderly residents</strong> — about
+        a third of the 8.0 found in young towns. This page puts the
         numbers on the map behind the longevity story.
       </p>
 
@@ -80,7 +82,7 @@ export default function Page() {
         </div>
         <p style={{ ...para, marginBottom: 0 }}>
           The pattern is not subtle. Need concentrates where supply is
-          thinnest: the 442 oldest municipalities — the places where
+          thinnest: the 611 oldest municipalities — the places where
           elderly care is the dominant local service — run at roughly a
           third of the doctor density, per elderly resident, of the
           youngest towns. Nationally there are about 343,000 doctors, but
@@ -100,14 +102,14 @@ export default function Page() {
           <Link prefetch={false} href="/city/23232" style={link}>
             Aisai, Aichi
           </Link>{" "}
-          (population 60,829, 42 doctors in clinics), which sits next to
+          (population 57,755 in the 2025 census, 42 doctors in clinics), which sits next to
           Nagoya, whose hospitals its residents use. A zero in the
           hospital column often just means the hub is one town over.
         </p>
         <p style={{ ...para, marginBottom: 0 }}>
-          The harder cases are the remote ones. Of the 442 municipalities
-          where the elderly share is 40% or more, 191 have no hospital,
-          and 17 record no doctor based locally at all. For those towns,
+          The harder cases are the remote ones. Of the 611 municipalities
+          where the elderly share is 40% or more, 244 have no hospital,
+          and 20 record no doctor based locally at all. For those towns,
           the relevant number is not a ratio but a distance — how far the
           nearest hub hospital is, over what roads, in what weather. That
           is the part of Japanese ageing that national averages hide.
@@ -144,7 +146,7 @@ export default function Page() {
           <Link prefetch={false} href="/city/07303" style={link}>
             Kunimi, Fukushima
           </Link>{" "}
-          has 8,639 residents and 13.5 doctors per 1,000 elderly
+          has 7,696 residents (2025 census) and 14.2 doctors per 1,000 elderly
           residents, five times the old-town median. The lesson cuts both
           ways: in rural Japan, healthcare access is decided less by the
           prefecture you are in than by whether your specific town — or
@@ -208,29 +210,15 @@ export default function Page() {
           None of this measures quality of care, travel time, or waiting
           lists, which no municipal statistic publishes.
         </p>
-        <p style={{ ...para, marginBottom: 0 }}>
-          More in English:{" "}
-          <Link prefetch={false} href="/en/oldest-towns" style={link}>
-            Japan&apos;s oldest towns
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/safest-towns" style={link}>
-            How safe are Japanese towns, honestly
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/water-bills" style={link}>
-            Why water bills differ 8x across Japan
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/shrinking-towns" style={link}>
-            Japan&apos;s fastest-shrinking towns
-          </Link>
-        </p>
+        <RepresentativeLinks current="healthcare-access" />
       </section>
 
       <p style={{ fontSize: 12, color: "#9ca3af" }}>
         {SITE_NAME} — data on all 1,741 Japanese municipalities, from official statistics.
       </p>
+      <OverseasContext>
+        <p style={{ margin: 0 }}>Japan has universal health coverage and free choice of provider, but hospitals are run by a mix of public, private and university operators, and their locations follow history as much as need. A municipality with no hospital is not a municipality with no care: clinics handle everyday medicine, and patients cross municipal boundaries freely. Read hospital counts together with distance and the age of the local population, not as a standalone access score.</p>
+      </OverseasContext>
     </main>
   );
 }

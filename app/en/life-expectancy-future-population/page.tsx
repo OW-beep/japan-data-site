@@ -1,4 +1,5 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
 
 import { SITE_NAME } from "@/lib/site";
 import { getLifeExpectancyUnits } from "@/lib/lifeExpectancy";
@@ -8,6 +9,9 @@ const PATH = "/en/life-expectancy-future-population";
 
 export const metadata = {
   alternates: { canonical: PATH },
+  // v50: English pages are narrowed to 10 flagship guides for indexing
+  // (overlaps birth-rate-future-population and life-expectancy-income); this page stays reachable from /en with follow.
+  robots: { index: false, follow: true },
   title: `Will Japan's Longest-Lived Towns Still Have People in 2050? Life Expectancy × Future Population | ${SITE_NAME}`,
   description:
     "Crossing the 2020 municipal life tables with official 2050 population projections: towns projected to keep their people live a little longer today (rank correlation 0.38) — but some of Japan's longest-lived towns are projected to lose over half their population.",
@@ -346,6 +350,7 @@ export default function Page() {
           Do Richer Towns Live Longer in Japan?
         </Link>
       </p>
+      <RepresentativeLinks current="life-expectancy-future-population" />
     </main>
   );
 }

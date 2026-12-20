@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -67,6 +68,7 @@ export default function Page() {
         { rank: 3, name: top15[2].name, value: `${top15[2].ratio.toFixed(1)}%` },
       ]}
     >
+      <ArticleDataNote slug="foreign-population" />
       <div style={box}>
         <p style={lead}>
           日本で暮らす外国人住民の数は近年増加を続けていますが、
@@ -246,7 +248,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>データを読むときの注意点</h2>
+        <h2>外国人人口比率の数字の限界と、確かめ方</h2>
 
         <p>
           外国人人口は住民基本台帳に登録されている外国人住民
@@ -262,8 +264,16 @@ export default function Page() {
         </p>
       </div>
 
+      
+
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>1位は19%の村——外国人比率の3つのパターンを分けて読む</h2>
+        <p>外国人人口比率1位は19%の長野県の農村で、高原野菜の産地として外国人住民が地域産業を支えるパターンです。製造業の集積地、都心の国際的な居住地など、比率が高い理由は大きく3つに分かれます。同じ比率でも、技能実習や特定技能で働く人が中心の自治体と、永住者や留学生が多い自治体では、暮らしの支援の課題が違います。外国人住民がほとんどいない自治体もあり、分布は全国一様ではありません。</p>
+        <p>原典は国勢調査の国籍別人口で、<a href="https://www.e-stat.go.jp/" target="_blank" rel="noopener noreferrer" style={link}>e-Stat</a>で確認できます。国勢調査は常住人口を数えるため、短期滞在者は含まれません。在留資格の内訳は出入国在留管理庁の統計が別にあり、比率だけでは構成は分かりません。</p>
+        <p>読み方の手順は、①比率で分布の偏りを掴む、②産業（農業・製造業・サービス業）と重ねて理由を確認する、③人口増減と年齢構成への影響を見る、④多文化共生の施策は自治体の公式案内で確かめる、の順です。比率の高低に優劣はなく、地域産業と人口構成の姿を示す数字です。</p>
+      </div>
+<div style={box}>
+        <h2>外国人人口比率、結局どう読めばよいか</h2>
 
         <p>
           外国人人口比率ランキングでは、全国平均

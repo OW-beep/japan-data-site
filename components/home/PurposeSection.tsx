@@ -19,8 +19,8 @@ const purposes = [
     emoji: "👶",
     title: "子育て環境を調べる",
     desc: "出生率・保育園・学校規模・子ども人口割合など、子育てに関わるランキングをまとめて見られます。",
-    href: "/articles/child-top50",
-    cta: "子ども人口ランキング分析を見る",
+    href: "/ranking/child",
+    cta: "子ども人口ランキングを見る",
   },
   {
     emoji: "💰",
@@ -33,8 +33,8 @@ const purposes = [
     emoji: "👴",
     title: "高齢化・将来性を調べる",
     desc: "高齢化率・空き家率・20代純移動率など、街の将来を占う指標を集めています。",
-    href: "/articles/aging-top50",
-    cta: "高齢化率ランキング分析を見る",
+    href: "/ranking/aging",
+    cta: "高齢化率ランキングを見る",
   },
 ];
 

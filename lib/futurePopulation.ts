@@ -82,7 +82,9 @@ export function futureRank(code: string): { rank: number; total: number; median:
   if (!rankCache) {
     const rows: { code: string; v: number }[] = [];
     for (const [c, r] of Object.entries(DATA.values)) {
-      if (r.k === "a" || c === "13100") continue;
+      // k="9" は浜通り地域13市町村の集計行(07999)。1市区町村と数えると
+      // 母数が1,729になり、正しい1,728とずれる。
+      if (r.k === "a" || r.k === "9" || c === "13100") continue;
       if (r.k === "0" && !(c >= "13101" && c <= "13123")) continue;
       rows.push({ code: c, v: (r.p[6] / r.p[0]) * 100 });
     }

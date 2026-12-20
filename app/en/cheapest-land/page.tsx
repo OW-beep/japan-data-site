@@ -1,4 +1,5 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
 
 import { SITE_NAME } from "@/lib/site";
 
@@ -6,6 +7,7 @@ const PATH = "/en/cheapest-land";
 
 export const metadata = {
   alternates: { canonical: PATH },
+  robots: { index: false, follow: true },
   title: "The Cheapest Land in Japan: Towns Where a Square Metre Costs Less Than Lunch | Japan Municipal Data",
   description:
     "Average residential land transactions in Japan range from ¥4.47 million per m² in Tokyo's Minato Ward to ¥556 in Tenei Village, Fukushima. The cheapest-land ranking from official transaction data — including towns with real populations where land still costs under ¥2,500/m².",
@@ -151,24 +153,7 @@ export default function Page() {
           </Link>
           .
         </p>
-        <p style={{ ...para, marginBottom: 0 }}>
-          More in English:{" "}
-          <Link prefetch={false} href="/en/akiya" style={link}>
-            Akiya: where the empty houses really are
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/most-expensive-land" style={link}>
-            Japan&apos;s most expensive land
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/furusato-hometown-tax" style={link}>
-            Furusato nozei, explained with data
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/shrinking-towns" style={link}>
-            The fastest-shrinking towns in Japan
-          </Link>
-        </p>
+        <RepresentativeLinks current="cheapest-land" />
       </section>
 
       <p style={{ fontSize: 12, color: "#9ca3af" }}>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
 
 import { SITE_NAME } from "@/lib/site";
 import {
@@ -11,6 +12,7 @@ const PATH = "/en/life-expectancy";
 
 export const metadata = {
   alternates: { canonical: PATH },
+  robots: { index: false, follow: true },
   title: `Where Do People Live Longest in Japan? Life Expectancy by Municipality | ${SITE_NAME}`,
   description:
     "Japan's famous longevity, measured town by town. In the Ministry of Health's 2020 municipal life tables, Aso Ward in Kawasaki tops both sexes (women 89.2, men 84.0) across all 1,887 municipalities — and the spread between towns is far wider for men than for women.",
@@ -253,6 +255,7 @@ export default function Page() {
           Growing Old in Japan: How Far Is the Doctor?
         </Link>
       </p>
+      <RepresentativeLinks current="life-expectancy" />
     </main>
   );
 }

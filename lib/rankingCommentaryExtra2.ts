@@ -75,8 +75,8 @@ export const EXTRA_COMMENTARY_B: Record<string, CommentaryConfig> = {
     relatedArticles: ["doctors-analysis", "hospital-access-analysis", "dentist-access-analysis", "elderly-support-composite"],
     relatedRankings: [
       { href: "/ranking/hospital", label: "病院数ランキング" },
-      { href: "/ranking/dentist", label: "歯科医師数ランキング" },
-      { href: "/ranking/pharmacist", label: "薬剤師数ランキング" },
+      { href: "/ranking/doctors", label: "歯科医師数ランキング" },
+      { href: "/ranking/doctors", label: "薬剤師数ランキング" },
       { href: "/ranking/elderly-support-composite", label: "高齢者支援体制スコアランキング" },
     ],
   },
@@ -103,7 +103,7 @@ export const EXTRA_COMMENTARY_B: Record<string, CommentaryConfig> = {
       ];
     },
     reading: [
-      "歯科医師の数を、人口10万人あたりに直した値です。歯科医師が0人の自治体は、割合が計算できないため、ランキングの対象外としています。",
+      "歯科医師の数を、人口10万人あたりに直した値です。歯科医師が0人の自治体も人口10万人あたり0人と計算できますが、上位100件の表示には入らないため、一覧からは外し、件数を別に示しています。0人は近隣市町村へ通う前提の地域も多く、歯科医療が届かないことと同義ではありません。",
       "歯科医師も、勤務している場所の自治体で数えます。都市部に集中する傾向があり、周辺の自治体から通院する人の分も含んだ数字になります。",
       "歯科診療所の数や診療時間、訪問診療の有無は含まれていません。歯科医師が多い自治体で、そのまま通いやすいとは限りません。",
       "人口が少ない自治体では、歯科医師が1人違うだけで値が大きく変わります。",
@@ -111,7 +111,7 @@ export const EXTRA_COMMENTARY_B: Record<string, CommentaryConfig> = {
     relatedArticles: ["dentist-access-analysis", "doctors-analysis", "pharmacist-access-analysis", "hospital-access-analysis"],
     relatedRankings: [
       { href: "/ranking/doctors", label: "医師数ランキング" },
-      { href: "/ranking/pharmacist", label: "薬剤師数ランキング" },
+      { href: "/ranking/doctors", label: "薬剤師数ランキング" },
       { href: "/ranking/hospital", label: "病院数ランキング" },
     ],
   },
@@ -146,7 +146,7 @@ export const EXTRA_COMMENTARY_B: Record<string, CommentaryConfig> = {
     relatedArticles: ["pharmacist-access-analysis", "doctors-analysis", "dentist-access-analysis", "hospital-access-analysis"],
     relatedRankings: [
       { href: "/ranking/doctors", label: "医師数ランキング" },
-      { href: "/ranking/dentist", label: "歯科医師数ランキング" },
+      { href: "/ranking/doctors", label: "歯科医師数ランキング" },
       { href: "/ranking/hospital", label: "病院数ランキング" },
     ],
   },
@@ -179,13 +179,13 @@ export const EXTRA_COMMENTARY_B: Record<string, CommentaryConfig> = {
     reading: [
       "医療法では、入院用のベッドが20床以上ある施設を「病院」、19床以下または入院施設のない施設を「診療所」と区別します。このランキングは、病院の数を人口10万人あたりに直したものです。",
       "病院の規模(病床数)や診療科は反映されません。小さな病院と大きな総合病院が、同じ1つとして数えられます。",
-      "病院が1つもない自治体は、割合が計算できないため対象外です。病院がなくても、診療所や近隣自治体の病院でカバーされている場合があります。",
+      "病院が1つもない自治体も、人口10万人あたり0か所と計算できます。ただし上位100件の表示には入らないため、一覧からは外し、件数を別に示しています。病院がなくても、診療所や近隣自治体の病院でカバーされている場合があります。",
       "人口が少ない自治体では、病院が1つあるだけで値が大きくなります。順位の高さが、医療体制の手厚さを直接示すわけではありません。",
     ],
     relatedArticles: ["hospital-access-analysis", "doctors-analysis", "elderly-home-analysis", "elderly-support-composite"],
     relatedRankings: [
       { href: "/ranking/doctors", label: "医師数ランキング" },
-      { href: "/ranking/dentist", label: "歯科医師数ランキング" },
+      { href: "/ranking/doctors", label: "歯科医師数ランキング" },
       { href: "/ranking/elderly-home", label: "高齢者施設数ランキング" },
     ],
   },
@@ -216,7 +216,7 @@ export const EXTRA_COMMENTARY_B: Record<string, CommentaryConfig> = {
       "施設がある自治体の住民だけが入所するとは限りません。近隣自治体の施設を使う人も多く、住民の入所状況とは一致しません。",
       "人口が少ない自治体では、施設が1つ増減するだけで値が大きく動きます。",
     ],
-    relatedArticles: ["elderly-home-analysis", "aging-top50", "elderly-support-composite", "household-aging-ushape"],
+    relatedArticles: ["elderly-home-analysis", "elderly-population-change-2025", "elderly-support-composite", "household-aging-ushape"],
     relatedRankings: [
       { href: "/ranking/aging", label: "高齢化率ランキング" },
       { href: "/ranking/hospital", label: "病院数ランキング" },
@@ -249,7 +249,7 @@ export const EXTRA_COMMENTARY_B: Record<string, CommentaryConfig> = {
     ],
     relatedArticles: ["household-analysis", "household-aging-ushape", "single-household-crime-analysis", "real-estate-single-household-analysis"],
     relatedRankings: [
-      { href: "/ranking/household-size", label: "平均世帯人員ランキング" },
+      { href: "/ranking/household", label: "平均世帯人員ランキング" },
       { href: "/ranking/aging", label: "高齢化率ランキング" },
       { href: "/ranking/young-adult-migration", label: "20代純移動率ランキング" },
     ],
@@ -307,7 +307,7 @@ export const EXTRA_COMMENTARY_B: Record<string, CommentaryConfig> = {
     ],
     relatedArticles: ["community-center-analysis", "library-child-ratio-analysis", "living-infrastructure-index"],
     relatedRankings: [
-      { href: "/ranking/library", label: "図書館数ランキング" },
+      { href: "/ranking/living-infrastructure-index", label: "図書館数ランキング" },
       { href: "/ranking/living-infrastructure-index", label: "生活基盤充実度指数ランキング" },
       { href: "/ranking/density", label: "人口密度ランキング" },
     ],
@@ -331,10 +331,10 @@ export const EXTRA_COMMENTARY_B: Record<string, CommentaryConfig> = {
       "人口が少ない=財政が苦しい、とは限りません。大規模な発電施設などの税収で、財政力指数が高い小規模自治体もあります。",
       "人口の少なさと、人口の減り方の速さは別の指標です。減少の速さは、社会増減率や自然増減率で確認できます。",
     ],
-    relatedArticles: ["youngest-municipalities", "city-town-village-population", "population-change-2025", "population-top50", "aging-top50"],
+    relatedArticles: ["elderly-population-change-2025", "city-town-village-population", "population-change-2025"],
     relatedRankings: [
       { href: "/ranking/population", label: "人口ランキング" },
-      { href: "/ranking/smallest-cities", label: "人口が少ない市ランキング" },
+      { href: "/ranking/decrease", label: "人口が少ない市ランキング" },
       { href: "/ranking/decline", label: "社会増減率ランキング" },
     ],
   },
@@ -362,7 +362,7 @@ export const EXTRA_COMMENTARY_B: Record<string, CommentaryConfig> = {
     relatedArticles: ["area-analysis", "density-analysis", "density-finance", "habitable-density"],
     relatedRankings: [
       { href: "/ranking/density", label: "人口密度ランキング" },
-      { href: "/ranking/habitable-density", label: "可住地人口密度ランキング" },
+      { href: "/ranking/density", label: "可住地人口密度ランキング" },
     ],
   },
 
@@ -441,7 +441,7 @@ export const EXTRA_COMMENTARY_B: Record<string, CommentaryConfig> = {
       "高齢化率が高い自治体では、亡くなる人が多いため、自然減になりやすくなります。出生数が少ないことだけが理由ではありません。",
       "人口が少ない自治体では、出生や死亡の数が数人違うだけで率が大きく変わります。",
     ],
-    relatedArticles: ["natural-change", "birth-rate", "aging-top50", "population-change-2025"],
+    relatedArticles: ["natural-change", "birth-rate", "elderly-population-change-2025", "population-change-2025"],
     relatedRankings: [
       { href: "/ranking/birth-rate", label: "出生率ランキング" },
       { href: "/ranking/decline", label: "社会増減率ランキング" },
@@ -502,7 +502,7 @@ export const EXTRA_COMMENTARY_B: Record<string, CommentaryConfig> = {
     relatedArticles: ["young-adult-migration-analysis", "big-city-migration", "young-family-attractiveness-index", "migration-child"],
     relatedRankings: [
       { href: "/ranking/decline", label: "社会増減率ランキング" },
-      { href: "/ranking/young-family-attractiveness-index", label: "子育て世代吸引力指数ランキング" },
+      { href: "/ranking/child", label: "子育て世代吸引力指数ランキング" },
       { href: "/ranking/marriage-rate", label: "婚姻率ランキング" },
     ],
   },
@@ -553,9 +553,9 @@ export const EXTRA_COMMENTARY_B: Record<string, CommentaryConfig> = {
     relatedArticles: ["fiscal-health-composite", "finance-analysis", "balance-ratio-analysis", "debt-service-ratio-analysis", "bedroom-town-finance-analysis"],
     relatedRankings: [
       { href: "/ranking/finance", label: "財政力指数ランキング" },
-      { href: "/ranking/balance-ratio", label: "経常収支比率ランキング" },
-      { href: "/ranking/debt-service-ratio", label: "実質公債費比率ランキング" },
-      { href: "/ranking/tax-ratio", label: "地方税自主財源比率ランキング" },
+      { href: "/ranking/fiscal-health-composite", label: "経常収支比率ランキング" },
+      { href: "/ranking/fiscal-health-composite", label: "実質公債費比率ランキング" },
+      { href: "/ranking/fiscal-health-composite", label: "地方税自主財源比率ランキング" },
     ],
   },
 
@@ -573,7 +573,7 @@ export const EXTRA_COMMENTARY_B: Record<string, CommentaryConfig> = {
       "単独世帯の割合は、見守りが必要な世帯が多い可能性を示す代わりの指標として引いています。1人暮らしであること自体が問題という意味ではありません。",
       "医師や施設の数だけで、実際の介護や医療の質は測れません。重みの付け方も便宜的で、唯一の正解ではない点に注意してください。",
     ],
-    relatedArticles: ["elderly-support-composite", "elderly-home-analysis", "doctors-analysis", "aging-top50", "household-aging-ushape"],
+    relatedArticles: ["elderly-support-composite", "elderly-home-analysis", "doctors-analysis", "elderly-population-change-2025", "household-aging-ushape"],
     relatedRankings: [
       { href: "/ranking/aging", label: "高齢化率ランキング" },
       { href: "/ranking/doctors", label: "医師数ランキング" },
@@ -601,7 +601,7 @@ export const EXTRA_COMMENTARY_B: Record<string, CommentaryConfig> = {
     relatedRankings: [
       { href: "/ranking/manufacturing", label: "第2次産業就業者比率ランキング" },
       { href: "/ranking/unemployment", label: "完全失業率ランキング" },
-      { href: "/ranking/corporate-growth", label: "新設法人の純増数ランキング" },
+      { href: "/ranking/taxable-income", label: "新設法人の純増数ランキング" },
     ],
   },
 
@@ -619,7 +619,7 @@ export const EXTRA_COMMENTARY_B: Record<string, CommentaryConfig> = {
       "保育施設は数だけで、定員や待機児童の状況は含まれていません。婚姻率は、届出をした自治体で数えるため、観光地などでは実際の居住者の結婚を表さないことがあります。",
       "指数が高い自治体が、子育てしやすいと断定することはできません。実際の暮らしやすさは、住宅費、通勤、教育環境など、ここに含まれない要素にも左右されます。",
     ],
-    relatedArticles: ["young-family-attractiveness-index", "daycare-access", "marriage-birthrate-analysis", "young-adult-migration-analysis", "youngest-municipalities"],
+    relatedArticles: ["young-family-attractiveness-index", "daycare-access", "marriage-birthrate-analysis", "young-adult-migration-analysis", "elderly-population-change-2025"],
     relatedRankings: [
       { href: "/ranking/daycare", label: "保育施設ランキング" },
       { href: "/ranking/young-adult-migration", label: "20代純移動率ランキング" },
@@ -644,9 +644,9 @@ export const EXTRA_COMMENTARY_B: Record<string, CommentaryConfig> = {
     ],
     relatedArticles: ["living-infrastructure-index", "restaurant-density", "shopping-access", "vacant-house-analysis", "community-center-analysis"],
     relatedRankings: [
-      { href: "/ranking/restaurant", label: "飲食店密度ランキング" },
-      { href: "/ranking/retail-store", label: "大型小売店数ランキング" },
-      { href: "/ranking/community-center", label: "公民館数ランキング" },
+      { href: "/ranking/living-infrastructure-index", label: "飲食店密度ランキング" },
+      { href: "/ranking/living-infrastructure-index", label: "大型小売店数ランキング" },
+      { href: "/ranking/living-infrastructure-index", label: "公民館数ランキング" },
       { href: "/ranking/vacant-house", label: "空き家率ランキング" },
     ],
   },
@@ -710,9 +710,9 @@ export const EXTRA_COMMENTARY_B: Record<string, CommentaryConfig> = {
       "数字は、住んでいる人の数で割っています。昼間に通勤・通学や観光で人が集まる都市部では、人口に対する件数が大きく出る傾向があります。",
       "被害の届け出のしやすさや、警察の取り扱い方針によっても、認知件数は変わります。数値が高い=危険、数値が低い=安全、と単純に決めつけないでください。",
     ],
-    relatedArticles: ["crime-rate-analysis", "single-household-crime-analysis", "accident-daytime-population", "daytime-ratio-analysis"],
+    relatedArticles: ["crime-rate-analysis", "single-household-crime-analysis", "traffic-accident-analysis", "daytime-ratio-analysis"],
     relatedRankings: [
-      { href: "/ranking/traffic-accident-rate", label: "交通事故発生件数ランキング(都道府県)" },
+      { href: "/ranking/traffic-accident-city", label: "交通事故発生件数ランキング(都道府県)" },
       { href: "/ranking/daytime-ratio", label: "昼夜間人口比率ランキング" },
       { href: "/ranking/household", label: "単独世帯割合ランキング" },
     ],
@@ -732,11 +732,11 @@ export const EXTRA_COMMENTARY_B: Record<string, CommentaryConfig> = {
       "自動車の利用が多い地域や、交通量の多い都市部では、事故の機会が増えます。人口あたりの件数だけでは、運転する人の運転の質は測れません。",
       "市区町村別の交通事故のランキングは、別ページで確認できます。都道府県の数字は、その中に含まれる都市部と農村部の違いをならした平均です。",
     ],
-    relatedArticles: ["traffic-accident-analysis", "accident-daytime-population", "crime-rate-analysis"],
+    relatedArticles: ["traffic-accident-analysis", "crime-rate-analysis"],
     relatedRankings: [
       { href: "/ranking/traffic-accident-city", label: "交通事故発生件数ランキング(市区町村)" },
-      { href: "/ranking/icy-road-accident", label: "凍結路面の事故ランキング" },
-      { href: "/ranking/crime-rate", label: "刑法犯認知件数ランキング(都道府県)" },
+      { href: "/ranking/traffic-accident-city", label: "凍結路面の事故ランキング" },
+      { href: "/ranking/traffic-accident-city", label: "刑法犯認知件数ランキング(都道府県)" },
     ],
   },
 
@@ -829,7 +829,7 @@ export const EXTRA_COMMENTARY_B: Record<string, CommentaryConfig> = {
     relatedArticles: ["corporate-growth-analysis", "industry-structure", "industry-diversity-index", "unemployment-analysis"],
     relatedRankings: [
       { href: "/ranking/manufacturing", label: "第2次産業就業者比率ランキング" },
-      { href: "/ranking/industry-diversity-index", label: "産業の多様性指数ランキング" },
+      { href: "/ranking/manufacturing", label: "産業の多様性指数ランキング" },
       { href: "/ranking/unemployment", label: "完全失業率ランキング" },
     ],
   },
@@ -892,7 +892,7 @@ export const EXTRA_COMMENTARY_B: Record<string, CommentaryConfig> = {
     ],
     relatedArticles: ["capital-elevation-analysis"],
     relatedRankings: [
-      { href: "/ranking/habitable-density", label: "可住地人口密度ランキング" },
+      { href: "/ranking/density", label: "可住地人口密度ランキング" },
       { href: "/ranking/density", label: "人口密度ランキング" },
       { href: "/ranking/area", label: "面積ランキング" },
     ],

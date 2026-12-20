@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import DataAsOf from "@/components/DataAsOf";
 import ArticleTags from "@/components/ArticleTags";
 import PublishedDate from "@/components/PublishedDate";
@@ -93,6 +94,7 @@ export default function Page() {
 
       <PublishedDate date="2026-02-02" />
       <DataAsOf />
+      <ArticleDataNote slug="population-about" />
 
       <p style={lead}>
         人口ランキングは、各自治体の総人口を比較したランキングです。
@@ -316,6 +318,18 @@ export default function Page() {
       <ReaderSolution slug="population-about" />
 
       <AdSense />
+
+      <h2 style={heading}>国勢調査人口と住民基本台帳人口、どちらで見るべきか——使い分けの手順</h2>
+      <p>人口の数字には大きく二つの系統があります。国勢調査人口は5年ごとに実際に住んでいる人を数えたもので、年齢構成や世帯構成まで含めて自治体同士を同じ条件で比べるのに向いています。住民基本台帳人口は住民票の届け出をもとに毎年更新されるため、最新の規模感を追うのに向いていますが、進学や単身赴任で住民票を移していない人は、実際に住む場所ではなく住民票のある自治体に数えられます。どちらの数字を使っているかで、同じ自治体でも人口がずれて見えることがあります。</p>
+      <p>ランキングを読む際は、まず出典と基準日を確認してください。本サイトの集計では政令指定都市の区を独立した自治体として数えず、東京都の特別区は法律上独立した地方公共団体として対象に含めています。この扱いの違いだけでも、順位や合計は変わります。人口規模は行政サービスの効率性や税収規模の判断材料になりますが、面積や高齢化率、子ども人口の割合が違えば、同じ人口でも街の姿はまったく異なります。</p>
+      <ol>
+        <li>人口の数字を見たら、国勢調査か住民基本台帳かと基準日を確認する</li>
+        <li>政令指定都市の区と東京都特別区の扱いを確認する</li>
+        <li>人口規模だけでなく、面積・人口密度・高齢化率と重ねて見る</li>
+        <li>引っ越しや出店の判断では、年齢構成まで含めて候補地を比べる</li>
+      </ol>
+      <p>国勢調査の原典は総務省統計局、住民基本台帳人口は総務省の公表資料が原典です。政府統計ポータルサイトのe-Statでも両方のデータを確認できます。</p>
+      <p>出典の確認先：<a href="https://www.e-stat.go.jp/" target="_blank" rel="noopener noreferrer" style={{ color: "#2563eb", textDecoration: "underline" }}>政府統計ポータルサイト e-Stat</a></p>
 
       <AuthorByline />
     </div>

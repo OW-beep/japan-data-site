@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 
 import ArticleLayout from "@/components/ArticleLayout";
 import JsonLd from "@/components/JsonLd";
@@ -116,6 +117,7 @@ export default function Page() {
         { rank: 3, name: "全国平均(月20㎥)", value: "3,402円" },
       ]}
     >
+      <ArticleDataNote slug="water-rate-gap-analysis" />
       <div style={box}>
         <h2>結論:差を生むのは「水の値段」ではなく「管を支える世帯数」</h2>
         <p>
@@ -338,7 +340,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>この分析の方法と限界</h2>
+        <h2>水道料金の自治体格差は約8倍をどう集計したか、限界はどこか</h2>
         <p>
           料金は日本水道協会『水道料金表』(2025年4月1日現在)に
           収録された全国1,213団体について、家事用・口径13mm・
@@ -358,7 +360,14 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>Q&amp;A</h2>
+        <h2>夕張市と赤穂市——料金の差は「管を支える世帯数」</h2>
+        <p>最も高い夕張市6,966円と最も安い赤穂市869円の差は約8倍で、高い上位3自治体はすべて北海道の小規模自治体でした。夕張市は最盛期のインフラを人口5,610人で支える構造であり、料金の高さは水の値段ではなく、管路という固定費を何世帯で割るかで決まります。逆に安い自治体では、水源や地形、給水人口の規模が前提を変えます。料金だけを見て自治体の経営の良し悪しを判断することはできません。</p>
+        <p>料金は日本水道協会『水道料金表』(2025年4月1日現在、全国1,213団体、家事用・口径13mm・月20㎥・税込)に基づきます。基本水量の設定や下水道使用料の有無で見かけの金額が変わり、広域の水道企業団から供給を受ける地域では運営主体の料金が適用されます。</p>
+        <p>判断してよいのは「小規模で人口減少が進む自治体ほど料金が高くなりやすい」までで、料金の安さだけで移住先を決めることはできません。次の一手は、候補地の水道事業者の料金表で口径と使用量をそろえ、下水道使用料と合わせて月額を計算することです。</p>
+      </div>
+
+      <div style={box}>
+        <h2>よくある質問：水道料金の自治体格差は約8倍</h2>
         {faq.map((f) => (
           <p key={f.q}>
             <strong>Q. {f.q}</strong>

@@ -1,4 +1,5 @@
 import { getFurusatoNozeiRanking } from "@/lib/furusatoNozei";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import ArticleLayout from "@/components/ArticleLayout";
 import AffiliateSlot from "@/components/AffiliateSlot";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -7,8 +8,8 @@ import CompareCTA from "@/components/CompareCTA";
 import RakutenGifts from "@/components/RakutenGifts";
 import Link from "next/link";
 
-/** 楽天ブロックの取得に失敗しても、6時間以内に自動で再生成されるようにする */
-export const revalidate = 21600;
+/** 楽天ブロックの取得に失敗しても、24時間以内に自動で再生成されるようにする */
+export const revalidate = 86400;
 
 export const metadata = {
   alternates: { canonical: "/articles/furusato-nozei-analysis" },
@@ -68,6 +69,7 @@ export default function Page() {
         value: `${(c.amountYen / 100000000).toFixed(1)}億円`,
       }))}
     >
+      <ArticleDataNote slug="furusato-nozei-analysis" />
       <div style={box}>
         <h2>受入額TOP10</h2>
 
@@ -244,7 +246,15 @@ export default function Page() {
         </p>
       </div>
 
+      
+
       <div style={box}>
+        <h2>白糠町は住民1人あたり306万円——受入額の読み方</h2>
+        <p>ふるさと納税の受入額は全国1兆3,314億円で、住民1人あたりで見ると北海道白糠町が306万円と突出します。ただし受入額の47.9%は返礼品調達や送料などの費用として使われ、97.2%がポータルサイト経由です。受入額の大きさは、そのまま自治体の自由に使える財源の大きさではありません。返礼品の人気と、寄付金の使い道の評価も別の話です。クラウドファンディング型のように使途を特定する寄付が広がっているのは、その区別を意識した動きと言えます。</p>
+        <p>原典は総務省のふるさと納税に関する現況調査で、資料は<a href="https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/archive/" target="_blank" rel="noopener noreferrer" style={link}>総務省のふるさと納税関係資料</a>で確認できます。受入額・費用・使途の内訳まで公表されているため、順位だけでなく中身を読むことができます。</p>
+        <p>寄付先選びの手順は、①控除上限額の目安を計算する、②返礼品だけでなく使途の公表内容を見る、③費用割合の高い自治体は理由（返礼品の性質など）を確認する、④期限と申請方法を守る、の順です。受入額ランキングは制度の規模と集中の姿を示す数字で、自治体の優劣の順位ではありません。</p>
+      </div>
+<div style={box}>
         <h2>Q&amp;A：ふるさと納税の受入額についてよくある質問</h2>
 
         {faq.map((item) => (
@@ -272,7 +282,7 @@ export default function Page() {
       />
 
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>ふるさと納税 受入額、数字の先にあるもの</h2>
 
         <p>
           ふるさと納税は制度開始から17年で1兆円を超える規模に

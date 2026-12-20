@@ -1,4 +1,5 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
 
 import { SITE_NAME } from "@/lib/site";
 
@@ -6,9 +7,10 @@ const PATH = "/en/richest-towns";
 
 export const metadata = {
   alternates: { canonical: PATH },
+  robots: { index: false, follow: true },
   title: "Japan's Richest Municipalities — and the Scallop Village That Beats Most of Tokyo | Japan Municipal Data",
   description:
-    "Average taxable income per taxpayer peaks at ¥18.1 million in Tokyo's Minato Ward — but #8 is Sarufutsu, a Hokkaido fishing village of 2,611 people. The income ranking for all 1,740 municipalities from official tax statistics, with the national average of ¥3.88 million for scale.",
+    "Average taxable income per taxpayer peaks at ¥18.1 million in Tokyo's Minato Ward — but #8 is Sarufutsu, a Hokkaido fishing village of 2,611 people. The income ranking for all 1,741 municipalities from official tax statistics, with the national average of ¥3.88 million for scale.",
   openGraph: {
     title: "Japan's Richest Municipalities by Income",
     description:
@@ -152,24 +154,7 @@ export default function Page() {
           </Link>
           .
         </p>
-        <p style={{ ...para, marginBottom: 0 }}>
-          More in English:{" "}
-          <Link prefetch={false} href="/en/most-expensive-land" style={link}>
-            Japan&apos;s most expensive land
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/tokyo-wards" style={link}>
-            Tokyo&apos;s 23 wards, compared
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/fiscal-health" style={link}>
-            Fiscal strength: rich towns, poor towns
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/names-trivia" style={link}>
-            Animal names hidden in Japan&apos;s towns
-          </Link>
-        </p>
+        <RepresentativeLinks current="richest-towns" />
       </section>
 
       <p style={{ fontSize: 12, color: "#9ca3af" }}>

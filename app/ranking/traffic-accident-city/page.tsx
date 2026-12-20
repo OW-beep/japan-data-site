@@ -7,6 +7,7 @@ import DataAsOf from "../../../components/DataAsOf";
 import JsonLd from "../../../components/JsonLd";
 import CompareCTA from "../../../components/CompareCTA";
 import RankingCommentary from "../../../components/ranking/RankingCommentary";
+import RankingTools from "../RankingTools";
 import RankingEditorial from "../../../components/ranking/RankingEditorial";
 import { dataSources } from "../../../lib/dataSources";
 import { getMunicipalities } from "../../../lib/municipalities";
@@ -123,6 +124,9 @@ export default function TrafficAccidentCityPage() {
         <p style={{ margin: "0 0 10px" }}>
           浜松市(63.0件、人身事故4,818件)のように、件数そのものと人口比の両方で多い自治体もあります。逆に最も少ない自治体は2.8件で、中央値の約7分の1です。この指標は「住民の運転の傾向」ではなく、「その自治体の道路を走る交通量と人口のバランス」と読むのが正確です。都道府県単位の比較は<a href="/ranking/traffic-accident-rate" style={{ color: "#2563eb" }}>交通事故発生率ランキング</a>にあります。
         </p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}人口1万人あたり人身事故件数の中央値は19.0件で、最も多い千代田区89.6件は、事故の発生場所を住民人口で割るため、昼間人口の多い都心ほど数字が大きくなります。箱根町67.2件も観光で訪れる車の多さを映した数字です。浜松市63.0件（人身事故4,818件）のように、件数そのものと人口比の両方で多い自治体もあります。最も少ない自治体は2.8件で中央値の約7分の1です。この指標は住民の運転傾向ではなく、その自治体の道路を走る交通量と人口のバランスと読むのが正確です。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}住む街の交通安全を考える際は、通学路や交差点といった具体的な環境の確認が順位よりも実践的です。出典は警察庁「交通事故統計情報のオープンデータ」令和7年で、人口1万人以上の市区町村が対象です。物損事故は含みません。政令指定都市の区は市に合算しています。都道府県単位の比較は交通事故発生率ランキング、凍結・積雪路面の割合は別ページで確認できます。単年の件数は天候や工事の影響も受けるため、傾向として読んでください。</p>
+              <p style={{ margin: "0 0 10px" }}>{/* v52-deepening */}上位50自治体の所在地は静岡県12、福岡県10、群馬県10と偏っており、浜松市63.0件、伊勢崎市60.4件、太田市60.0件、前橋市58.1件のように自動車交通の多い地域が並びます。判断の際は、人口あたりの件数に加えて事故件数の実数と昼間人口を確認し、幹線道路が通る自治体かどうかを重ねてください。住民の運転の傾向ではなく、道路を走る交通量と人口のバランスとして読む指標です。</p>
       </RankingEditorial>
 
       <MetricBox
@@ -174,6 +178,7 @@ export default function TrafficAccidentCityPage() {
         {SOURCE_NOTE}。{basis.yearNote}
       </p>
 
+      <RankingTools slug="traffic-accident-city" />
       <RankingCommentary slug="traffic-accident-city" />
 
       <section style={{ marginTop: 32 }}>

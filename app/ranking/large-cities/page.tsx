@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { PopulationClusterNav } from "../ClusterNav";
 import Link from "next/link";
 
 import MetricBox from "../../../components/MetricBox";
-import LargeCitySummary from "../../../components/ranking/LargeCitySummary";
 import AdSense from "../../../components/AdSense";
 import RankingJsonLd from "../../../components/RankingJsonLd";
 import RankingEditorial from "../../../components/ranking/RankingEditorial";
 import RankingCommentary from "../../../components/ranking/RankingCommentary";
+import RankingTools from "../RankingTools";
 import DataAsOf from "../../../components/DataAsOf";
 import JsonLd from "../../../components/JsonLd";
 import CompareCTA from "../../../components/CompareCTA";
@@ -22,6 +23,8 @@ import { withTop1 } from "@/lib/rankingMeta";
 
 const baseMetadata: Metadata = {
   alternates: { canonical: "/ranking/large-cities" },
+  // v52: 人口ランキングの完全な部分集合(34自治体すべてが上位100内)のため、検索の入口は人口ランキングに集約しnoindex(follow維持)。一覧・道具は残す。
+  robots: { index: false, follow: true },
   title: "人口50万人以上の都市ランキング【2025年】全国34自治体を人口順に一覧",
   description:
     "人口50万人以上の都市は全国に34自治体(2025年国勢調査)。100万人以上・70万人台〜90万人台・50万人台〜60万人台の3区分で、政令指定都市・中核市などの人口・面積・人口密度・高齢化率を一覧で比較できます。",
@@ -148,9 +151,11 @@ export default function LargeCitiesRankingPage() {
       </p>
 
       <RankingEditorial>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial-role */}このページの役割は、人口50万人以上の都市だけを取り出して、面積・人口密度・高齢化率とあわせて比べることです。全自治体の順位は人口ランキング、少ない側は人口が少ない自治体ランキング、市に限った小さい順は人口が少ない市ランキングが担います。30万人以上の市の一覧は別ページにありますが、検索の入口はこのページと人口ランキングに集約しています。</p>
+
         <p style={{ margin: "0 0 10px" }}>
           50万人というラインは、政令指定都市の人口要件の目安でもあります。顔ぶれは
-          政令指定都市と東京都の特別区が中心で、最下位は宇都宮市(511,237人)です。
+          政令指定都市と東京都の特別区が中心で、最も小さいのは宇都宮市(511,237人)です。
           県庁所在地や中核市クラスがぎりぎりで食い込んでいるのがこの規模の特徴で、
           「大都市」と呼ばれる範囲の下限と言えます。
         </p>
@@ -166,6 +171,10 @@ export default function LargeCitiesRankingPage() {
           </Link>
           をご覧ください(いずれも2025年国勢調査)。
         </p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}対象は全国34自治体で、顔ぶれは政令指定都市と東京都の特別区が中心、最も小さいのは宇都宮市511,237人です。100万人以上の市は11あり、上位は横浜市・大阪市・名古屋市といった大都市圏の中核です。一方、50万人台の都市は県庁所在地や中核市クラスが中心で、同じ「大都市」でも、広域の中心としての役割や産業構成は大きく異なります。人口順の表に面積・密度・高齢化率を併記しているのは、規模だけでなく街の性格の違いを見比べるためです。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}大都市への移住や転勤を考える読者には、人口の多さよりも「生活圏の完結度」が実感に近い論点になります。政令指定都市は区役所を持つ分権的な行政で、住む区によって利便性が変わります。県庁所在地クラスでは、市全体が一つの生活圏として機能しやすい面があります。また、人口が増えている都市と減っている都市では、住宅開発や公共交通の将来像も異なります。2020年からの増減とあわせて見ることで、規模の順位に「方向性」が加わります。松山市497,067人、松戸市496,374人、市川市494,354人のように、50万人まであと少しの都市はこのページの対象外である点もご注意ください。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}出典は令和7年国勢調査（確定値）の人口・高齢化率と、国土地理院「全国都道府県市区町村別面積調」の面積です。対象は人口50万人以上の市・特別区で、政令指定都市の区と、23区を合計した特別区部は順位から除外しています。国勢調査は5年に1度のため、直近の転入動向は反映されていません。政令指定都市の区分は作成時点のものです。34自治体という母数は小さいため、順位の細かな上下よりも、100万人以上・70〜90万人台・50〜60万人台という規模の区分で捉えるのが、このページの使い方として適切です。</p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial-extra */}大都市同士の比較では、人口規模に加えて、都市圏の中での役割の違いも見どころです。三大都市圏の中核市、地方の中枢都市、県庁所在地クラスでは、産業の集積や交通ネットワークの性格が異なります。高齢化率や人口密度を重ねると、同じ50万人規模でも、若い世代の流入で成長する都市と、成熟して年齢構成が進む都市の違いが見えてきます。転勤や移住の候補を比べる際は、規模の順位に加えて、増減の方向と年齢構成を確認することで、街の将来像を想像しやすくなります。</p>
       </RankingEditorial>
 
       <nav
@@ -225,24 +234,6 @@ export default function LargeCitiesRankingPage() {
         </p>
       )}
 
-      <LargeCitySummary
-        totalCount={ranking.length}
-        bandCounts={{
-          over100: band100.length,
-          band70: band70.length,
-          band50: band50.length,
-        }}
-        designatedCount={designated.length}
-        wardCount={wards.length}
-        otherCityNames={others.map((c) => c.name.split(" ").pop() ?? c.name)}
-        topName={ranking[0].name}
-        topPopulation={ranking[0].population}
-        lastName={last.name}
-        lastPopulation={last.population}
-        populationShare={
-          nationalTotal > 0 ? (rankingTotal / nationalTotal) * 100 : 0
-        }
-      />
 
       <AdSense />
 
@@ -319,6 +310,7 @@ export default function LargeCitiesRankingPage() {
 
       <AffiliateSlot topic="moving" />
 
+      <PopulationClusterNav current="/ranking/large-cities" />
       <CompareCTA />
 
       <p style={{ marginTop: 24, fontSize: 14, color: "#6b7280" }}>
@@ -336,7 +328,8 @@ export default function LargeCitiesRankingPage() {
         </Link>
         で確認できます。
       </p>
-          <RankingCommentary slug="large-cities" />
+          <RankingTools slug="large-cities" />
+      <RankingCommentary slug="large-cities" />
 
     </main>
   );

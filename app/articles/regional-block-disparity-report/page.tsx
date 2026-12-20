@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -150,6 +151,7 @@ export default function Page() {
         { rank: 3, name: byFinance[2].region, value: byFinance[2].financeIndex.toFixed(3) },
       ]}
     >
+      <ArticleDataNote slug="regional-block-disparity-report" />
       <div style={box}>
         <p style={lead}>
           これまで本サイトでは、市区町村単位や都道府県単位で
@@ -289,7 +291,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>データを読むときの注意点</h2>
+        <h2>地方ブロック格差の数字の限界と、確かめ方</h2>
 
         <p>
           地方ブロックは県境をまたぐ広い括りのため、同じ
@@ -334,8 +336,22 @@ export default function Page() {
         books={[BOOKS.chiikiJinkouGensyou, BOOKS.chihouShoumetsu2]}
       />
 
-      <div style={box}>
-        <h2>まとめ</h2>
+            <div style={box}>
+        <h2>関東・九州沖縄・四国・中部・北海道——ブロック単位で見える構造の違い</h2>
+        <p>8つの地方ブロックで比べると、関東は財政力・第3次産業比率・20代純移動率・空き家率のほぼ全てで1位でありながら、出生率だけが最下位です。高齢化率が最も低いことは「高齢者が少ない」という意味では良いことですが、次の世代を生み出す力も弱いことを意味します。反対に九州・沖縄は財政力が中位〜下位でも出生率が関東の約1.3倍にのぼり、鹿児島県・沖縄県の島しょ部が上位を占める市区町村レベルの発見がブロック単位でも再現されています。</p>
+        <p>四国地方は高齢化率・20代純移動率・空き家率の3指標すべてで最下位であり、特定の県だけの問題ではなく地域全体の構造的な課題です。中部地方は自動車関連産業の集積により第3次産業比率が最も低く、北海道は第1次産業と観光を含むサービス業の比率が高い一方で製造業の比率が最も低いという独自の構造を持っています。ブロック単位の集約は大きな構造を見せますが、ブロック内の自治体差は隠れてしまうため、市区町村単位の分析と往復して読むことが大切です。</p>
+        <ol>
+          <li>ブロックの順位を見たら、6指標のどれが強くどれが弱いかを分ける</li>
+          <li>出生率と財政力の組み合わせで、豊かさと人口再生産の関係を確認する</li>
+          <li>ブロック内の代表的な自治体の数字でも確かめる</li>
+          <li>移住や事業の判断では、ブロックではなく自治体単位の数字を使う</li>
+        </ol>
+        <p>ブロック集約の元データは総務省統計局の国勢調査や総務省の地方財政資料などです。集約方法は当サイトの加工であり、ブロックの区切り方で結果は変わります。</p>
+        <p>出典の確認先：<a href="https://www.stat.go.jp/data/kokusei/index.html" target="_blank" rel="noopener noreferrer" style={link}>総務省統計局「国勢調査」</a></p>
+      </div>
+
+<div style={box}>
+        <h2>地方ブロック格差を一言で言うと</h2>
 
         <p>
           8つの地方ブロックで比較したことで、都道府県別

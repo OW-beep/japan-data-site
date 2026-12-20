@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -8,9 +9,9 @@ import { analyzeCross } from "@/lib/crossAnalysis";
 
 export const metadata = {
   alternates: { canonical: "/articles/community-center-analysis" },
-  title: "公民館数ランキング分析｜集落ごとに公民館がある町、長野県が上位独占",
+  title: "公民館数ランキング分析｜集落ごとに公民館がある町、上位15のうち7自治体が長野県",
   description:
-    "公民館数ランキングを分析。長野県の町村が上位を独占する理由と、大都市の多くで公民館がゼロになっている背景を、令和3年度社会教育調査の最新データから読み解きます。",
+    "公民館数ランキングを分析。上位15自治体のうち7自治体を長野県の町村が占める理由と、大都市の多くで公民館がゼロになっている背景を、令和3年度社会教育調査のデータから読み解きます。",
 };
 
 export default function Page() {
@@ -68,7 +69,7 @@ export default function Page() {
 
   return (
     <ArticleLayout
-      title="公民館数ランキング分析:集落ごとに公民館がある町、長野県が上位を独占"
+      title="公民館数ランキング分析:集落ごとに公民館がある町、上位15のうち7自治体が長野県"
       summary={`公民館1館あたりの人口を全国${base.length.toLocaleString()}自治体で比較すると、全国平均${Math.round(
         average
       ).toLocaleString()}人に対し、上位には長野県の町村が数多く入りました。一方、人口20万人以上の都市の${zeroBigCities}自治体で公民館が1館もないなど、都市部との差が際立つ結果になりました。`}
@@ -84,6 +85,7 @@ export default function Page() {
         { rank: 3, name: top15[2].name, value: `${Math.round(top15[2].perFacility).toLocaleString()}人` },
       ]}
     >
+      <ArticleDataNote slug="community-center-analysis" />
       <div style={box}>
         <p style={lead}>
           公民館1館あたりの人口は、数字が小さいほど、その
@@ -102,7 +104,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>公民館数TOP15、長野県の町村が上位独占</h2>
+        <h2>公民館数TOP15、上位15のうち7自治体が長野県</h2>
 
         <RankingBarChart
           items={top15.map((c) => ({
@@ -126,7 +128,8 @@ export default function Page() {
           少ない山あいの集落でも、それぞれが独自の公民館を
           維持し、住民同士の顔が見える関係を保っている
           ことがうかがえます。上位15自治体のうち長野県以外
-          にも、山形県・秋田県・熊本県の町村が名を連ねており、
+          では、1位の奈良県山添村をはじめ、山形県・秋田県・
+          熊本県・徳島県の市町村が名を連ねており、
           いずれも山間部や農村部という共通点があります。
           都市化の波が及びにくかった地域ほど、公民館文化が
           色濃く残っているとも言えそうです。
@@ -176,7 +179,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>掛け合わせ分析：公民館の密度は高齢化と人口密度でほぼ決まる</h2>
+        <h2>公民館の密度は高齢化と人口密度でほぼ決まる</h2>
         <p>
           人口1万人あたり公民館数を高齢化率と掛け合わせると、
           相関係数は{crossAging?.r.toFixed(2)}と、高齢化が進んだ
@@ -216,14 +219,14 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>データを読むときの注意点</h2>
+        <h2>公民館数で見落としやすい前提</h2>
 
         <p>
           この調査は3年に一度実施される社会教育調査に基づく
           もので、今回は令和3年度(2021年度)時点のデータ
-          です。次回調査は令和6年度に実施される予定で、
+          です。次回調査は令和6年度に実施されており、
           コロナ禍を経て公民館の利用形態や統廃合がどう
-          変化したかも注目されます。また、上述の通り「公民館」
+          変化したかは、その結果で確認できます。また、上述の通り「公民館」
           という名称の施設
           のみを対象としているため、類似施設が多い都市部
           ほど実態より少なく見える傾向がある点にご留意
@@ -251,8 +254,22 @@ export default function Page() {
         </p>
       </div>
 
-      <div style={box}>
-        <h2>まとめ</h2>
+            <div style={box}>
+        <h2>山添村と長野県の町村、郡山市——集落ごとに公民館がある町の成り立ち</h2>
+        <p>公民館1館あたりの人口が最も少ない奈良県山添村をはじめ、上位15自治体のうち7自治体を長野県の町村が占めます。長野県は明治時代から社会教育に力を入れてきた歴史があり、集落ごとに公民館を設置する伝統が今も残っています。山形県・秋田県・熊本県・徳島県の市町村も上位に入り、いずれも山間部や農村部という共通点があります。都市化の波が及びにくかった地域ほど、公民館文化が色濃く残っていると言えそうです。</p>
+        <p>人口20万人以上の都市では福島県郡山市が最も余裕がありますが、それでも長野県の町村とは桁違いの差があり、公民館が統計上1館もない大都市も相当数あります。公民館が0館の自治体の多くには図書館があり、名称の違う施設が交流拠点の役割を担っている可能性があります。人口1万人あたり公民館数は高齢化率と正の相関、人口密度とは逆向きの関係にあり、公民館が集落の数に比例して置かれてきた施設であることを示しています。今後は維持費の面から統廃合の議論が避けられず、「集落に1館」という姿は少しずつ変わっていくはずです。</p>
+        <ol>
+          <li>公民館の密度を見たら、集落ごとの設置という歴史的経緯を確認する</li>
+          <li>公民館が0館の場合は、図書館など代替の交流拠点の有無を調べる</li>
+          <li>高齢化率と人口密度と重ねて、分布の理由を把握する</li>
+          <li>実際に使う施設までの距離と利用状況を現地条件として見る</li>
+        </ol>
+        <p>公民館数の原典は文部科学省の令和3年度社会教育調査です。施設の定義と調査年次を確認すると、自治体間の比較の前提が分かります。</p>
+        <p>出典の確認先：<a href="https://www.mext.go.jp/b_menu/toukei/chousa02/shakai/index.htm" target="_blank" rel="noopener noreferrer" style={link}>文部科学省 社会教育調査</a></p>
+      </div>
+
+<div style={box}>
+        <h2>公民館数の結論と、次の確認先</h2>
 
         <p>
           公民館数ランキングは、長野県をはじめとする地方の

@@ -229,7 +229,7 @@ export const dataSources: Record<string, DataSource> = {
     sourceName:
       "e-Stat「社会・人口統計体系」H 居住・市区町村データ(統計表ID: 0000020208)、元データは一般廃棄物処理事業実態調査",
     dataYear: "2024年度",
-    scope: "全国1,741市区町村",
+    scope: "対象1,716市区町村(東京23区は個別値なし、0.0%の2団体は対象外)",
   },
   restaurant: {
     sourceName: "統計センター SSDSE-市区町村(SSDSE-A)、元データは経済センサス",

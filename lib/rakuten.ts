@@ -22,7 +22,7 @@
  *     1. 呼び出しを1本ずつの順番待ち(約1.1秒間隔)にする
  *     2. 制限(429)・サーバーエラー・通信エラーは、間隔をあけて数回やり直す
  *     3. 同じキーワードの成功結果は、プロセス内で1時間使い回す
- *     4. fetch は next.revalidate で6時間キャッシュする(下の fetch を参照)。
+ *     4. fetch は next.revalidate で24時間キャッシュする(下の fetch を参照)。
  *        以前は cache: "no-store" だったが、Next.js 16 の静的生成(ビルド)中に no-store の fetch が
  *        あると DYNAMIC_SERVER_USAGE エラーになり、通信エラー扱いで4回やり直した末に「ブロックなし」で
  *        固定され、そのページは毎回サーバーで生成される(動的ページ)状態になっていた。
@@ -156,9 +156,9 @@ export async function searchRakutenItems(
         const res = await throttled(() =>
           fetch(`${ENDPOINT}?${query}`, {
             headers: { Referer: siteUrl, Origin: siteUrl },
-            // 6時間キャッシュ(成功した200の応答だけがキャッシュされる)。
+            // 24時間キャッシュ(成功した200の応答だけがキャッシュされる)。
             // no-store にすると、ビルド時の静的生成で DYNAMIC_SERVER_USAGE になるため使わない
-            next: { revalidate: 21600 },
+            next: { revalidate: 86400 },
           })
         );
         status = res.status;

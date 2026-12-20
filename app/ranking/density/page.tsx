@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import { DensityClusterNav } from "../ClusterNav";
 
 import RankCard from "../../../components/RankCard";
 import MetricBox from "../../../components/MetricBox";
 import { dataSources } from "../../../lib/dataSources";
-import DensitySummary from "../../../components/ranking/DensitySummary";
 import AdSense from "../../../components/AdSense";
 import DataAsOf from "../../../components/DataAsOf";
 import CompareCTA from "../../../components/CompareCTA";
@@ -11,9 +11,9 @@ import JsonLd from "../../../components/JsonLd";
 import Link from "next/link";
 import { getMunicipalities2025 } from "../../../lib/city2025";
 import RankingCommentary from "../../../components/ranking/RankingCommentary";
+import RankingTools from "../RankingTools";
 import RankingEditorial from "../../../components/ranking/RankingEditorial";
 import RankingJsonLd from "../../../components/RankingJsonLd";
-import SparseDensitySummary from "../../../components/ranking/SparseDensitySummary";
 import { withTop1 } from "@/lib/rankingMeta";
 
 const baseMetadata: Metadata = {
@@ -118,6 +118,11 @@ export default function Page() {
           と比べると、順位の顔ぶれが大きく変わります。暮らしの密集感を
           知りたいときは、そちらが実態に近い指標です。
         </p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}人口密度は人口を面積で割っただけの単純な指標ですが、その単純さゆえに自治体の「形」に強く左右されます。豊島区23,483人/km²のように市域のほぼ全体が市街地の区と、合併で広大な山林を抱えた市では、分母の性質がまったく違います。北見市のように人口10万人以上の市でも密度が76人/km²にとどまるのは、暮らしがまばらだからではなく、市域に農地や山林が広く含まれるためです。密度の順位は、暮らしの密集感というより、自治体の境界の切り方を映す面が大きい指標です。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}それでも密度には使い道があります。低密度の地域では、上下水道や道路、公共交通といったインフラを1人あたりで維持するコストが大きくなりやすく、除雪や移動の負担も増えます。高密度の地域では、商業施設や医療機関への距離が短い一方で、住宅価格や騒音、災害時の避難といった論点が出てきます。移住先を比べる際は、密度そのものよりも、可住地人口密度で「実際に人が住む範囲の混み具合」を見て、さらに昼夜間人口比率で昼の姿を確認すると、暮らしの実感に近づきます。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}出典は令和7年国勢調査（確定値）の人口と国土地理院の面積データで、対象は全国1,741市区町村です。面積には湖沼や山地も含まれるため、水面の多い自治体や山がちな自治体は密度が低く出ます。また、政令指定都市は市全体の値であり、中心部と郊外・山間部を平均した数字です。区ごとの姿は各市のページで確認できます。密度は年々大きく変わる指標ではありませんが、合併や境界変更があると一夜で変わるため、過去の値と比べる際は自治体の範囲が同じかどうかを確認してください。</p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial-extra */}密度の読み方をもう一歩進めると、自治体の財政やインフラ維持との関係が見えてきます。低密度の地域では、道路や上下水道、公共交通を住民1人あたりで支える負担が大きくなりやすく、施設の集約や広域連携が論点になります。高密度の地域では、インフラの効率は良い一方、災害時の避難や、緑地・公園の確保といった課題が出てきます。どちらも一長一短であり、密度の高低で地域を評価することはできません。住みたい暮らしの形に合わせて、密度の水準を選ぶための物差しとして使ってください。</p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial-extra2 */}なお、密度の低い自治体の下位50はこのページにあわせて掲載しており、過密と過疎の両端を一度に見比べられる構成にしています。両端の顔ぶれの違い自体が、日本の自治体の多様さを物語っています。</p>
       </RankingEditorial>
 
       <a
@@ -156,12 +161,6 @@ export default function Page() {
       source={dataSources["density"]}
       />
 
-      <DensitySummary
-        ranking={ranking.map((c) => ({
-          name: c.name,
-          value: c.populationDensity ?? 0,
-        }))}
-      />
 
       <div
         style={{
@@ -235,6 +234,7 @@ export default function Page() {
         }}
       />
 
+      <DensityClusterNav current="/ranking/density" />
       <CompareCTA />
 
       <AdSense />
@@ -262,12 +262,6 @@ export default function Page() {
           人口密度が低い順に並べた下位50自治体です。面積が広く、人口が少ない自治体ほど上位に来ます。
         </p>
 
-        <SparseDensitySummary
-          ranking={sparse.map((c) => ({
-            name: c.name,
-            density: c.populationDensity ?? 0,
-          }))}
-        />
 
         <div style={{ marginTop: 20 }}>
           {sparse.map((c, i) => (
@@ -283,6 +277,7 @@ export default function Page() {
         </div>
       </section>
 
+      <RankingTools slug="density" />
       <RankingCommentary slug="density" />
 
     </div>

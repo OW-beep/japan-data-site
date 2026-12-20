@@ -1,4 +1,5 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
 
 import { SITE_NAME } from "@/lib/site";
 
@@ -6,6 +7,7 @@ const PATH = "/en/names-trivia";
 
 export const metadata = {
   alternates: { canonical: PATH },
+  robots: { index: false, follow: true },
   title: "Animal Names Hidden in Japan's Towns — and the Longest Place Name in the Country | Japan Municipal Data",
   description:
     "61 Japanese municipalities contain an animal in their name — Bear City, Deer City, Crane City, Turtle City, even a Salmon River Village. Plus Japan's longest municipality names (7 characters) and the famous one-character city of Tsu.",
@@ -45,7 +47,7 @@ export default function Page() {
       <p style={{ fontSize: 13, color: "#9ca3af", marginBottom: 20 }}>Published September 1, 2026</p>
       <p style={lead}>
         Japanese place names are written in kanji, and kanji carry meanings.
-        Scan all 1,740 municipality names for animal characters and a hidden
+        Scan all 1,741 municipality names for animal characters and a hidden
         menagerie appears: <strong>61 municipalities</strong> — including
         some of Japan&apos;s biggest cities — have an animal in their name.
         Kumamoto is Bear-Origin. Kagoshima is Deer-Island. And one village
@@ -101,7 +103,7 @@ export default function Page() {
             richest municipalities
           </Link>{" "}
           ranking, thanks to scallops. Names, it turns out, are sometimes
-          honest advertising and sometimes pure poetry; with 1,740
+          honest advertising and sometimes pure poetry; with 1,741
           municipalities you get plenty of both.
         </p>
         <p style={{ ...para, marginBottom: 0 }}>
@@ -128,7 +130,7 @@ export default function Page() {
         </p>
         <p style={{ ...para, marginBottom: 0 }}>
           Mergers explain much of Japan&apos;s name map: the country went
-          from over 3,200 municipalities in 1999 to 1,740 today, and many of
+          from over 3,200 municipalities in 1999 to 1,741 today, and many of
           the stranger long names are treaties between merging towns,
           preserved in kanji.
         </p>
@@ -138,7 +140,7 @@ export default function Page() {
         <h2 style={h2}>Method and sources</h2>
         <p style={para}>
           Animal names are counted by scanning the official Japanese names of
-          all 1,740 municipalities for a set of animal kanji （犬猫牛馬鹿熊猿鳥
+          all 1,741 municipalities for a set of animal kanji （犬猫牛馬鹿熊猿鳥
           鶴亀蛇竜虎兎羊豚鶏鴨鷹鯉鮭鯖蟹貝雉狐狸猪鷲鵜燕雀鳩烏）, following the
           method of this site&apos;s Japanese name-trivia feature;
           populations are from the 2020 census. Name lengths count Japanese
@@ -149,24 +151,7 @@ export default function Page() {
           </Link>
           .
         </p>
-        <p style={{ ...para, marginBottom: 0 }}>
-          More in English:{" "}
-          <Link prefetch={false} href="/en/richest-towns" style={link}>
-            Japan&apos;s richest municipalities
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/hidden-gems" style={link}>
-            3 towns the crowds haven&apos;t found yet
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/biggest-cities" style={link}>
-            Japan&apos;s biggest cities in 2025
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/emptiest-places" style={link}>
-            Japan&apos;s emptiest places
-          </Link>
-        </p>
+        <RepresentativeLinks current="names-trivia" />
       </section>
 
       <p style={{ fontSize: 12, color: "#9ca3af" }}>

@@ -27,8 +27,7 @@ type Props = {
 
 // 全国平均は、CityFurusato の順位表と同じくモジュール読み込み時に
 // 実データ(本サイト収録の自治体)から計算する。
-// 算出根拠(2025年国勢調査人口・収録1,740自治体で再計算した検証値と一致):
-// 人口平均70,674人、面積平均214.6km²、人口密度平均1,061人/km²。
+// 母数は実データから動的に数える(双葉町追加後は1,741自治体)。
 const MUNICIPALITIES = getMunicipalities2025();
 const TOTAL_MUNICIPALITIES = MUNICIPALITIES.length;
 const AVG_POPULATION = Math.round(
@@ -224,22 +223,26 @@ export default function CityHighlights({
 
   // 締めの文は全自治体共通の定型文にせず、その自治体で最も際立つ順位から作る。
   // 順位データがない場合(政令市の区など)は、締めの文自体を出さない。
-  const standoutCandidates: { label: string; rank?: number }[] = [
-    { label: "人口", rank: ranking?.national.population },
-    { label: "面積", rank: ranking?.national.area },
-    { label: "人口密度", rank: ranking?.national.density },
-    { label: "子どもの人数", rank: ranking?.national.child },
-    { label: "出生率", rank: ranking?.national.birthRate },
-    { label: "高齢化率", rank: ranking?.national.agingRate },
-    { label: "財政力指数", rank: ranking?.national.finance },
+  // 母数は指標ごとに違う(財政力指数は東京23区を除く1,718団体など)。
+  // 全指標に自治体総数を使うと、財政力指数で「全国1,741自治体中」と誤る。
+  const countOf = (key: "area" | "populationDensity" | "childPopulation" | "birthRate" | "agingRate" | "financeIndex") =>
+    MUNICIPALITIES.filter((c) => c[key] != null).length;
+  const standoutCandidates: { label: string; rank?: number; of: number }[] = [
+    { label: "人口", rank: ranking?.national.population, of: TOTAL_MUNICIPALITIES },
+    { label: "面積", rank: ranking?.national.area, of: countOf("area") },
+    { label: "人口密度", rank: ranking?.national.density, of: countOf("populationDensity") },
+    { label: "子どもの人数", rank: ranking?.national.child, of: countOf("childPopulation") },
+    { label: "出生率", rank: ranking?.national.birthRate, of: countOf("birthRate") },
+    { label: "高齢化率", rank: ranking?.national.agingRate, of: countOf("agingRate") },
+    { label: "財政力指数", rank: ranking?.national.finance, of: countOf("financeIndex") },
   ];
   const standout = standoutCandidates
-    .filter((c): c is { label: string; rank: number } => c.rank != null && c.rank > 0)
+    .filter((c): c is { label: string; rank: number; of: number } => c.rank != null && c.rank > 0)
     .sort((a, b) => a.rank - b.rank)[0];
 
   if (standout) {
     comments.push(
-      `このページで取り上げた指標の中では、${standout.label}が全国${TOTAL_MUNICIPALITIES.toLocaleString()}自治体中第${standout.rank}位と、最も際立った位置にあります。`
+      `このページで取り上げた指標の中では、${standout.label}が全国${standout.of.toLocaleString()}自治体中第${standout.rank}位と、最も際立った位置にあります。`
     );
   }
 

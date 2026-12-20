@@ -38,7 +38,9 @@
     "check:articles": "tsx scripts/checkArticles.ts",
     "build": "chmod +x node_modules/.bin/* 2>/dev/null; next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:consistency": "tsx scripts/checkConsistency.ts",
+    "check:duplicates": "tsx scripts/checkDuplicateSentences.ts --min=20"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.1.11",

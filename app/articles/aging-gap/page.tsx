@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities2025 } from "@/lib/city2025"; // 人口・年齢は令和7年国勢調査(確定値)。/ranking/aging-gap と同じ基準
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -90,6 +91,7 @@ export default function Page() {
         },
       ]}
     >
+      <ArticleDataNote slug="aging-gap" />
       <div style={box}>
         <p style={lead}>
           「高齢化率が高い自治体」と「子どもが少ない自治体」は、
@@ -291,7 +293,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>データを読むときの注意点</h2>
+        <h2>少子高齢化ギャップの順位が語らないこと</h2>
 
         <p>
           このランキングは、各自治体の高齢化率と子ども人口
@@ -334,7 +336,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>少子高齢化ギャップを暮らしの判断に使うなら</h2>
 
         <p>
           少子高齢化ギャップの上位には、高度経済成長期以降の

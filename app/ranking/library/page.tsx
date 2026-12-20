@@ -3,16 +3,18 @@ import type { Metadata } from "next";
 import RankCard from "../../../components/RankCard";
 import MetricBox from "../../../components/MetricBox";
 import { dataSources } from "../../../lib/dataSources";
-import LibrarySummary from "../../../components/ranking/LibrarySummary";
 import AdSense from "../../../components/AdSense";
 import DataAsOf from "../../../components/DataAsOf";
 import { getMunicipalities } from "../../../lib/municipalities";
 import RankingCommentary from "../../../components/ranking/RankingCommentary";
+import RankingTools from "../RankingTools";
 import RankingEditorial from "../../../components/ranking/RankingEditorial";
 import { withTop1 } from "@/lib/rankingMeta";
 
 const baseMetadata: Metadata = {
   alternates: { canonical: "/ranking/library" },
+  // v52: 対象283自治体のみで生活基盤の入口は合成指数に集約しnoindex(follow維持)。
+  robots: { index: false, follow: true },
   title: "全国自治体 図書館数ランキング｜人口10万人以上の都市で比較",
   description:
     "人口10万人以上の自治体を対象に、図書館1館あたりの人口をランキング形式で比較。図書館へのアクセスが良い自治体、人口の割に図書館が少ない自治体がわかります。",
@@ -80,6 +82,8 @@ export default function LibraryRankingPage() {
         <p style={{ margin: "0 0 10px" }}>
           逆に越谷市は1館あたり341,621人と、大きな図書館に集約する方式の市もあります。館の数は分館の数え方に左右されるため、蔵書数や貸出の実績とは別の物差しです。「身近な場所に図書館があるか」という近さの指標としてご覧ください。
         </p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}図書館1館あたり人口の中央値は50,924人、最も少ない青梅市13,354人/館（10館）、一関市13,992人/館（8館）、北見市14,435人/館（8館）と、分館を細かく置く市が上位に並びます。逆に越谷市341,621人/館のように、大きな図書館に集約する方式の市もあります。館数は分館の数え方に左右され、蔵書数や貸出実績とは別の物差しです。「身近な場所に図書館があるか」という近さの指標として読んでください。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}子育てや生涯学習の環境を重視する読者には、館数に加えて、開館時間や児童サービスの内容、電子図書館の有無も確認材料になります。合併で市域が広くなった市では、分館の配置が旧町村単位になっていることが多く、住む地区からの距離が実感を決めます。出典は社会教育調査（2021年度、3年ごと実施）で、直近の開館・閉館は反映されていない場合があります。公民館数ランキングとあわせると、文化・学習インフラの姿が見えてきます。</p>
       </RankingEditorial>
 
       <MetricBox
@@ -94,12 +98,6 @@ export default function LibraryRankingPage() {
       source={dataSources["library"]}
       />
 
-      <LibrarySummary
-        ranking={ranking.map((c) => ({
-          name: c.name,
-          value: c.populationPerLibrary,
-        }))}
-      />
 
       <AdSense />
 
@@ -116,6 +114,7 @@ export default function LibraryRankingPage() {
         ))}
       </div>
 
+      <RankingTools slug="library" />
       <RankingCommentary slug="library" />
 
     </main>

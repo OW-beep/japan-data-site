@@ -11,6 +11,8 @@ import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ClusterLinks from "@/components/ClusterLinks";
 import RankingCommentary from "@/components/ranking/RankingCommentary";
+import RankingTools from "../RankingTools";
+import { PopulationClusterNav } from "../ClusterNav";
 import { getMunicipalitiesPop, isShi, shortName, changePct } from "@/lib/cityPopulation";
 
 const LIMIT = 50;
@@ -26,6 +28,9 @@ export function generateMetadata(): Metadata {
   const { sorted, use2025 } = getRows();
   const first = sorted[0];
   return {
+    // 町村も含めた「人口が少ない自治体ランキング」(/ranking/decrease)と内容が
+    // 重なるため、検索の入口はそちらに集約し、このページはnoindex(follow維持)にする。
+    robots: { index: false, follow: true },
     alternates: { canonical: "/ranking/smallest-cities" },
     title: `人口が少ない市ランキング${use2025 ? "(2025年国勢調査)" : ""}｜日本一人口が少ない市は${shortName(first.name)}`,
     description: `全国の「市」を人口が少ない順にランキング。最も人口が少ない市は${first.name}(${first.population.toLocaleString()}人)。市の要件は人口5万人以上ですが、実際には5万人未満の市も多数あります。町村を含む全自治体の順位は人口が少ない自治体ランキングへ。`,
@@ -79,12 +84,16 @@ export default function SmallestCitiesPage() {
       </p>
 
       <RankingEditorial>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial-role */}このページの役割は、「市」という区分に限って人口の少ない順に並べることです。町村も含めた全自治体の少ない順は人口が少ない自治体ランキング、多い側は人口ランキング、50万人以上の都市は大都市ランキングが担います。内容が人口が少ない自治体ランキングと重なるため、このページは検索の入口にはせず、関連ページからたどる一覧として位置づけています。</p>
+
         <p style={{ margin: "0 0 10px" }}>
           全国792市のうち、人口5万人未満の市は313市(約4割)あり、1万人未満の市も6市あります。最も人口の少ない歌志内市は2,448人で、2020年の2,989人からさらに減りました。下位50市はすべて2020年より人口が減っており、「市」という区分と実際の規模が切り離された姿が見えます。
         </p>
         <p style={{ margin: "0 0 10px" }}>
           市の要件は本来「人口5万人以上」ですが、合併の特例などで小さな市も生まれてきました。下位には夕張市(5,610人)、三笠市(6,901人)、赤平市(8,261人)と北海道の旧産炭地が並びます。人口の少なさは行政運営の課題になる一方、住民と行政の距離の近さという面もあります。
         </p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}全国792市のうち人口5万人未満は313市（約4割）、1万人未満も6市あります。下位には夕張市5,610人、三笠市6,901人、赤平市8,261人と北海道の旧産炭地が並びます。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}移住を考える場合は、人口規模よりも、仕事・医療・交通といった生活要素を個別に確かめることが大切です。出典は令和7年国勢調査で、対象は全国の市です。町村も含めた順位は人口が少ない自治体ランキングで確認できます。</p>
       </RankingEditorial>
 
       <AdSense />
@@ -152,6 +161,8 @@ export default function SmallestCitiesPage() {
         }}
       />
 
+      <PopulationClusterNav current="/ranking/smallest-cities" />
+      <RankingTools slug="smallest-cities" />
       <RankingCommentary slug="smallest-cities" />
 
       <ClusterLinks current="/ranking/smallest-cities" />

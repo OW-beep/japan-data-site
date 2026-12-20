@@ -54,19 +54,23 @@ export default function RankingCommentary({ slug }: { slug: string }) {
   const side1 = cfg.direction === "high" ? "高い" : "低い";
   const side2 = cfg.direction === "high" ? "低い" : "高い";
 
-  // 導入の段落。言い回しは3通りから、ページごとに固定で選ぶ(同じ型の繰り返しを避ける)
+  // 導入は言い回しの割当ではなく、分布の形そのものを分類して書く。
+  // 右に長い分布・ゼロが多い分布・両端に寄る分布・均一な分布で主役が変わる。
   const scopeText = cfg.scope ? `(${cfg.scope})` : "";
-  const gap =
-    min > 0 && max / min >= 2
-      ? `最大は最小の約${(max / min).toFixed(max / min >= 10 ? 0 : 1)}倍で、${noun}の間に大きな開きがあります。`
-      : "";
   const N = rows.length.toLocaleString();
-  const leads = [
-    `対象は${N}${noun}${scopeText}です。中央値は${withUnit(med)}で、値の低い側10%の境目は${withUnit(p10)}、高い側10%の境目は${withUnit(p90)}です。最小は${withUnit(min)}、最大は${withUnit(max)}でした。${gap}`,
-    `${noun}ごとの値は、最小の${withUnit(min)}から最大の${withUnit(max)}まで開いています。真ん中の${noun}は${withUnit(med)}です(対象は${N}${noun}${scopeText})。${gap}`,
-    `${N}${noun}${scopeText}を比べると、中央値は${withUnit(med)}、最小は${withUnit(min)}、最大は${withUnit(max)}でした。値の低い側10%と高い側10%の境目は、${withUnit(p10)}と${withUnit(p90)}です。${gap}`,
-  ];
-  const lead = leads[hash(slug) % leads.length];
+  const zeroCount = values.filter((v) => v === 0).length;
+  const skew = med !== 0 ? max / med : 0;
+  const shape =
+    zeroCount / rows.length >= 0.05
+      ? `まず目立つのは、値が0の${noun}が${zeroCount.toLocaleString()}件（対象の${((zeroCount / rows.length) * 100).toFixed(1)}%）あることです。順位表の上位だけ見ると、この「0の多さ」は見えません。`
+      : skew >= 5
+        ? `分布は右に長く伸びています。最大${withUnit(max)}は中央値${withUnit(med)}の約${skew.toFixed(skew >= 10 ? 0 : 1)}倍で、少数の${noun}が平均を大きく引っ張る形です。真ん中の姿は中央値で読んでください。`
+        : p90 - med > (med - p10) * 1.8
+          ? `値の高い側に広がりが偏っています。中央値${withUnit(med)}から高い側10%の境目${withUnit(p90)}までの開きは、低い側の境目${withUnit(p10)}までの開きの約${((p90 - med) / Math.max(med - p10, 1e-9)).toFixed(1)}倍です。`
+          : med - p10 > (p90 - med) * 1.8
+            ? `値の低い側に広がりが偏っています。中央値${withUnit(med)}から低い側10%の境目${withUnit(p10)}までの開きは、高い側の境目${withUnit(p90)}までの開きの約${((med - p10) / Math.max(p90 - med, 1e-9)).toFixed(1)}倍です。`
+            : `分布は中央値${withUnit(med)}のまわりに比較的まとまっています。低い側10%の境目は${withUnit(p10)}、高い側10%の境目は${withUnit(p90)}で、最小${withUnit(min)}から最大${withUnit(max)}までの開きは、突出した外れ値よりも全体のばらつきとして読むのが合っています。`;
+  const lead = `対象は${N}${noun}${scopeText}です。${shape}`;
 
   const facts = cfg.facts ? cfg.facts(rows) : [];
 
@@ -87,7 +91,7 @@ export default function RankingCommentary({ slug }: { slug: string }) {
         salience: strong ? Math.abs(corr) : 0.12,
         node: strong ? (
           <>
-            <h3 style={h3}>人口規模で比べると</h3>
+            <h3 style={h3}>{bandSorted[0].label}の中央値が最も{side1}側に寄っています</h3>
             <p style={p}>
               人口規模別の中央値を比べると、値が{side1}のは
               <strong>{bandSorted[0].label}</strong>({withUnit(bandSorted[0].median)})、{side2}のは
@@ -118,7 +122,7 @@ export default function RankingCommentary({ slug }: { slug: string }) {
           </>
         ) : (
           <>
-            <h3 style={h3}>人口規模との関係</h3>
+            <h3 style={h3}>人口の多さでは説明できない指標です</h3>
             <p style={p}>
               人口(対数)との相関係数は{corr.toFixed(2)}で、{describeCorrelation(corr)}。この指標の高低は、
               人口の多い・少ないでは説明できません。
@@ -151,7 +155,7 @@ export default function RankingCommentary({ slug }: { slug: string }) {
           salience: salience * 0.8,
           node: (
             <>
-              <h3 style={h3}>都道府県で比べると</h3>
+              <h3 style={h3}>上位50のうち{conc[0].count}自治体が{conc[0].pref}に集まっています</h3>
               <p style={p}>
                 ランキング上位50自治体(数値が{side1}側)は、{conc.length}都道府県に分かれています。最も多いのは
                 {conc
@@ -186,13 +190,13 @@ export default function RankingCommentary({ slug }: { slug: string }) {
         salience: salience * 0.7,
         node: (
           <>
-            <h3 style={h3}>大都市の位置づけ</h3>
+            <h3 style={h3}>大都市の中央値は全体と{big.designated && big.designated.median >= big.overallMedian ? "同じか高い" : "低い"}側です</h3>
             <p style={p}>
               対象全体の中央値は{withUnit(big.overallMedian)}です。
               {big.designated
                 ? `政令指定都市(${big.designated.count}市)の中央値は${withUnit(
                     big.designated.median
-                  )}で、全体の中央値と比べると${compare(big.designated.median, big.overallMedian)}`
+                  )}で、全体の中央値と比べると${compare(big.designated.median, big.overallMedian, withUnit)}`
                 : ""}
               {big.wards
                 ? `東京都の特別区(${big.wards.count}区)の中央値は${withUnit(big.wards.median)}です。`
@@ -215,7 +219,7 @@ export default function RankingCommentary({ slug }: { slug: string }) {
       salience: Math.max(maxR, 0.15),
       node: (
         <>
-          <h3 style={h3}>ほかの指標との関係</h3>
+          <h3 style={h3}>{compares[0].v.label}との重なりが最も強く出ています</h3>
           <ul style={ul}>
             {compares.map(({ v, res }) => (
               <li key={v.label}>
@@ -245,9 +249,9 @@ export default function RankingCommentary({ slug }: { slug: string }) {
           salience: Math.abs(corr) * 0.9,
           node: (
             <>
-              <h3 style={h3}>人口から見ると意外な自治体</h3>
+              <h3 style={h3}>{o.above[0]?.name ?? ""}は人口規模からの予想を大きく上回っています</h3>
               <p style={p}>
-                {`人口規模だけから予想される値と実際の値を比べると、予想を大きく上回っているのは${line(o.above)}です。反対に、予想を大きく下回っているのは${line(o.below)}でした。人口以外の事情(産業や立地、地理など)が働いている可能性があり、個別に調べる価値があります。`}
+                {`人口規模だけから予想される値と実際の値を比べると、予想を大きく上回っているのは${line(o.above)}です。反対に、予想を大きく下回っているのは${line(o.below)}でした。この差は人口規模では説明できない分で、産業・立地・制度のどれが効いているかは自治体ページと公式資料で確かめる材料になります。`}
               </p>
             </>
           ),
@@ -265,7 +269,7 @@ export default function RankingCommentary({ slug }: { slug: string }) {
   return (
     <section style={wrap} aria-labelledby={`commentary-${slug}`}>
       <h2 id={`commentary-${slug}`} style={{ fontSize: 24, marginTop: 0 }}>
-        データで読む{cfg.metricName}ランキング
+        {cfg.metricName}の分布: 中央値{withUnit(med)}、最大はその{med !== 0 ? `約${(max / med).toFixed(max / med >= 10 ? 0 : 1)}倍` : ""}
       </h2>
 
       <p style={p}>{lead}</p>
@@ -291,7 +295,7 @@ export default function RankingCommentary({ slug }: { slug: string }) {
         <div key={b.key}>{b.node}</div>
       ))}
 
-      <h3 style={h3}>読み方と注意点</h3>
+      <h3 style={h3}>{cfg.metricName}を読むときに外せない条件</h3>
       <ul style={ul}>
         {cfg.reading.map((t) => (
           <li key={t}>{t}</li>
@@ -300,7 +304,7 @@ export default function RankingCommentary({ slug }: { slug: string }) {
 
       {(related.length > 0 || cfg.relatedRankings.length > 0) && (
         <>
-          <h3 style={h3}>あわせて読みたい</h3>
+          <h3 style={h3}>{cfg.metricName}の次に開くページ</h3>
           <ul style={ul}>
             {related.map((a) => (
               <li key={a.slug}>
@@ -424,8 +428,9 @@ function DistributionChart({
         </text>
       </svg>
       <figcaption style={{ fontSize: 13, color: "#6b7280", lineHeight: 1.7 }}>
-        {metricName}の分布(両端1%ずつを除く、{inRange.toLocaleString()}{noun}分)。
-        棒が高いほど、その値の範囲に{noun}が多く集まっています。
+        {metricName}の分布（両端1%ずつを除く{inRange.toLocaleString()}{noun}分
+        {useLog ? "、横軸は対数目盛" : ""}）。最も高い棒の範囲に{maxC.toLocaleString()}{noun}が集まり、
+        中央値は{fmt(med)}です。
       </figcaption>
     </figure>
   );
@@ -445,16 +450,17 @@ const wrap: React.CSSProperties = {
   borderRadius: 16,
   padding: "24px 26px",
 };
-/** 中央値どうしの比較を文章にする(差が2%未満なら「ほぼ同じ水準」) */
-function compare(a: number, base: number): string {
-  if (!(base > 0)) return "大きな差は見られません。";
-  const diff = (a - base) / base;
-  if (Math.abs(diff) < 0.02) return "ほぼ同じ水準です。";
-  return a > base ? "大きくなっています。" : "小さくなっています。";
+/** 中央値どうしの比較を、差の大きさ付きで文章にする */
+function compare(a: number, base: number, fmt?: (v: number) => string): string {
+  if (base === 0) return "全体の中央値が0のため、倍率では比べられません。";
+  const diff = (a - base) / Math.abs(base);
+  if (Math.abs(diff) < 0.02) return "全体の中央値とほぼ同じ水準です。";
+  const amount = fmt ? fmt(Math.abs(a - base)) : Math.abs(a - base).toFixed(2);
+  return `全体の中央値より${amount}${a > base ? "大きく" : "小さく"}、割合では約${Math.abs(diff * 100).toFixed(0)}%の差です。`;
 }
 
-const p: React.CSSProperties = { lineHeight: 1.9, margin: "10px 0" };
-const ul: React.CSSProperties = { lineHeight: 1.9, paddingLeft: 22, margin: "10px 0" };
+const p: React.CSSProperties = { lineHeight: 1.95, color: "#374151", margin: "10px 0" };
+const ul: React.CSSProperties = { lineHeight: 1.95, color: "#374151", paddingLeft: 22, margin: "10px 0" };
 const h3: React.CSSProperties = { fontSize: 18, margin: "24px 0 6px" };
 const link: React.CSSProperties = { color: "#2563eb", textDecoration: "underline" };
 const table: React.CSSProperties = {

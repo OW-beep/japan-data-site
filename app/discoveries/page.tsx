@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { articleEntries } from "@/lib/articles";
+import { articleEntries, NOINDEX_ARTICLE_SLUGS } from "@/lib/articles";
 import { ARTICLE_CROSS } from "@/lib/articleCross";
 import { ARTICLE_SOLUTIONS, type ClusterKey } from "@/lib/articleSolutions";
 import { analyzeCross, fullName } from "@/lib/crossAnalysis";
@@ -25,7 +25,7 @@ const GROUPS: { title: string; clusters: ClusterKey[] }[] = [
 export default function Page() {
   const titleOf = (slug: string) => articleEntries.find((a) => a.slug === slug)?.title ?? slug;
 
-  const featured = Object.entries(ARTICLE_CROSS).filter(([, c]) => c.featured);
+  const featured = Object.entries(ARTICLE_CROSS).filter(([slug, c]) => c.featured && !NOINDEX_ARTICLE_SLUGS.has(slug));
 
   return (
     <main style={wrap}>
@@ -85,6 +85,7 @@ export default function Page() {
       <h2 style={h2}>悩みから探す</h2>
       {GROUPS.map((g) => {
         const items = Object.entries(ARTICLE_CROSS).filter(([slug]) =>
+          !NOINDEX_ARTICLE_SLUGS.has(slug) &&
           g.clusters.includes(ARTICLE_SOLUTIONS[slug]?.cluster as ClusterKey)
         );
         if (items.length === 0) return null;

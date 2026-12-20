@@ -127,7 +127,7 @@ return ( <main style={container}> {tags && <ArticleTags tags={tags} />}
   </div>
 
   <h2>
-    🏆 TOP3
+    {top3[0] ? `${top3[0].name}を筆頭とする上位3つ` : "上位3つ"}
   </h2>
 
   <div style={topGrid}>
@@ -179,6 +179,23 @@ return ( <main style={container}> {tags && <ArticleTags tags={tags} />}
   >
     ランキングを見る →
   </Link>
+
+  <section
+    style={{
+      marginTop: 40,
+      padding: "16px 20px",
+      background: "var(--surface)",
+      border: "1px solid var(--line)",
+      fontSize: 14,
+      lineHeight: 1.9,
+    }}
+  >
+    「{title}」の数字・出典に誤りを見つけた場合や、実際に活用した場合は、
+    <Link prefetch={false} href="/guides/corrections" style={{ color: "var(--indigo)", fontWeight: 700 }}>
+      訂正・活用報告の窓口
+    </Link>
+    からお知らせください。確認できた訂正はこの記事に反映し、履歴に残します。
+  </section>
 
   <LatestArticles currentPath={path} />
 </main>

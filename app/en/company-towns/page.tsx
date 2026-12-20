@@ -1,4 +1,5 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
 
 import { SITE_NAME } from "@/lib/site";
 
@@ -6,6 +7,7 @@ const PATH = "/en/company-towns";
 
 export const metadata = {
   alternates: { canonical: PATH },
+  robots: { index: false, follow: true },
   title: "Where Japan's New Companies Are Born: The Registration Map | Japan Municipal Data",
   description:
     "Shibuya gained a net 4,428 companies in a year — but per resident, the boomtowns are ski villages: Niseko, Hakuba and Nozawa Onsen. National Tax Agency registry data for every municipality, and the 646 towns where companies are disappearing.",
@@ -172,24 +174,7 @@ export default function Page() {
           </Link>
           .
         </p>
-        <p style={{ ...para, marginBottom: 0 }}>
-          More in English:{" "}
-          <Link prefetch={false} href="/en/tokyo-wards" style={link}>
-            Tokyo&apos;s 23 wards, compared
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/daytime-population" style={link}>
-            Daytime population extremes
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/richest-towns" style={link}>
-            Japan&apos;s richest municipalities
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/farming-towns" style={link}>
-            Japan&apos;s farming powerhouses
-          </Link>
-        </p>
+        <RepresentativeLinks current="company-towns" />
       </section>
 
       <p style={{ fontSize: 12, color: "#9ca3af" }}>

@@ -37,9 +37,8 @@ export default function CrossInsight({
   return (
     <section aria-labelledby={`cross-${slug}-${cfg.x}-${cfg.y}`} style={wrap}>
       <h2 id={`cross-${slug}-${cfg.x}-${cfg.y}`} style={h2}>
-        掛け合わせで見る意外な発見
+        {cfg.question}
       </h2>
-      <p style={question}>{cfg.question}</p>
 
       <p style={p}>
         {xm.label}と{ym.label}を、全国{res.n.toLocaleString()}自治体(人口3,000人以上)で重ねました。
@@ -65,7 +64,7 @@ export default function CrossInsight({
 
       {!weak && (res.above.length > 0 || res.below.length > 0) && (
         <div style={{ marginTop: 14 }}>
-          <h3 style={h3}>傾向から大きく外れた自治体</h3>
+          <h3 style={h3}>{res.above[0] ? `${fullName(res.above[0].name)}など、傾向から大きく外れた自治体` : "傾向から大きく外れた自治体"}</h3>
           <p style={p}>
             全体の傾向から予想される{ym.label}と、実際の値の差が大きい自治体です。
           </p>

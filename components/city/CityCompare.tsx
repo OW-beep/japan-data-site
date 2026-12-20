@@ -1,3 +1,5 @@
+import { getMunicipalities2025 } from "@/lib/city2025";
+
 type Props = {
   city: {
     name: string;
@@ -17,7 +19,8 @@ type Props = {
   }[];
 };
 
-const TOTAL_MUNICIPALITIES = 1740;
+// ハードコードすると自治体追加(双葉町)でずれるため、実データから数える
+const TOTAL_MUNICIPALITIES = getMunicipalities2025().length;
 
 function percentileText(rank: number) {
   if (!rank || rank <= 0) return null;
@@ -75,7 +78,8 @@ export default function CityCompare({
               margin: 0,
             }}
           >
-            {city.name}の人口規模は、全国{TOTAL_MUNICIPALITIES}
+            {city.name}の人口規模は、全国
+            {TOTAL_MUNICIPALITIES.toLocaleString()}
             自治体中{popRank}位で、{popPercentileText}
             水準です。
           </p>

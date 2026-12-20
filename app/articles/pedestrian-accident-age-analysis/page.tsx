@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 
 import ArticleLayout from "@/components/ArticleLayout";
 import JsonLd from "@/components/JsonLd";
@@ -25,6 +26,7 @@ function makeTitle(): string {
 export function generateMetadata() {
   return {
     alternates: { canonical: "/articles/pedestrian-accident-age-analysis" },
+  robots: { index: false, follow: true },
     title: makeTitle(),
     description:
       "警察庁の交通事故データ(令和7年)で、歩行者が関わる事故を年齢層別に集計しました。事故に遭った歩行者の人数と、亡くなった歩行者の人数を年齢層ごとに比べ、死亡率の違いをデータで確かめます。",
@@ -100,6 +102,11 @@ export default function Page() {
         .slice(0, 3)
         .map((r, i) => ({ rank: i + 1, name: `${r.label}の歩行者`, value: `死亡率 ${r.rate.toFixed(2)}%` }))}
     >
+      <ArticleDataNote slug="pedestrian-accident-age-analysis" />
+      <div style={box}>
+        <p>年齢層別の死亡率の読み方は、代表記事「歩行者が関わる事故の割合が高い街はどこ？」に統合しました。事故の件数・重大になる割合・年齢別の姿をあわせて読めるよう、最新の読み方は<Link prefetch={false} href="/articles/pedestrian-accident-municipal-analysis" style={link}>代表記事</Link>をご覧ください。このページは統合前の詳細として残しています。</p>
+      </div>
+
       <div style={box}>
         <h2>結論:歩行者の死亡率は、年齢が高いほど大きく上がる</h2>
 
@@ -196,7 +203,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>この記事のデータについて(独自の加工)</h2>
+        <h2>歩行者の事故、年齢で何が違うのデータの作り方と出典</h2>
 
         <ul>
           <li>
@@ -244,7 +251,7 @@ export default function Page() {
       />
 
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>歩行者の事故、年齢で何が違う、結局どう読めばよいか</h2>
 
         <p>
           歩行者の死亡率は、{young.label}の{young.rate.toFixed(2)}%から{oldest.label}の

@@ -9,12 +9,15 @@ import Link from "next/link";
 import { getCapitalElevationRanking } from "../../../lib/capitalElevation";
 
 import RankingCommentary from "@/components/ranking/RankingCommentary";
+import RankingTools from "../RankingTools";
 import RankingEditorial from "@/components/ranking/RankingEditorial";
 export const metadata: Metadata = {
   alternates: { canonical: "/ranking/capital-elevation" },
-  title: "県庁所在地の標高ランキング｜1位は長野市371.5m・47都道府県庁所在地を比較",
+  // v52: 47都道府県のみの標高一覧のためnoindex(follow維持)。表と道具は残す。
+  robots: { index: false, follow: true },
+  title: "県庁所在地の標高一覧【47都道府県・高い順】1位長野市371.5m、最低は長崎市2.1m",
   description:
-    "国土地理院のデータをもとにした、都道府県庁所在地の標高ランキング。1位は長野市の371.5m、最も低いのは長崎市の2.1mです。",
+    "47都道府県庁所在地の標高を高い順に並べた一覧表です。国土地理院のデータをもとに、1位の長野市371.5mから最も低い長崎市2.1mまで全47件を掲載。上位に盆地の都市が並ぶ理由は分析記事で解説しています。",
 };
 
 export default function Page() {
@@ -48,7 +51,7 @@ export default function Page() {
       }}
     >
       <h1 style={{ fontSize: 32, marginBottom: 20 }}>
-        ⛰️ 都道府県庁所在地 標高ランキング
+        ⛰️ 県庁所在地の標高一覧【47都道府県・高い順】
       </h1>
 
       <DataAsOf />
@@ -75,6 +78,8 @@ export default function Page() {
         <p style={{ margin: "0 0 10px" }}>
           県庁所在地の標高は、その土地の気候や地形の「顔」を映します。標高の高さは寒さや雪の多さと、低い立地は水への備えと結びつきやすいものです。移住や旅行で県庁所在地を訪れる際の、気候の目安として眺めると面白いランキングです。
         </p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}県庁所在地の標高は、都市の成り立ちを映します。長野市371.5m、甲府市270.4m、山形市198.6mと上位は内陸の盆地で、城下町や交通の要衝として発展した歴史があります。100m以上は6都市だけ、10m未満が23都市とほぼ半数で、長崎市2.1m、横浜市2.5m、青森市2.6mのように海に面した都市が下位に並びます。平均は41.6mです。標高は市役所付近の代表点の値であり、市域全体の高低差を示すものではありません。山地を抱える市では、住む地区によって標高は大きく変わります。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}暮らしの観点では、標高は気候の目安になります。標高が高いほど気温は下がりやすく、冬の寒さや雪の条件に影響します。標高が低い沿岸部では、水害への備えや地盤の確認が論点になります。旅行や移住で県庁所在地を比べる際は、標高に加えて、実際の気温・降雪量やハザードマップを確認するのが実践的です。出典は国土地理院のデータで、対象は47都道府県庁所在地です。順位は地形の個性を知る入口として使ってください。</p>
       </RankingEditorial>
 
       <AdSense />
@@ -159,6 +164,7 @@ export default function Page() {
 
       <CompareCTA />
 
+      <RankingTools slug="capital-elevation" />
       <RankingCommentary slug="capital-elevation" />
 
     </main>

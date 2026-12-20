@@ -1,4 +1,6 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
+import OverseasContext from "../OverseasContext";
 
 import { SITE_NAME } from "@/lib/site";
 
@@ -98,9 +100,7 @@ export default function Page() {
           city in its own right. Chiyoda — palace, parliament, ministries —
           is the smallest ward by population (66,270) and by density
           (5,719/km²), yet holds the third-highest incomes and, as our{" "}
-          <Link prefetch={false} href="/en/daytime-population" style={link}>
-            daytime population
-          </Link>{" "}
+          daytime population{" "}
           guide shows, multiplies 13.5-fold every working day. Toshima
           (Ikebukuro) is the densest ward at 23,182 people per km² — denser
           than any municipality in Japan.
@@ -113,18 +113,14 @@ export default function Page() {
           The income column is the table&apos;s sharpest edge. Minato
           Ward&apos;s taxpayers average ¥18.10 million — Japan&apos;s #1
           figure (see our{" "}
-          <Link prefetch={false} href="/en/richest-towns" style={link}>
-            richest municipalities
-          </Link>{" "}
+          richest municipalities{" "}
           ranking) — while Adachi&apos;s average ¥3.90 million, the lowest of
           the 23, sits near the national municipal median. Shibuya (¥13.94M)
           and Chiyoda (¥12.91M) complete a wealthy core; the north-eastern
           wards (Adachi, Katsushika ¥3.96M, Edogawa ¥4.19M) form the other
           pole. The same gradient appears in land prices — Minato also tops
           the{" "}
-          <Link prefetch={false} href="/en/most-expensive-land" style={link}>
-            most expensive land
-          </Link>{" "}
+          most expensive land{" "}
           ranking at ¥4.47 million per m².
         </p>
         <p style={{ ...para, marginBottom: 0 }}>
@@ -150,13 +146,9 @@ export default function Page() {
           single data point rarely exists. Anyone comparing Tokyo with other
           world cities using municipal data is really comparing these 23
           governments. Our{" "}
-          <Link prefetch={false} href="/en/biggest-cities" style={link}>
-            biggest cities
-          </Link>{" "}
+          biggest cities{" "}
           and{" "}
-          <Link prefetch={false} href="/en/company-towns" style={link}>
-            company formation
-          </Link>{" "}
+          company formation{" "}
           guides show how different the picture looks once the wards are
           counted properly.
         </p>
@@ -177,29 +169,15 @@ export default function Page() {
           </Link>
           .
         </p>
-        <p style={{ ...para, marginBottom: 0 }}>
-          More in English:{" "}
-          <Link prefetch={false} href="/en/daytime-population" style={link}>
-            Daytime population extremes
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/richest-towns" style={link}>
-            Japan&apos;s richest municipalities
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/most-expensive-land" style={link}>
-            Japan&apos;s most expensive land
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/biggest-cities" style={link}>
-            Japan&apos;s biggest cities in 2025
-          </Link>
-        </p>
+        <RepresentativeLinks current="tokyo-wards" />
       </section>
 
       <p style={{ fontSize: 12, color: "#9ca3af" }}>
         {SITE_NAME} — data on all 1,741 Japanese municipalities, from official statistics.
       </p>
+      <OverseasContext>
+        <p style={{ margin: 0 }}>Tokyo is not one city. Its centre is 23 special wards, each an independent municipality with its own mayor, assembly and budget — closer to 23 neighbouring cities than to boroughs of a single city hall. That is why Tokyo does not appear as one entry in our population rankings, and why income and ageing can differ so sharply between wards a few stations apart.</p>
+      </OverseasContext>
     </main>
   );
 }

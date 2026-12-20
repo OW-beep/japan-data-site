@@ -1,4 +1,5 @@
 import { getMunicipalities2025 } from "@/lib/city2025"; // 人口・年齢は令和7年国勢調査(確定値)
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
 import JsonLd from "@/components/JsonLd";
@@ -7,6 +8,8 @@ import { BOOKS } from "@/lib/amazonBooks";
 import Link from "next/link";
 
 export const metadata = {
+    // 人口ランキングと対象・結論が重複するためnoindex(follow維持)。入口は/ranking/populationへ集約。
+    robots: { index: false, follow: true },
   alternates: { canonical: "/articles/population-top50" },
   title: "人口が多い自治体TOP50",
   description:
@@ -115,6 +118,7 @@ export default function Page() {
         },
       ]}
     >
+      <ArticleDataNote slug="population-top50" />
       <div style={box}>
         <h2>主要データ</h2>
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import DataAsOf from "@/components/DataAsOf";
 import RankingBarChart from "@/components/RankingBarChart";
 import ArticleTags from "@/components/ArticleTags";
@@ -113,6 +114,7 @@ export default function Page() {
 
       <PublishedDate date="2026-03-20" />
       <DataAsOf />
+      <ArticleDataNote slug="birth-rate" />
 
       <JsonLd
         data={{
@@ -363,7 +365,15 @@ export default function Page() {
         </p>
       </div>
 
+      
+
       <div style={box}>
+        <h2>島しょ部が上位、都心区が下位——出生率の分母を考える</h2>
+        <p>出生率（合計特殊出生率）の上位は鹿児島・沖縄の島しょ部が占め、最も低いのは東京都の都心区です。都心区では子育て世代そのものが少なく、単身世帯が多い年齢構成のため、率が低く出ます。逆に島しょ部では、若い世代の転出で分母が小さくなる一方、残った世帯の出生が率を押し上げる面もあります。出生率は「その街で子どもが生まれやすいか」の指標であると同時に、年齢構成と移動の結果でもあります。</p>
+        <p>市区町村別の合計特殊出生率は厚生労働省「人口動態保健所・市区町村別統計」の5年計（2018〜2022年）が原典で、<a href="https://www.e-stat.go.jp/" target="_blank" rel="noopener noreferrer" style={link}>e-Stat</a>で確認できます。5年間の集計のため、直近単年の全国値とは算出方法が異なり、単純比較はできません。小さな自治体では数人の出生で率が大きく動く点も注意が必要です。</p>
+        <p>使い分けの手順は、①出生率で生まれやすさの傾向を見る、②子ども人口割合で「いま子どもがどれだけいるか」を重ねる、③子育て世代の転入で実際に選ばれているかを確認する、④保育・医療の供給は別指標で見る、の順です。出生率の順位から子育てのしやすさを直接決めることはできません。</p>
+      </div>
+<div style={box}>
         <h2>Q&amp;A：出生率ランキングについてよくある質問</h2>
 
         {faq.map((item) => (

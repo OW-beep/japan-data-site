@@ -3,15 +3,17 @@ import type { Metadata } from "next";
 import RankCard from "../../../components/RankCard";
 import MetricBox from "../../../components/MetricBox";
 import { dataSources } from "../../../lib/dataSources";
-import RestaurantSummary from "../../../components/ranking/RestaurantSummary";
 import AdSense from "../../../components/AdSense";
 import DataAsOf from "../../../components/DataAsOf";
 import { getMunicipalities } from "../../../lib/municipalities";
 
 import RankingCommentary from "@/components/ranking/RankingCommentary";
+import RankingTools from "../RankingTools";
 import RankingEditorial from "@/components/ranking/RankingEditorial";
 export const metadata: Metadata = {
   alternates: { canonical: "/ranking/restaurant" },
+  // v52: 生活基盤充実度指数の構成要素のため、検索の入口は合成指数に集約しnoindex(follow維持)。
+  robots: { index: false, follow: true },
   title: "全国自治体 飲食店密度ランキング｜オフィス街と温泉地が上位に",
   description:
     "全国自治体の人口1,000人あたり飲食店数をランキング形式で比較。東京都心のオフィス街と、箱根町・白馬村など観光地・温泉地が上位を占める理由を解説します。",
@@ -75,6 +77,8 @@ export default function RestaurantRankingPage() {
         <p style={{ margin: "0 0 10px" }}>
           このため、この指標は「地元の人が外食に困らないか」よりも「商圏・観光地としての集客力」に近い性格を持ちます。暮らしの利便性を見たい場合は、<a href="/ranking/retail-store" style={{ color: "#2563eb" }}>大型小売店のランキング</a>など、日常の買い物に近い指標とあわせて見るのがおすすめです。
         </p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}飲食店の人口1,000人あたり店舗数の中央値は3.38店で、千代田区45.40店、中央区24.34店と都心が突出し、箱根町19.48店、竹富町18.01店といった観光地が続きます。この指標は「地元の人が外食に困らないか」よりも「商圏・観光地としての集客力」に近い性格を持ちます。昼夜間人口比率の高い地域ほど店舗が集積しやすく、両者を重ねると街の性格が見えてきます。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}暮らしの利便性を見たい場合は、大型小売店や高齢者あたり小売店数など、日常の買い物に近い指標とあわせて確認してください。出典は飲食店数が2021年経済センサス、人口は令和2年国勢調査です。店舗数は事業所の数であり、規模や営業形態は含まれません。観光地では季節によって営業状況が変わる店もあります。順位は集客力の物差しとして読み、実際の外食環境は個別に確かめるのが確実です。</p>
       </RankingEditorial>
 
       <MetricBox
@@ -89,12 +93,6 @@ export default function RestaurantRankingPage() {
       source={dataSources["restaurant"]}
       />
 
-      <RestaurantSummary
-        ranking={ranking.map((c) => ({
-          name: c.name,
-          value: c.restaurantPer1000,
-        }))}
-      />
 
       <AdSense />
 
@@ -111,6 +109,7 @@ export default function RestaurantRankingPage() {
         ))}
       </div>
 
+      <RankingTools slug="restaurant" />
       <RankingCommentary slug="restaurant" />
 
     </main>

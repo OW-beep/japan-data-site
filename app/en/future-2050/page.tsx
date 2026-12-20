@@ -1,4 +1,5 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
 
 import { SITE_NAME } from "@/lib/site";
 
@@ -6,6 +7,7 @@ const PATH = "/en/future-2050";
 
 export const metadata = {
   alternates: { canonical: PATH },
+  robots: { index: false, follow: true },
   title: "Japan in 2050: The Projection Map — Towns That Halve, Wards That Grow | Japan Municipal Data",
   description:
     "Official projections say 338 of Japan's municipalities will lose more than half their population by 2050, while only 77 grow. Nanmoku Village falls to a quarter of its size; Tokyo's Chuo Ward grows 25%. The extremes of the 2050 map, from IPSS data.",
@@ -178,24 +180,7 @@ export default function Page() {
           </Link>
           .
         </p>
-        <p style={{ ...para, marginBottom: 0 }}>
-          More in English:{" "}
-          <Link prefetch={false} href="/en/oldest-towns" style={link}>
-            Japan&apos;s oldest towns
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/shrinking-towns" style={link}>
-            The fastest-shrinking towns in Japan
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/growing-towns" style={link}>
-            Japan is shrinking — but these towns are growing
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/youngest-towns" style={link}>
-            Where Japan&apos;s children are
-          </Link>
-        </p>
+        <RepresentativeLinks current="future-2050" />
       </section>
 
       <p style={{ fontSize: 12, color: "#9ca3af" }}>

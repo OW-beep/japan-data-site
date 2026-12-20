@@ -6,6 +6,7 @@ import AdSense from "../../../components/AdSense";
 import DataAsOf from "../../../components/DataAsOf";
 import RankingEditorial from "../../../components/ranking/RankingEditorial";
 import RankingCommentary from "../../../components/ranking/RankingCommentary";
+import RankingTools from "../RankingTools";
 import RankingInsightFAQ from "../../../components/ranking/RankingInsightFAQ";
 import JsonLd from "../../../components/JsonLd";
 import CompareCTA from "../../../components/CompareCTA";
@@ -114,6 +115,10 @@ export default function LifeExpectancyRankingPage() {
           厚生労働省はベイズ推定で値を安定させて算出しています。
           極端な順位は割り引いて読むのが安全です。
         </p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}平均寿命は、その年に生まれた人が平均して何歳まで生きるかを示す統計上の目安で、実際にその土地で長生きできるかどうかを約束する数字ではありません。川崎市麻生区が男女とも1位（女性89.2歳、男性84.0歳）で、女性の中央値は87.5歳、男性は81.4歳です。上位に神奈川県の住宅地の区が並ぶ背景には、所得水準や医療へのアクセス、生活習慣など複数の要因が重なっていると考えられますが、この統計だけで理由を特定することはできません。順位は「結果の表」であり、原因の説明は別の分析が必要です。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}男女で分布の形が違う点も読みどころです。女性は最も長い自治体と最も短い自治体の差が4.3年ほどであるのに対し、男性は10年を超える開きがあります。男性の下位に大阪市の区が並ぶことは、産業構造や生活環境、単身世帯の多さなどと関連して語られることが多いものの、個人の健康は本人の生活習慣や医療との関わりで大きく変わります。老後の住まい選びでは、平均寿命の順位よりも、かかりつけ医や病院への距離、介護サービスの受け皿、住み慣れた地域とのつながりといった具体的な条件を優先するのが現実的です。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}出典は厚生労働省「令和2年市区町村別生命表」で、対象は政令指定都市の区を含む1,887市区町村です。東日本大震災の避難指示区域などの9町村は対象外で、収録されていません。人口の少ない自治体では死亡数の偶然の変動が大きいため、厚生労働省はベイズ推定で値を安定させています。それでも小規模自治体の順位は割り引いて読むべきで、数十位の差に意味を持たせすぎないことが大切です。また、これは2020年時点の生命表であり、その後の医療や生活環境の変化は反映されていません。都道府県や全国の値は比較のための参考値で、公表値とは算出方法が異なります。</p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial-extra */}平均寿命の地域差は、個人の努力だけで説明できるものではありません。医療へのアクセス、産業構造、所得水準、食生活や喫煙率といった生活習慣の地域差が、長い年月をかけて積み重なった結果です。だからこそ、順位の低い地域に住むこと自体が健康を損なうわけではありませんし、順位の高い地域に住めば長生きが約束されるわけでもありません。健康づくりの観点では、健診の受診やかかりつけ医との関係、日常の運動習慣といった個人の行動がより直接的に効きます。この統計は、地域の健康課題を考えるための材料として使ってください。</p>
       </RankingEditorial>
 
       <MetricBox
@@ -238,7 +243,9 @@ export default function LifeExpectancyRankingPage() {
 
       <CompareCTA />
 
+      <RankingTools slug="life-expectancy" />
       <RankingCommentary slug="life-expectancy" />
+      <RankingTools slug="life-expectancy-male" />
       <RankingCommentary slug="life-expectancy-male" />
     </main>
   );

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -12,6 +13,8 @@ import type { City } from "@/lib/City";
 import CityCompareTable from "@/components/CityCompareTable";
 import FuturePopulationTable from "@/components/FuturePopulationTable";
 export const metadata = {
+    // 政令指定都市の面積・人口記事と対象が重なるためnoindex(follow維持)。
+    robots: { index: false, follow: true },
   alternates: { canonical: "/articles/designated-cities-comparison" },
   // 2026-12-15 CTR改善: GSC6か月で7,820表示・CTR2.19%・7.6位。
   // 上位クエリ「政令指定都市 人口」「政令指定都市 人口 ランキング」に合わせ
@@ -147,6 +150,7 @@ export default function Page() {
         value: `${c.population.toLocaleString()}人`,
       }))}
     >
+      <ArticleDataNote slug="designated-cities-comparison" />
       <div style={box}>
         <h2>政令指定都市の人口ランキング</h2>
 
@@ -354,7 +358,7 @@ export default function Page() {
       />
 
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>政令指定都市 人口ランキング横浜375万・大阪281万・名古屋235万、数字の先にあるもの</h2>
 
         <p>
           政令指定都市{cities.length}市は、合計で全国の市区町村人口の約

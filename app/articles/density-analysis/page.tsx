@@ -1,4 +1,5 @@
 import { getMunicipalities2025 } from "@/lib/city2025"; // 人口・年齢は令和7年国勢調査(確定値)
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
 import PersonalNote from "@/components/PersonalNote";
@@ -82,6 +83,7 @@ export default function Page() {
         },
       ]}
     >
+      <ArticleDataNote slug="density-analysis" />
       <div style={box}>
         <h2>人口密度TOP15</h2>
 
@@ -256,6 +258,20 @@ export default function Page() {
           </Link>
         </p>
       </div>
+      <div style={box}>
+        <h2>豊島区・中野区・荒川区・文京区と山間部の町村、密度と行政コストの関係</h2>
+        <p>人口密度上位15自治体の多くを東京都特別区が占める直接の理由は、面積が小さいことです。狭い面積に鉄道網や商業施設、雇用が高密度で集積し、通勤・通学に便利な立地を求める人々が集中します。1位の自治体と最も密度が低い自治体では桁違いの差があり、同じ市区町村というくくりの中の幅の広さが分かります。下位に並ぶ北海道・奈良県・長野県などの山間部の町村は、面積の大半を森林や山地が占め、可住地そのものが少ないことが背景にあります。</p>
+        <p>人口密度が高いことは「混雑して非効率」とは限りません。国土交通省の立地適正化計画の手引きでは、密度が高い都市ほど住民一人あたりの行政コストが下がるとされています。道路・上下水道・ごみ収集・公共交通は、利用者が密集しているほど一人あたりの整備・維持コストを抑えられるためです。2014年の都市再生特別措置法改正で制度化された立地適正化計画は、人口減少で市街地の密度が下がる「スポンジ化」への危機感を背景に、都市機能を一定区域に誘導する仕組みです。密度の低さも、人が減ったことだけでなく地形の制約を映しています。</p>
+        <ol>
+          <li>人口密度を見たら、面積の小ささによるものか人口の多さによるものかを分ける</li>
+          <li>可住地面積あたりの密度でも見直し、山間部の実態を把握する</li>
+          <li>行政コストの観点では、密度の維持が効率につながる面も考える</li>
+          <li>住む場所選びでは、混雑の実感は現地の時間帯ごとに確認する</li>
+        </ol>
+        <p>人口と面積の原典は総務省統計局の国勢調査と国土地理院の面積調です。立地適正化計画の考え方は国土交通省の資料で確認できます。</p>
+        <p>出典の確認先：<a href="https://www.mlit.go.jp/toshi/city_plan/compactcity_network.html" target="_blank" rel="noopener noreferrer" style={link}>国土交通省 立地適正化計画</a></p>
+      </div>
+
     </ArticleLayout>
   );
 }

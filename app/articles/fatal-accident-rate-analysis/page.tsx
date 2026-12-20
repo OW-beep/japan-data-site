@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 
 import ArticleLayout from "@/components/ArticleLayout";
 import JsonLd from "@/components/JsonLd";
@@ -9,6 +10,7 @@ import { describeCorrelation, median, pearson } from "@/lib/rankingAnalysis";
 
 export const metadata = {
   alternates: { canonical: "/articles/fatal-accident-rate-analysis" },
+  robots: { index: false, follow: true },
   title:
     "交通事故が多い街ほど、死亡事故になりにくい？人身事故のうち死亡事故になる割合を市区町村別に調べた",
   description:
@@ -112,6 +114,11 @@ export default function Page() {
         value: `${r.fatalRate.toFixed(1)}%`,
       }))}
     >
+      <ArticleDataNote slug="fatal-accident-rate-analysis" />
+      <div style={box}>
+        <p>致死率の読み方は、代表記事「交通事故発生件数ランキング分析」に統合しました。事故の件数・重大になる割合・年齢別の姿をあわせて読めるよう、最新の読み方は<Link prefetch={false} href="/articles/traffic-accident-analysis" style={link}>代表記事</Link>をご覧ください。このページは統合前の詳細として残しています。</p>
+      </div>
+
       <div style={box}>
         <h2>結論:事故の「件数」と、事故が「重大になる割合」は別のものです</h2>
 
@@ -226,7 +233,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>この記事のデータについて(独自の加工)</h2>
+        <h2>交通事故が多い街ほど、死亡事故になりにくいで使ったデータと、その前提</h2>
 
         <ul>
           <li>
@@ -275,7 +282,7 @@ export default function Page() {
       />
 
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>交通事故が多い街ほど、死亡事故になりにくいの結論と、次の確認先</h2>
 
         <p>
           人身事故のうち死亡事故になる割合は、全国で約{nationalRate.toFixed(2)}%でした。

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import OperatorMark from "@/components/OperatorMark";
+import ShowcaseArticles from "@/components/ShowcaseArticles";
 import { articleEntries } from "@/lib/articles";
 import { getMunicipalities2025 } from "@/lib/city2025";
 import { COMMENTARY } from "@/lib/rankingCommentary";
@@ -175,6 +176,54 @@ export default function Page() {
         修正した内容は、各ページの更新日とあわせて記録しています。
       </p>
 
+      <h2 style={h2}>代表的な独自分析</h2>
+      <p style={p}>
+        当サイトの中心は、公的統計の転載ではなく、指標を掛け合わせて読み解く分析記事です。
+        代表的な10本を挙げます。計算式・重み・限界は
+        <a href="/methodology" style={link}>データの出典と算出方法</a>
+        にまとめています。
+      </p>
+      <ShowcaseArticles heading="まず読んでほしい10本" />
+
+      <h2 style={h2}>目的別ガイドとデータ公開</h2>
+      <p style={p}>
+        ランキングは候補を絞るための途中の道具です。目的ごとに、
+        使うランキングと比較ツール、数字の読み方と誤解ポイント、
+        候補の絞り込み例、最終確認チェックリストまでをまとめた
+        <a href="/guides" style={link}>
+          目的別ガイド
+        </a>
+        を公開しています(
+        <a href="/guides/child-rearing-migration" style={link}>
+          子育て世帯の移住先
+        </a>
+        ・
+        <a href="/guides/elderly-healthcare" style={link}>
+          老後の医療体制
+        </a>
+        ・
+        <a href="/guides/stable-finance-towns" style={link}>
+          財政が安定した街
+        </a>
+        )。
+      </p>
+      <p style={p}>
+        あわせて、全1,741市区町村の人口・財政・医療と独自スコアを
+        <a href="/data" style={link}>
+          CSVダウンロード
+        </a>
+        で公開し、各指標の定義・計算式・出典・対象年を
+        <a href="/data/indicators" style={link}>
+          指標の定義一覧
+        </a>
+        にまとめています。独自スコアの重みを変えた場合の順位変動
+        (感度分析)も
+        <a href="/methodology" style={link}>
+          データの出典と算出方法
+        </a>
+        で公開しています。
+      </p>
+
       <h2 style={h2}>執筆・監修の方針</h2>
       <ul style={ul}>
         <li>
@@ -211,7 +260,8 @@ export default function Page() {
 
       <h2 id="ads" style={h2}>広告・アフィリエイトについて</h2>
       <p style={p}>
-        当サイトは、Google AdSenseなどの第三者配信の広告を掲載しています。また、記事内で紹介する商品・サービスのリンクには、
+        現在、当サイトに第三者配信の広告(Google AdSenseなど)は掲載されていません。
+        記事内で紹介する商品・サービスのリンクには、
         アフィリエイトプログラム(Amazonアソシエイト、楽天アフィリエイト、A8.netなどのASP)を利用したものが含まれ、
         リンク先での購入・申し込みにより、当サイトが報酬を受け取る場合があります。
         広告・アフィリエイトを含むブロックには「PR」と表示しています。

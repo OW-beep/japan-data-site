@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 
 import ArticleLayout from "@/components/ArticleLayout";
 import AffiliateSlot from "@/components/AffiliateSlot";
@@ -11,7 +12,7 @@ import { getFurusatoNozeiRanking } from "@/lib/furusatoNozei";
 export const metadata = {
   alternates: { canonical: "/articles/furusato-nozei-2026-guide" },
   // 検索結果で切れにくいよう、先頭に「答え」(12月31日・1月10日)を置く。
-  title: "ふるさと納税2026の期限は12月31日まで｜ワンストップ特例は2027年1月10日必着",
+  title: "ふるさと納税はいつまで？2026年分は12月31日まで｜ワンストップ特例は2027年1月10日必着",
   description:
     "2026年分のふるさと納税は12月31日までに決済完了、ワンストップ特例は2027年1月10日(日)必着、確定申告は2027年3月15日ごろまで。使えないケース(寄付先6自治体以上など)、ポイント付与禁止後の選び方、総務省データによる受入額の多い自治体もまとめました。",
 };
@@ -77,6 +78,7 @@ export default function Page() {
         { rank: 3, name: "確定申告", value: "2027年3月15日ごろ" },
       ]}
     >
+      <ArticleDataNote slug="furusato-nozei-2026-guide" />
       <div style={box}>
         <h2>結論:2026年分は12月31日までに「決済完了」</h2>
 
@@ -245,7 +247,15 @@ export default function Page() {
         </p>
       </div>
 
+      
+
       <div style={box}>
+        <h2>期限を守るための逆算手順——12月31日から遡る</h2>
+        <p>2026年分のふるさと納税は12月31日までに決済完了、ワンストップ特例は2027年1月10日必着です。失敗の多くは、寄付先選びに時間をかけすぎて決済が年を越える、ワンストップ特例の条件（寄付先5自治体以内・確定申告不要）を満たさないのに申請したつもりになる、といった手順の読み違いから生まれます。返礼品の魅力と手続きの正しさは別の話で、期限の管理が先です。</p>
+        <p>制度の一次情報は総務省の<a href="https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/archive/" target="_blank" rel="noopener noreferrer" style={link}>ふるさと納税に関する資料</a>で確認できます。ポイント付与の禁止など制度見直しの内容も、ポータルサイトの説明ではなく総務省の告示・資料で確かめるのが確実です。控除上限額は年収や家族構成で変わるため、シミュレーターの目安を自分の条件で計算し直す必要があります。</p>
+        <p>逆算の手順は、①控除上限額の目安を先に計算する、②寄付先の自治体数が5以内か、確定申告の予定があるかで申請方法を決める、③12月31日までに決済が完了する日程で申し込む、④ワンストップ特例なら1月10日必着で申請書を送る（オンライン申請の可否は自治体ごとに確認）、の順です。受入額の多い自治体のデータは寄付先選びの参考にはなりますが、控除の可否を決めるものではありません。</p>
+      </div>
+<div style={box}>
         <h2>Q&amp;A：ふるさと納税の期限についてよくある質問</h2>
 
         {faq.map((item) => (
@@ -270,7 +280,7 @@ export default function Page() {
       />
 
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>ふるさと納税2026の期限は12月31日まで、結局どう読めばよいか</h2>
 
         <p>
           2026年分のふるさと納税は、12月31日までの決済完了が期限です。

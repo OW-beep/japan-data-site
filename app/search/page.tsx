@@ -2,6 +2,7 @@ import SearchBox from "@/components/SearchBox";
 
 export const metadata = {
   alternates: { canonical: "/search" },
+  robots: { index: false, follow: true },
   title: "自治体検索",
   description: "全国1741自治体を検索できます。",
 };

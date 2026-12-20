@@ -4,13 +4,14 @@ import RankCard from "../../../components/RankCard";
 import MetricBox from "../../../components/MetricBox";
 import { dataSources } from "../../../lib/dataSources";
 
-import AreaSummary from "../../../components/ranking/AreaSummary";
 import AdSense from "../../../components/AdSense";
 import DataAsOf from "../../../components/DataAsOf";
 
 import { getMunicipalities } from "../../../lib/municipalities";
 
 import RankingCommentary from "@/components/ranking/RankingCommentary";
+import RankingTools from "../RankingTools";
+import { DensityClusterNav } from "../ClusterNav";
 import RankingEditorial from "../../../components/ranking/RankingEditorial";
 import Link from "next/link";
 export const metadata: Metadata = {
@@ -77,12 +78,6 @@ export default function Page() {
       source={dataSources["area"]}
       />
 
-      <AreaSummary
-        ranking={ranking.map((c) => ({
-          name: c.name,
-          value: c.area ?? 0,
-        }))}
-      />
 
       <AdSense />
 
@@ -103,6 +98,13 @@ export default function Page() {
           </Link>
           とあわせてご覧ください。
         </p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}面積の順位は、地理の順位であると同時に、自治体再編の歴史の順位でもあります。高山市2,177.61km²、浜松市、日光市といった上位の多くは、平成の大合併で周辺町村を編入した市です。合併前の旧市町村の中心部が複数残るため、同じ市の中でも生活圏が分かれていることが少なくありません。面積が広い市への移住を考える場合は、市全体の情報だけでなく、住む地区がどの旧町村に当たるのか、中心部までどれくらいかかるのかを個別に確かめる必要があります。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}広さの意味は、土地利用の中身で大きく変わります。山林が大半を占める自治体では、人が住める可住地は谷筋や平野部に限られ、実質的な暮らしの広さは面積ほど大きくありません。逆に、面積が小さくても平坦な土地が広がる自治体では、農地や住宅地として使える土地の割合が高くなります。舟橋村3.47km²のような小さな村は、行政区域がコンパクトで住民と役場の距離が近い一方、公共施設や商業施設は近隣市に頼る形が前提になります。面積は人口密度や可住地人口密度と組み合わせて初めて、暮らしの条件として読める数字です。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}出典は国土地理院「全国都道府県市区町村別面積調」（令和8年）で、対象は全国1,741市区町村です。面積には湖沼の水面なども含まれるため、大きな湖を抱える自治体は陸地の広さ以上に数値が大きくなります。また、埋め立てや境界の確定によって面積は少しずつ変わるため、公表年によって値が異なることがあります。災害対応やインフラ維持の観点では、面積の広さは管理すべき道路・河川・山林の多さと結びつきます。自治体の財政や行政サービスを考えるとき、面積は「守るべき土地の広さ」という文脈でも読める指標です。</p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial-extra */}面積の広い自治体では、同じ市内でも気候や生活圏が大きく異なることがあります。標高差のある地域では、中心部と山間部で雪の量や気温が違い、通学や通院の条件も変わります。逆に面積の小さい自治体では、行政サービスは近隣市との広域連携でまかなわれることが多く、住む自治体と生活圏の中心が一致しない場合があります。移住や住宅購入では、自治体名だけでなく、実際に住む地区の位置関係を地図で確かめることが欠かせません。面積は、その確認が必要かどうかを教えてくれる最初の手がかりです。</p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial-extra2 */}なお、面積の小さい自治体の顔ぶれもこのページで確認できます。広い自治体と狭い自治体の両端を見比べると、合併の歴史と地理的条件の両方が、現在の自治体の形を作ってきたことが分かります。</p>
+              <p style={{ margin: "0 0 10px" }}>{/* v52-deepening */}例外的な組み合わせにも目を向けてください。足寄町は1,408.0平方キロメートルで人口6,563人、遠軽町は1,332.5平方キロメートルで人口19,241人と、広さに対して人口が少ない自治体です。反対に浜松市は1,558.1平方キロメートルに人口約79万人が暮らします。同じ上位でも、行政区域の広さと暮らしの密度はまったく異なる姿をしています。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v52-deepening */}判断の順序は、面積で自治体の形をつかみ、人口密度と可住地人口密度で人が住む範囲の混み具合を確かめ、最後に中心部までの距離や旧町村ごとの生活圏を確認することです。上位50自治体のうち14を北海道が占めるように、広さの順位は地理と合併の歴史を映すものであり、土地の余裕や住みやすさの順位ではありません。</p>
       </RankingEditorial>
 
       <div style={{ marginTop: 20 }}>
@@ -118,6 +120,8 @@ export default function Page() {
         ))}
       </div>
 
+      <DensityClusterNav current="/ranking/area" />
+      <RankingTools slug="area" />
       <RankingCommentary slug="area" />
 
     </main>

@@ -21,7 +21,7 @@ function pctLabel(rank: number, of: number, fromTop = true): string {
   // 高い側の順位はそのまま「上位○%以内」、低い側の順位は下からの位置に
   // 換算して「下位○%以内」にする。計算方法(切り上げ・最小1%)と表記は
   // CityNarrative の pctOf と完全にそろえ、同一ページで食い違わないようにする。
-  // 例: 1,737位/1,740団体は「低い側の上位100%」ではなく「下位1%以内」。
+  // 例: 1,738位/1,741団体は「低い側の上位100%」ではなく「下位1%以内」。
   if (!fromTop) {
     const pct = Math.max(1, Math.ceil(((of - rank + 1) / of) * 100));
     return `下位${pct}%以内`;

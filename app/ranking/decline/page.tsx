@@ -5,11 +5,11 @@ import RankCard from "../../../components/RankCard";
 import MetricBox from "../../../components/MetricBox";
 import AdSense from "../../../components/AdSense";
 import DataAsOf from "../../../components/DataAsOf";
-import DeclineSummary from "../../../components/ranking/DeclineSummary";
 import { dataSources } from "../../../lib/dataSources";
 import { getMunicipalities } from "../../../lib/municipalities";
 
 import RankingCommentary from "@/components/ranking/RankingCommentary";
+import RankingTools from "../RankingTools";
 import RankingEditorial from "../../../components/ranking/RankingEditorial";
 import RankingInsightFAQ from "../../../components/ranking/RankingInsightFAQ";
 export const metadata: Metadata = {
@@ -99,6 +99,11 @@ export default function Page() {
           </a>
           も参考にしてください。
         </p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}社会増減率は、転入と転出の差を人口で割った値です。転入超過は402自治体（全体の23%）にとどまり、中央値は−0.38%と、典型的な自治体は緩やかな転出超過です。人口10万人以上に限ると46.6%が転入超過になり、規模の大きい都市ほど人の移動でプラスになりやすい構造が見えます。上位は中央区+4.43%のような都心部と、都城市+1.26%のような地方の拠点都市が中心です。1位の大熊町+6.73%は帰還の動き、下位には避難指示の影響や能登半島地震の被災地である珠洲市が並び、両端には特殊事情が含まれます。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}移住先選びでは、社会増減は「選ばれているかどうか」の手がかりになりますが、出生と死亡による自然増減と合わせた総人口の動きとは別です。転入超過でも自然減が大きければ人口は減ります。自然増減率のページとあわせて見ることで、人口変動の全体像がつかめます。出典は総務省「住民基本台帳人口移動報告」2023年で、対象は全国1,741市区町村です。単年の動きは開発や施設開設で振れるため、複数年の傾向として読むのが適切です。率の大きさだけで人気の有無と判断しないことが前提になります。</p>
+              <p style={{ margin: "0 0 10px" }}>{/* v52-deepening */}率を実数に換算する手順も有効です。東京都中央区のプラス4.43%は人口約17万人に対しておよそ7,500人の転入超過に当たりますが、人口数千人の町村で同じ率でも数百人規模の動きです。候補地を比べる際は、率で勢いを見て、実数で規模感を確かめ、最後に自然増減と合計した総人口の向きを確認してください。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v52-deepening */}上位50自治体には東京都10、長野県8が含まれ、都心回帰と地方への移住の受け皿が混在しています。島本町プラス2.06%や西原村プラス2.12%のように大都市近郊で伸びる町もあり、上位の共通構造は一つの物語ではありません。転入超過の402自治体だけを見て「選ばれる街」と決めず、住宅供給や雇用といった背景を個別に調べることが欠かせません。</p>
+              <p style={{ margin: "0 0 10px" }}>{/* v52-deepening */}候補地を比べる際は、転入超過が住宅開発による一時的な動きか、雇用の集積による継続的な動きかを見分けることが大切です。新築マンションの供給が集中した年は率が跳ね上がりますが、翌年以降は落ち着く場合があります。複数年の傾向と年齢構成の変化をあわせて確認すると、選ばれ続けている街かどうかを判断できます。</p>
       </RankingEditorial>
 
       <MetricBox
@@ -203,7 +208,6 @@ export default function Page() {
         {ranking.length.toLocaleString()})
       </p>
 
-      <DeclineSummary top50={top50} bottom50={bottom50} average={average} />
 
       <RankingInsightFAQ
         metricName="社会増減率"
@@ -221,6 +225,7 @@ export default function Page() {
         </Link>
       </div>
 
+      <RankingTools slug="decline" />
       <RankingCommentary slug="decline" />
 
     </main>

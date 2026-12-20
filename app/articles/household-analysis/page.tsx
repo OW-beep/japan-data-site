@@ -1,4 +1,5 @@
 import { getMunicipalities } from "@/lib/municipalities";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
 import PersonalNote from "@/components/PersonalNote";
@@ -110,6 +111,7 @@ export default function Page() {
         },
       ]}
     >
+      <ArticleDataNote slug="household-analysis" />
       <div style={box}>
         <h2>単独世帯割合TOP15</h2>
 
@@ -231,7 +233,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>掛け合わせ分析：単独世帯×空き家で見える4つのタイプ</h2>
+        <h2>単独世帯と空き家で見える4つのタイプ</h2>
         <p>
           単独世帯割合を空き家率と掛け合わせると、関係は
           意外なほど弱いものでした（{crossVacant?.n.toLocaleString()}
@@ -285,8 +287,22 @@ export default function Page() {
         </p>
       </div>
 
-      <div style={box}>
-        <h2>まとめ</h2>
+            <div style={box}>
+        <h2>単独世帯割合96%の町と新宿区・渋谷区、平均世帯人員が多い農村部の対比</h2>
+        <p>単独世帯割合の全国1位は人口の96%が一人暮らしという極端な水準で、東日本大震災からの復興途上にある自治体です。帰還した住民の多くが復興関連の単身赴任者・作業員であることが背景にあり、上位には福島県の被災自治体が複数入ります。社会増減率で転入超過1位だった町がここでも1位になっているのは偶然ではなく、同じ復興の人の動きが二つの統計に表れています。</p>
+        <p>一方で新宿区・渋谷区・豊島区・中野区など東京都特別区の単独世帯は、進学・就職で上京した若年単身者や、子どもを持たない共働き世帯の集積によるものです。同じ「単独世帯割合が高い」でも、被災地域と都心では中身がまったく異なります。反対に平均世帯人員が多い自治体は秋田県・山形県・長野県・群馬県など東北・甲信越の農村部に集中し、三世代同居や農業を営む大家族世帯が残っていることが背景にあります。都市部では若年層の流入、農村部では若年層の流出と高齢世帯の残留という、異なる仕組みで世帯構成が変化しています。</p>
+        <ol>
+          <li>単独世帯割合が高い自治体では、被災地型か都心型か高齢化型かを立地と年齢構成で分ける</li>
+          <li>世帯数そのものが少ない自治体では、割合の振れを割り引いて読む</li>
+          <li>平均世帯人員とあわせて、家族構成の全体像を把握する</li>
+          <li>空き家率と重ねて、世帯の変化が住まいにどう表れているかを見る</li>
+        </ol>
+        <p>世帯構成の原典は総務省統計局の国勢調査です。単独世帯割合は世帯数に対する割合であり、人口に対する割合ではない点に注意してください。</p>
+        <p>出典の確認先：<a href="https://www.stat.go.jp/data/kokusei/index.html" target="_blank" rel="noopener noreferrer" style={link}>総務省統計局「国勢調査」</a></p>
+      </div>
+
+<div style={box}>
+        <h2>単独世帯割合、数字の先にあるもの</h2>
 
         <p>
           単独世帯割合ランキングは、一見同じ「一人暮らしが

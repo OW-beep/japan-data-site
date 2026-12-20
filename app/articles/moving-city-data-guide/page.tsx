@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 
 import ArticleLayout from "@/components/ArticleLayout";
 import RakutenGifts from "@/components/RakutenGifts";
@@ -69,6 +70,7 @@ export default function Page() {
         value: `社会増減率 +${c.socialRate.toFixed(2)}%`,
       }))}
     >
+      <ArticleDataNote slug="moving-city-data-guide" />
       <div style={box}>
         <h2>結論:「選ばれている街」かどうかは、人の動きで分かる</h2>
         <p>
@@ -241,8 +243,16 @@ export default function Page() {
         hits={5}
       />
 
+      
+
       <div style={box}>
-        <h2>Q&amp;A</h2>
+        <h2>5指標が食い違う街を、どう読むか</h2>
+        <p>移住先の5指標（社会増減率・人口の将来・財政力指数・空き家率・昼夜間人口比率）は、きれいにそろう街ばかりではありません。たとえば社会増減がプラスでも空き家率が低ければ、選ばれている反面、住まい探しの競争が激しい可能性があります。逆に空き家率が高くても、それが別荘や賃貸用の空き家なら、実際に住める家が多いとは限りません。財政力が強くても発電所や工場の税源によるものなら、住民サービスの手厚さと直結しない場合があります。指標の食い違いは、街の個性が表れる場所として読むのがこの記事の使い方です。</p>
+        <p>各指標の出典と対象年は記事冒頭のデータ表示にまとめていますが、原典の確認は<a href="https://www.e-stat.go.jp/" target="_blank" rel="noopener noreferrer" style={link}>e-Stat</a>からたどれます。特に社会増減は転入・転出だけの動きで、出生・死亡による自然増減を含みません。「人が増えている街」と「転入が転出を上回る街」は同じ意味ではない点が、読み違いの起きやすいところです。</p>
+        <p>候補を3つに絞る手順は、①譲れない条件（仕事・学校・医療）を先に固定する、②5指標で候補を落とすのではなく、弱い指標に理由があるかを見る、③弱みの理由が自分の暮らしに当たるかを確認する、④現地で住まいと移動の実物を見る、の順です。5指標すべてが高い街を探すより、弱みを受け入れられる街を選ぶ方が、移住後の満足度につながりやすくなります。</p>
+      </div>
+<div style={box}>
+        <h2>移住先の選び方についてよくある質問</h2>
         {faq.map((f) => (
           <p key={f.q}>
             <strong>Q. {f.q}</strong>

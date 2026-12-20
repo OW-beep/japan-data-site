@@ -1,4 +1,5 @@
 import { getMunicipalities } from "@/lib/municipalities";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getAgeRows } from "@/lib/ageRates";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -7,6 +8,8 @@ import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
 
 export const metadata = {
+    // 高齢化率ランキングと対象・結論が重複するためnoindex(follow維持)。入口は/ranking/agingへ集約。
+    robots: { index: false, follow: true },
   alternates: { canonical: "/articles/aging-top50" },
   title: "高齢化率が高い自治体TOP50【2025年国勢調査】",
   description:
@@ -102,6 +105,7 @@ export default function Page() {
         },
       ]}
     >
+      <ArticleDataNote slug="aging-top50" />
       <div style={box}>
         <h2>高齢化率TOP15</h2>
 
@@ -285,7 +289,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>高齢化率の結論と、次の確認先</h2>
 
         <p>
           高齢化率ランキングの上位には、奈良県・群馬県・

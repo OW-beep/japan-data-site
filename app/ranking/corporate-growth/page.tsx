@@ -9,9 +9,12 @@ import Link from "next/link";
 import { getCorporateGrowthRanking } from "../../../lib/corporateRegistration";
 
 import RankingCommentary from "@/components/ranking/RankingCommentary";
+import RankingTools from "../RankingTools";
 import RankingEditorial from "@/components/ranking/RankingEditorial";
 export const metadata: Metadata = {
   alternates: { canonical: "/ranking/corporate-growth" },
+  // v52: 不動産価格と上位100中56重複する大都市集中の代理指標のためnoindex(follow維持)。
+  robots: { index: false, follow: true },
   title: "新設法人 純増数ランキング｜市区町村別(直近12か月)",
   description:
     "国税庁「法人番号公表サイト」のデータをもとにした、市区町村別の新設法人純増数(新設-閉鎖)ランキング。直近12か月分の企業の勢いを比較できます。",
@@ -83,6 +86,8 @@ export default function Page() {
         <p style={{ margin: "0 0 10px" }}>
           純増数は人口規模の影響を強く受けるため、大都市が上位になるのは自然な姿です。注目したいのは、規模の割に純増が多い自治体と、純減が続く自治体です。企業の出入りは、働く場の増減やまちの活気と結びつく先行指標として読めます。
         </p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}新設法人の純増数は、直近12か月の新設から閉鎖を引いた値です。渋谷区4,428件、中央区2,810件、千代田区2,245件、港区2,117件と東京の都心が上位を占める一方、対象1,839自治体のうち681（約37%）は純減で、中央値はわずか2件です。企業の出入りは一部の都市に集中しており、純増数は人口・経済規模の影響を強く受けます。大都市が上位になるのは自然な姿であり、注目すべきは規模の割に純増が多い自治体や、純減が続く自治体です。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}起業や移住で働く場を探す読者には、純増数に加えて、どんな業種の法人が増えているかを確認することをおすすめします。法人番号の公表データは登記上の所在地に基づくため、実際の事業所の立地とはずれる場合があります。また、純増は景気や制度変更で年ごとに振れます。出典は国税庁「法人番号公表サイト」のデータで、政令指定都市の区も含めた自治体単位の集計です。単年の順位よりも、複数年の傾向として読むのが適切です。</p>
       </RankingEditorial>
 
       <AdSense />
@@ -169,6 +174,7 @@ export default function Page() {
 
       <CompareCTA />
 
+      <RankingTools slug="corporate-growth" />
       <RankingCommentary slug="corporate-growth" />
 
     </main>

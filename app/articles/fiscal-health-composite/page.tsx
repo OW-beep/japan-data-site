@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -6,7 +7,6 @@ import PersonalNote from "@/components/PersonalNote";
 import BookRecommendation from "@/components/BookRecommendation";
 import { BOOKS } from "@/lib/amazonBooks";
 import JsonLd from "@/components/JsonLd";
-import RakutenGifts from "@/components/RakutenGifts";
 
 export const metadata = {
   alternates: { canonical: "/articles/fiscal-health-composite" },
@@ -68,7 +68,7 @@ export default function Page() {
   const faq = [
     {
       q: "財政健全度スコアとは何ですか？",
-      a: "財政力指数・経常収支比率・自主財源比率(地方税収入割合)・実質公債費比率という、性質の異なる4つの財政指標をそれぞれZスコア化し、合算した本サイト独自の指標です。単一の指標だけでは見えない、自治体の財政の「総合力」を横断的に比較することを目的としています。",
+      a: "財政力指数・経常収支比率・自主財源比率(地方税収入割合)・実質公債費比率という、性質の異なる4つの財政指標をそれぞれZスコア化し、合算した本サイト独自の指標です。単一の指標だけでは見えない、自治体の財政4指標の現状を横断的に比較することを目的としています。",
     },
     {
       q: "財政健全度スコアが最も高い自治体はどこですか？",
@@ -100,6 +100,7 @@ export default function Page() {
         { rank: 3, name: top10[2].name, value: top10[2].score.toFixed(1) },
       ]}
     >
+      <ArticleDataNote slug="fiscal-health-composite" />
       <div style={box}>
         <p style={lead}>
           本サイトではこれまで、財政力指数・経常収支比率・
@@ -248,12 +249,6 @@ export default function Page() {
         ))}
       </div>
 
-      {/* 自治体の財政に関心を持った人向けに、ふるさと納税の返礼品への導線を置く(APIキー未設定なら非表示) */}
-      <RakutenGifts
-        keyword="ふるさと納税 返礼品"
-        heading="楽天市場でふるさと納税の返礼品を見る"
-        hits={5}
-      />
 
       <JsonLd
         data={{
@@ -272,8 +267,22 @@ export default function Page() {
 
       <BookRecommendation books={[BOOKS.jichitaiZaisei]} />
 
-      <div style={box}>
-        <h2>まとめ</h2>
+            <div style={box}>
+        <h2>飛島村・刈羽村・広野町と豊田市・武蔵野市、夕張市との隔絶した差</h2>
+        <p>財政健全度スコア1位の愛知県飛島村は名古屋港に面した臨海工業地帯を抱え、人口規模に対して非常に大きな税収基盤を持っています。2位の新潟県刈羽村、4位の福島県広野町のように原子力発電所関連の施設を抱える自治体も上位に入る一方、5位の愛知県豊田市、7位の東京都武蔵野市のように都市部の富裕な自治体も並びます。「財政的に豊かな自治体」には、特定の大規模施設に依存する小規模自治体と、都市部の豊かな税収基盤を持つ自治体という二つの型があります。</p>
+        <p>最下位の北海道夕張市は、2番目に低い自治体との差が上位の自治体同士の差よりさらに大きく、他のどの自治体とも隔絶した位置にあります。2007年の財政破綻以降の巨額の負債返済が、4指標を統合したスコアにもはっきり表れています。大都市の中では豊田市が突出し、京都市・旭川市・北九州市・長崎市・高知市など歴史の古い地方中核都市が下位に入ります。4指標をZスコアで均等に統合する方法自体が一つの見方であり、どの指標を重視するかで順位は変わる点がこのスコアの限界です。</p>
+        <ol>
+          <li>スコアの順位ではなく、4指標それぞれの強弱の組み合わせを確認する</li>
+          <li>上位の自治体では、特定施設への依存型か都市型の税収基盤かを分ける</li>
+          <li>下位の大都市では、人口減少や産業転換の局面を確認する</li>
+          <li>決算カードで経年の変化を見て、一時的な値かどうかを判定する</li>
+        </ol>
+        <p>財政4指標の原典は総務省の地方財政状況調査です。スコアは当サイトの独自合成であり、統合方法の前提を理解して読む必要があります。</p>
+        <p>出典の確認先：<a href="https://www.soumu.go.jp/iken/zaisei.html" target="_blank" rel="noopener noreferrer" style={link}>総務省「地方財政状況調査」関連資料</a></p>
+      </div>
+
+<div style={box}>
+        <h2>財政健全度を暮らしの判断に使うなら</h2>
 
         <p>
           4つの財政指標を統合した独自スコアからは、単一

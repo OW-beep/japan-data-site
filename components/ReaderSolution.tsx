@@ -14,11 +14,11 @@ export default function ReaderSolution({ slug }: { slug: string }) {
   return (
     <section aria-labelledby={`solution-${slug}`} style={wrap}>
       <h2 id={`solution-${slug}`} style={h2}>
-        結論:この結果を、あなたの困りごとにどう使うか
+        {sol.problem}——この記事の数字の使い方
       </h2>
 
       <p style={problem}>
-        <strong>こんなときに</strong>:{sol.problem}
+        <strong>使う場面</strong>:{sol.problem}
       </p>
 
       <ol style={ol}>
@@ -40,7 +40,6 @@ export default function ReaderSolution({ slug }: { slug: string }) {
         ))}
       </ol>
 
-      <h3 style={h3}>自分の場合の確認チェック</h3>
       <ul style={checks}>
         {sol.checks.map((c) => (
           <li key={c} style={checkItem}>
@@ -52,9 +51,6 @@ export default function ReaderSolution({ slug }: { slug: string }) {
         ))}
       </ul>
 
-      <p style={note}>
-        {"ここに書いた手順は、一般的な目安です。制度や条件は変わることがあるので、最新の情報は、各自治体・公的機関の公式サイトで確認してください。"}
-      </p>
     </section>
   );
 }
@@ -125,4 +121,3 @@ const h3: React.CSSProperties = { fontSize: 18, fontWeight: 700, margin: "24px 0
 const checks: React.CSSProperties = { listStyle: "none", margin: 0, padding: 0 };
 const checkItem: React.CSSProperties = { display: "flex", gap: 10, lineHeight: 1.9, color: "#374151", marginBottom: 6 };
 const box: React.CSSProperties = { color: "#0369a1", flexShrink: 0 };
-const note: React.CSSProperties = { margin: "18px 0 0", fontSize: 13, color: "#6b7280", lineHeight: 1.8 };

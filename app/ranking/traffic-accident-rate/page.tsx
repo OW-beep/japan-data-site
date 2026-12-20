@@ -7,17 +7,18 @@ import RankingInsightFAQ from "../../../components/ranking/RankingInsightFAQ";
 import {
   getPrefectureStats,
   hasPrefectureStatsData,
-  hasPrefectureStatsData as checkReady,
 } from "../../../lib/prefectureStats";
 
 import RankingCommentary from "@/components/ranking/RankingCommentary";
+import RankingTools from "../RankingTools";
 import RankingEditorial from "../../../components/ranking/RankingEditorial";
 export const metadata: Metadata = {
   alternates: { canonical: "/ranking/traffic-accident-rate" },
   title: "都道府県別 交通事故発生件数ランキング｜人口10万人あたり",
   description:
     "総務省「社会・人口統計体系」をもとにした、人口10万人あたりの交通事故発生件数の都道府県別ランキングです。",
-  robots: checkReady() ? undefined : { index: false, follow: true },
+  // v52: 47都道府県のみで、事故の入口は市区町村別ランキングに集約しnoindex(follow維持)。
+  robots: { index: false, follow: true },
 };
 
 export default function TrafficAccidentRankingPage() {
@@ -98,7 +99,9 @@ export default function TrafficAccidentRankingPage() {
               事故リスクを知りたいなら、運転者数あたり・走行距離あたりの
               統計とあわせて見る必要があります。
             </p>
-          </RankingEditorial>
+                  <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}人口10万人あたり事故件数は静岡県494.5件が最も多く、島根県107.8件の約4.6倍です。中央値は195.5件です。ただしこの数字は「その県で起きた事故」を「住民の数」で割ったもので、通過交通が多い県は住民の実感より高く出ます。静岡は東名・新東名・国道1号が横断する「通過の県」で、上位の群馬県479.3件も車への依存度が高い県です。下位は島根・秋田・鳥取・岩手・新潟と、交通量そのものが少ない県が並びます。運転の荒さというより、車の量と流れを映した順位です。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}住民1人あたりの事故リスクを知りたい場合は、運転者数あたり・走行距離あたりの統計とあわせて見る必要があります。出典は総務省「社会・人口統計体系」で、対象は47都道府県です。市区町村単位の姿は市区町村別交通事故ランキングで確認できます。県全体の率よりも、住む地区の道路環境や通学路の状況が、日常の安全判断には直接効きます。順位は交通量の構造を知る入口として使ってください。</p>
+      </RankingEditorial>
 
           <RankingInsightFAQ
             metricName="交通事故発生件数(人口10万人あたり)"
@@ -142,7 +145,12 @@ export default function TrafficAccidentRankingPage() {
         </Link>
       </p>
 
-      {ready && ranking.length > 0 && <RankingCommentary slug="traffic-accident-rate" />}
+      {ready && ranking.length > 0 && (
+        <>
+          <RankingTools slug="traffic-accident-rate" />
+          <RankingCommentary slug="traffic-accident-rate" />
+        </>
+      )}
 
     </main>
   );

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
 
 import { SITE_NAME } from "@/lib/site";
 
@@ -6,9 +7,12 @@ const PATH = "/en/emptiest-places";
 
 export const metadata = {
   alternates: { canonical: PATH },
+  // v50: English pages are narrowed to 10 flagship guides for indexing
+  // (density trivia overlapping shrinking-towns); this page stays reachable from /en with follow.
+  robots: { index: false, follow: true },
   title: "Japan's Emptiest Places: Villages With One Person per Square Kilometre | Japan Municipal Data",
   description:
-    "Hinoemata Village has 504 people spread over 390 km² — 1.3 people per km², against 23,182 in Tokyo's Toshima Ward. The least densely populated municipalities in Japan, why they are so empty, and what fills the space instead.",
+    "Hinoemata Village has 504 people spread over 390 km² — 1.3 people per km², against 23,182 in Tokyo's Toshima Ward. The least densely populated municipalities in Japan — ranked across 1,740 municipalities in the 2020 census (Futaba Town excluded: its recorded population was zero) — why they are so empty, and what fills the space instead.",
   openGraph: {
     title: "Japan's Emptiest Places",
     description:
@@ -134,32 +138,13 @@ export default function Page() {
       <section style={card}>
         <h2 style={h2}>Method and sources</h2>
         <p style={para}>
-          Density is census population divided by municipal area (2020
-          national census and official area figures), for all 1,740
-          municipalities. The full dataset, in Japanese, is behind the{" "}
+          Density is census population divided by municipal area (2020 national census and official area figures), for 1,740 of Japan&apos;s 1,741 municipalities. Futaba Town in Fukushima is excluded: its 2020 census population was recorded as zero, so a density figure would be meaningless. The full dataset, in Japanese, is behind the{" "}
           <Link prefetch={false} href="/ranking/density" style={link}>
             population-density ranking
           </Link>
           .
         </p>
-        <p style={{ ...para, marginBottom: 0 }}>
-          More in English:{" "}
-          <Link prefetch={false} href="/en/highest-towns" style={link}>
-            Japan&apos;s highest towns
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/shrinking-towns" style={link}>
-            The fastest-shrinking towns in Japan
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/safest-towns" style={link}>
-            Where is Japan safest?
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/island-villages" style={link}>
-            Life on Japan&apos;s island villages
-          </Link>
-        </p>
+        <RepresentativeLinks current="emptiest-places" />
       </section>
 
       <p style={{ fontSize: 12, color: "#9ca3af" }}>

@@ -1,7 +1,7 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
-import RakutenGifts from "@/components/RakutenGifts";
 import RankingBarChart from "@/components/RankingBarChart";
 import PersonalNote from "@/components/PersonalNote";
 
@@ -61,6 +61,7 @@ export default function Page() {
         { rank: 3, name: top12[2].name, value: `${top12[2].ordinaryBalanceRatio?.toFixed(1)}%` },
       ]}
     >
+      <ArticleDataNote slug="balance-ratio-analysis" />
       <div style={box}>
         <p style={lead}>
           経常収支比率は、人件費や扶助費など毎年必ずかかる
@@ -214,8 +215,22 @@ export default function Page() {
         </p>
       </div>
 
-      <div style={box}>
-        <h2>まとめ</h2>
+            <div style={box}>
+        <h2>泊村・高浜町・刈羽村と夕張市・泉佐野市・田川市・石巻市、豊田市の強さ</h2>
+        <p>経常収支比率で財政に最も余裕がある側に北海道泊村・福井県高浜町・新潟県刈羽村など原子力発電所を抱える町村が並ぶのは、電源立地地域対策交付金や発電施設にかかる大きな固定資産税収入があるためです。人口規模に比べて経常的な収入が大きく、毎年必ずかかる支出の割合が低く抑えられます。特定の施設に支えられた財政の強さであり、一般的な人口統計だけでは説明できません。</p>
+        <p>反対側では北海道夕張市に加え、大阪府泉佐野市・福岡県田川市・宮城県石巻市など、ふるさと納税をめぐる問題や震災復興といった個別の事情を抱えた自治体が並びます。大都市の中では東京都特別区に次いで愛知県豊田市が強く、トヨタ自動車の本社・工場による製造業集積の税収が余裕度に直結しています。財政力指数が高くても経常収支比率が低いとは限らず、税収が豊かでも都市インフラの維持費や社会保障費が大きい自治体では比率が高止まりします。80%や100%というラインは目安であり、小規模町村ほど数値が振れやすい点にも注意が必要です。</p>
+        <ol>
+          <li>経常収支比率を見たら、80%と100%の目安との位置関係を確認する</li>
+          <li>余裕がある自治体では、発電所や大工場など特定の税源の有無を調べる</li>
+          <li>厳しい自治体では、財政破綻や災害復興など個別の事情を確認する</li>
+          <li>財政力指数と並べて、税収の強さと運営の余裕を分けて評価する</li>
+        </ol>
+        <p>経常収支比率の原典は総務省の地方財政状況調査です。自治体ごとの決算カードで経年の変化も確認できます。</p>
+        <p>出典の確認先：<a href="https://www.soumu.go.jp/iken/zaisei.html" target="_blank" rel="noopener noreferrer" style={link}>総務省「地方財政状況調査」関連資料</a></p>
+      </div>
+
+<div style={box}>
+        <h2>経常収支比率、結局どう読めばよいか</h2>
 
         <p>
           経常収支比率ランキングからは、原子力発電所という
@@ -244,12 +259,6 @@ export default function Page() {
         </p>
       </div>
 
-      {/* 自治体の財政に関心を持った人向けに、ふるさと納税の返礼品への導線を置く(APIキー未設定なら非表示) */}
-      <RakutenGifts
-        keyword="ふるさと納税 返礼品"
-        heading="楽天市場でふるさと納税の返礼品を見る"
-        hits={5}
-      />
     </ArticleLayout>
   );
 }

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
+import OverseasContext from "../OverseasContext";
 
 import { SITE_NAME } from "@/lib/site";
 
@@ -191,29 +193,15 @@ export default function Page() {
           </Link>
           .
         </p>
-        <p style={{ ...para, marginBottom: 0 }}>
-          More in English:{" "}
-          <Link prefetch={false} href="/en/fiscal-health" style={link}>
-            Fiscal strength: the towns that fund themselves
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/shrinking-towns" style={link}>
-            Japan&apos;s fastest-shrinking towns
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/emptiest-places" style={link}>
-            Japan&apos;s emptiest places
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/oldest-towns" style={link}>
-            Japan&apos;s oldest towns
-          </Link>
-        </p>
+        <RepresentativeLinks current="water-bills" />
       </section>
 
       <p style={{ fontSize: 12, color: "#9ca3af" }}>
         {SITE_NAME} — data on all 1,741 Japanese municipalities, from official statistics.
       </p>
+      <OverseasContext>
+        <p style={{ margin: 0 }}>In many countries water is supplied by regional or national utilities; in Japan it is overwhelmingly a municipal business, with each town running its own network and setting its own tariff. That institutional choice is why the same volume of water can cost several times more in one town than another: small, shrinking towns spread the fixed cost of pipes over fewer households. The bill map is, in effect, a map of depopulation.</p>
+      </OverseasContext>
     </main>
   );
 }

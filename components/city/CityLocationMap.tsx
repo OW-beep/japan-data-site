@@ -4,26 +4,17 @@
  * 都道府県タイルマップと同じレイアウトを使い、対象自治体が属する
  * 都道府県だけをハイライトする。地図ライブラリ・外部タイル・
  * クライアントJSは使わず、サーバー側でSVGを描くため軽量。
- * 県内の詳しい位置は都道府県単位までとし、あわせて面積・人口密度と、
+ * 県内の詳しい位置は都道府県単位までとし、地図上の都道府県名は対象県のみ
+ * 表示する(47都道府県名の羅列を全自治体ページに繰り返さない。v51)。
+ * 面積・人口密度・標高の順位も、冒頭要約や順位表との反復になるため出さない。
+ * あわせて面積・人口密度と、
  * 国土数値情報の標高メッシュを集計した地形指標(平均標高・最高標高・
  * 標高500m以上の土地の割合)を示す。
  */
 import { PREFECTURE_TILE_LAYOUT } from "@/components/PrefectureTileMap";
-import { getMunicipalities2025 } from "@/lib/city2025";
-import citiesData from "@/data/cities.json";
 import elevationData from "@/data/elevation.json";
 
 const ELEVATION = elevationData as unknown as Record<string, [number, number, number]>;
-
-function elevationRankOf(code: string): { rank: number; total: number } | null {
-  const mine = ELEVATION[code];
-  if (!mine) return null;
-  const all = (citiesData as unknown as { code: string }[])
-    .map((r) => ELEVATION[r.code])
-    .filter((v) => v != null);
-  const rank = all.filter((v) => v[0] > mine[0]).length + 1;
-  return { rank, total: all.length };
-}
 
 function terrainNote(avg: number, max: number, pct500: number): string {
   if (pct500 >= 50)
@@ -49,21 +40,6 @@ const REGION: Record<string, string> = {
   沖縄県: "沖縄",
 };
 
-// 面積・人口密度の順位は、順位表(lib/getCityRanking.ts)と同じ母数・同じ基準で数える。
-// ・母数: 政令市の区と東京都特別区部の集計行を除いた、本サイト収録の1,740自治体
-//   (従来は cities.json 全行を使っており、特別区部を含む1,741母数で1位ずれていた)
-// ・人口密度: 表示値と同じ令和7年国勢調査ベースの値(lib/city2025.ts が
-//   2025年人口÷面積で整数に丸めた populationDensity。従来は2020年値で順位付けしていた)
-const MUNICIPALITIES_2025 = getMunicipalities2025();
-
-function rankOf(code: string, key: "area" | "populationDensity"): { rank: number; total: number } | null {
-  const valid = MUNICIPALITIES_2025.filter((r) => r[key] != null && (r[key] as number) > 0);
-  const me = valid.find((r) => r.code === code);
-  if (!me) return null;
-  const rank = valid.filter((r) => (r[key] as number) > (me[key] as number)).length + 1;
-  return { rank, total: valid.length };
-}
-
 const CELL = 40;
 
 export default function CityLocationMap({
@@ -80,10 +56,7 @@ export default function CityLocationMap({
   density: number | null;
 }) {
   const region = REGION[prefecture];
-  const areaRank = rankOf(code, "area");
-  const densityRank = rankOf(code, "populationDensity");
   const elev = ELEVATION[code] ?? null;
-  const elevRank = elev ? elevationRankOf(code) : null;
   const W = 11 * CELL;
   const H = 10 * CELL;
 
@@ -94,8 +67,8 @@ export default function CityLocationMap({
       </h2>
       <p style={{ color: "var(--muted)", lineHeight: 1.8, margin: "0 0 14px" }}>
         {cityName}は{region ? `${region}地方の` : ""}
-        {prefecture}にあります。日本地図(模式図)では{prefecture}の位置を
-        色付けしています。地形の目安として標高の集計値もあわせて示します。
+        {prefecture}にあります。地図では{prefecture}の位置を色付けし、
+        地形の目安として標高の集計値を示します。
       </p>
       <div style={{ display: "flex", gap: 24, flexWrap: "wrap", alignItems: "flex-start" }}>
         <svg
@@ -116,8 +89,9 @@ export default function CityLocationMap({
                   rx={6}
                   fill={home ? "#2563eb" : "#e8edf5"}
                 >
-                  <title>{t.name}</title>
+                  {home && <title>{t.name}</title>}
                 </rect>
+                {home && (
                 <text
                   x={t.x * CELL + CELL / 2}
                   y={t.y * CELL + CELL / 2 + 1}
@@ -130,25 +104,17 @@ export default function CityLocationMap({
                 >
                   {t.short}
                 </text>
+                )}
               </g>
             );
           })}
         </svg>
         <dl style={{ margin: 0, lineHeight: 2, fontSize: 15 }}>
-          <div>
-            <dt style={{ display: "inline", fontWeight: 700 }}>地方：</dt>
-            <dd style={{ display: "inline", margin: 0 }}>{region}地方</dd>
-          </div>
-          <div>
-            <dt style={{ display: "inline", fontWeight: 700 }}>都道府県：</dt>
-            <dd style={{ display: "inline", margin: 0 }}>{prefecture}</dd>
-          </div>
           {area != null && (
             <div>
               <dt style={{ display: "inline", fontWeight: 700 }}>面積：</dt>
               <dd style={{ display: "inline", margin: 0 }}>
                 {area.toLocaleString()} km²
-                {areaRank && `(全国の市区町村で${areaRank.rank.toLocaleString()}位/${areaRank.total.toLocaleString()}団体)`}
               </dd>
             </div>
           )}
@@ -157,7 +123,6 @@ export default function CityLocationMap({
               <dt style={{ display: "inline", fontWeight: 700 }}>人口密度：</dt>
               <dd style={{ display: "inline", margin: 0 }}>
                 {density.toLocaleString()} 人/km²
-                {densityRank && `(全国${densityRank.rank.toLocaleString()}位)`}
               </dd>
             </div>
           )}
@@ -166,7 +131,6 @@ export default function CityLocationMap({
               <dt style={{ display: "inline", fontWeight: 700 }}>平均標高：</dt>
               <dd style={{ display: "inline", margin: 0 }}>
                 約{elev[0].toLocaleString()} m
-                {elevRank && `(全国${elevRank.rank.toLocaleString()}位)`}
               </dd>
             </div>
           )}

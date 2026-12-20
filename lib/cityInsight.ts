@@ -23,12 +23,12 @@ export type Insight = {
   popChangeRank: number;
   total: number;
   elderlyRate: number;
-  elderlyRate2020: number;
+  elderlyRate2020: number | null;
   elderlyRank: number;
   elderlyPref: number;
   elderlyNat: number;
   childRate: number;
-  childRate2020: number;
+  childRate2020: number | null;
   childRank: number;
   childPref: number;
   childNat: number;
@@ -99,6 +99,9 @@ function build(): Map<string, Insight> {
 
   const out = new Map<string, Insight>();
   for (const r of rows) {
+    // 令和2年の人口が0の自治体(双葉町)は、母数・順位の計算には含めるが、
+    // 2020→2025年の変化を前提にした解説文の対象にはしない(従来どおり null)。
+    if (!(r.population > 0)) continue;
     const pref = r.name.split(" ")[0];
     const short = r.name.split(" ").slice(1).join(" ");
     const a = prefAgg.get(pref)!;

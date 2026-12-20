@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities2025 } from "@/lib/city2025"; // 人口・年齢は令和7年国勢調査(確定値)
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -68,6 +69,7 @@ export default function Page() {
         { rank: 3, name: top15[2].name, value: `${Math.round(top15[2].habitableDensity).toLocaleString()}人/km²` },
       ]}
     >
+      <ArticleDataNote slug="habitable-density" />
       <div style={box}>
         <p style={lead}>
           人口密度ランキングは「人口 ÷ 総面積」で計算されますが、
@@ -213,7 +215,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>データを読むときの注意点</h2>
+        <h2>可住地人口密度の順位が語らないこと</h2>
 
         <p>
           可住地面積は、国土交通省国土地理院の「全国都道府県
@@ -229,8 +231,22 @@ export default function Page() {
         </p>
       </div>
 
-      <div style={box}>
-        <h2>まとめ</h2>
+            <div style={box}>
+        <h2>黒滝村・尾鷲市・新宮市・那智勝浦町・山田町・釜石市——可住地の狭さと防災</h2>
+        <p>通常の人口密度と可住地人口密度で順位が最も上がる奈良県黒滝村や三重県尾鷲市は、可住地率がごく低く、住民のほとんどが国土のごく一部に集中して暮らしています。和歌山県新宮市・那智勝浦町といった紀伊半島南部の自治体、岩手県山田町・釜石市といった三陸海岸の自治体も、背後に急峻な山地が迫り平地がわずかな沿岸部に市街地が張り付く「山と海に挟まれた町」です。北海道泊村の可住地率1.0%という低さも際立っています。</p>
+        <p>長野県下諏訪町や広島県廿日市市のように盆地や谷筋に市街地が集中する内陸の自治体も含まれます。通常の密度だけを見ると「余裕のある町」に見えても、実際に住む範囲では都市部に匹敵する密集度になっている場合があります。可住地が狭い自治体では住宅地が斜面のすぐ下や川沿いの平地に集中せざるを得ず、土砂災害や津波のリスクとも隣り合わせです。可住地の狭さは、限られた安全な土地の使い方と避難経路の確保という防災上の課題の大きさも意味します。</p>
+        <ol>
+          <li>人口密度を見たら、可住地面積あたりの密度でも見直す</li>
+          <li>可住地率が低い場合は、集落の分布を地図で確認する</li>
+          <li>斜面や河川、海岸との位置関係で災害リスクを把握する</li>
+          <li>避難場所と避難経路の確保状況を自治体の防災情報で確かめる</li>
+        </ol>
+        <p>可住地面積は国土交通省の国土に関する統計、人口は総務省統計局の国勢調査が原典です。平均可住地率が半分程度にとどまることも原典で確認できます。</p>
+        <p>出典の確認先：<a href="https://www.mlit.go.jp/kokudoseisaku/kokudoseisaku_tk1_000018.html" target="_blank" rel="noopener noreferrer" style={link}>国土交通省 国土に関する統計</a></p>
+      </div>
+
+<div style={box}>
+        <h2>可住地人口密度から言えること</h2>
 
         <p>
           可住地人口密度ランキングでは、東京都心の区が引き続き

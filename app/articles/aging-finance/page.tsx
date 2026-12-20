@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -107,6 +108,7 @@ export default function Page() {
         },
       ]}
     >
+      <ArticleDataNote slug="aging-finance" />
       <div style={box}>
         <p style={lead}>
           財政力指数ランキング分析の記事で見たとおり、財政力指数
@@ -338,7 +340,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>データを読むときの注意点</h2>
+        <h2>高齢化率と財政力指数の数字の限界と、確かめ方</h2>
 
         <p>
           相関係数-0.72は、あくまで全国の市区町村を対象にした
@@ -354,7 +356,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>高齢化率と財政力指数、数字の先にあるもの</h2>
 
         <p>
           高齢化率と財政力指数には、全国データで見ると相関係数

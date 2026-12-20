@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { AgeClusterNav } from "../ClusterNav";
 
 import RankCard from "../../../components/RankCard";
 import MetricBox from "../../../components/MetricBox";
 import { dataSources } from "../../../lib/dataSources";
-import ChildSummary from "../../../components/ranking/ChildSummary";
 import AdSense from "../../../components/AdSense";
 import DataAsOf from "../../../components/DataAsOf";
 import RankingEditorial from "../../../components/ranking/RankingEditorial";
 import { getAgeRows, nationalRates } from "../../../lib/ageRates";
 import RankingCommentary from "../../../components/ranking/RankingCommentary";
+import RankingTools from "../RankingTools";
 import { withTop1 } from "@/lib/rankingMeta";
 
 const baseMetadata: Metadata = {
@@ -79,6 +80,12 @@ export default function Page() {
           </a>
           にまとめています。
         </p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}子ども人口割合は、出生率とは似て非なる指標です。出生率は「生まれる子どもの多さ」、こちらは「今その土地に暮らす0〜14歳の割合」で、子育て世代の転入・転出が直接反映されます。三島村24.7%のような離島の上位は出生の多さが背景にある一方、嘉島町のように大都市近郊で割合が高い町は、住宅開発とともに子育て世代が移り住んだ結果です。同じ上位でも成り立ちが違うため、順位表の顔ぶれは「生まれる地域」と「選ばれる地域」の二つの物語が混ざっています。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}子育て世帯の移住先選びでは、この割合は「同世代の子どもがどれくらいいるか」の目安になります。割合が高い地域では、保育園や小学校の存続、子ども向けの行事や習い事の選択肢が維持されやすい面があります。一方で、割合が高くても子どもの絶対数が少なければ、学校の統廃合や部活動の選択肢といった課題は残ります。保育園1施設あたりの子ども人口や小学校1校あたりの子ども人口とあわせて、「受け皿の余裕」と「規模」の両方を確認するのが実践的です。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}出典は令和7年国勢調査（確定値）で、対象は全国1,741市区町村、全国の割合は10.8%です。人口の小さな村では、1世帯の転入で割合が数ポイント動くこともあるため、上位の細かな順位差には意味を持たせすぎないことが大切です。また、15歳未満という区切りは中学生までを含むため、未就学児の多さを知りたい場合は保育関連の指標が別途必要です。割合は年齢構成の「結果」であり、子育て支援策の手厚さそのものを測るものではない点も、読み方の前提になります。</p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial-extra */}子ども人口割合は、地域の将来像の先行指標でもあります。割合が高い地域は、数年後に小学校・中学校の児童生徒数が維持されやすく、地域行事やスポーツ少年団といった活動の担い手も確保しやすい面があります。割合が低い地域では、学校の統廃合や保育施設の定員見直しが議論されやすくなります。ただし、割合の変化は転入・転出で比較的速く起こるため、住宅開発の予定や自治体の子育て支援策とあわせて見ると、数年先の姿が想像しやすくなります。順位は現時点の年齢構成の記録として読んでください。</p>
+              <p style={{ margin: "0 0 10px" }}>{/* v52-deepening */}上位50自治体のうち22を沖縄県が占める一方、嘉島町や合志市のように大都市近郊で子育て世代が移り住む町も混ざっています。1位の三島村は人口361人の24.7%で、子どもの実数はおよそ90人です。割合の突出と子どもの人数の多さは別の話であり、学校や保育の規模を考える際は実数を必ず並べて確認してください。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v52-deepening */}読み解く順序は、割合で候補を絞り、子どもの実数、保育施設1つあたりの子ども人口、出生率の順に重ねることです。出生率が高くても転出が多ければ割合は伸びず、逆に出生率が中位でも子育て世代の転入が続けば割合は高くなります。分布の中央値は10.0%、高い側10%の境目は13.0%で、15%を超える自治体は少数派です。</p>
       </RankingEditorial>
 
       <MetricBox
@@ -97,12 +104,6 @@ export default function Page() {
       source={dataSources["child"]}
       />
 
-      <ChildSummary
-        ranking={ranking.map((c) => ({
-          name: c.name,
-          value: c.rate,
-        }))}
-      />
 
       <AdSense />
 
@@ -123,8 +124,10 @@ export default function Page() {
         ))}
       </div>
 
+      <RankingTools slug="child" />
       <RankingCommentary slug="child" />
 
+      <AgeClusterNav current="/ranking/child" />
     </div>
   );
 }

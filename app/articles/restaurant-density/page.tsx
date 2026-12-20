@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -77,6 +78,7 @@ export default function Page() {
         { rank: 3, name: top12[2].name, value: `${top12[2].restaurantPer1000.toFixed(1)}店` },
       ]}
     >
+      <ArticleDataNote slug="restaurant-density" />
       <div style={box}>
         <p style={lead}>
           人口1,000人あたりの飲食店数は、単純な「外食が
@@ -209,7 +211,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>データを読むときの注意点</h2>
+        <h2>飲食店密度の順位が語らないこと</h2>
 
         <p>
           今回の飲食店数は、カフェ・喫茶店から居酒屋、
@@ -224,8 +226,22 @@ export default function Page() {
         </p>
       </div>
 
-      <div style={box}>
-        <h2>まとめ</h2>
+            <div style={box}>
+        <h2>箱根町・草津町・白馬村・軽井沢町と千代田区、ベッドタウンが下位に沈む理由</h2>
+        <p>人口1,000人あたり飲食店数の上位には、箱根町・八丈町・草津町・野沢温泉村・白馬村・軽井沢町・竹富町・伊江村といった観光地・温泉地と、千代田区・中央区・港区・渋谷区といった東京都心のオフィス街という、性質の異なる二つのグループが混ざっています。どちらにも共通するのは、住民登録人口より実際にその街で過ごす人の数がはるかに多いことです。千代田区の昼間人口は夜間人口の10倍以上に膨れ上がり、観光地では年間の観光客数が住民数の何十倍にも達します。</p>
+        <p>下位には人口3,000人〜3万人程度の大都市圏近郊の町村が目立ちます。住民の多くが近隣の大都市へ通勤・通学し、外食も職場や学校の周辺で済ませる生活パターンが背景にあります。単身世帯が多い都心では外食・中食への依存が高まり、ファミリー世帯の多いベッドタウンでは自宅での食事が基本になるという世帯構成の違いも、平日の飲食店の稼働率を左右します。飲食店密度は「外食がしやすい街」の順位というより、その街に集まる人の性質を映す指標として読むのが正確です。</p>
+        <ol>
+          <li>飲食店密度を見たら、観光地型かオフィス街型か、昼夜間人口比率で分ける</li>
+          <li>下位の自治体では、大都市への通勤・通学の割合を確認する</li>
+          <li>住む場所選びでは、住民あたりではなく実際の生活圏の店の数を見る</li>
+          <li>観光地では季節変動と住民向けの店の割合も考える</li>
+        </ol>
+        <p>飲食店数は総務省統計局の経済センサス、昼間人口は国勢調査が原典です。分母が住民登録人口である点が、この指標の読み方を決めています。</p>
+        <p>出典の確認先：<a href="https://www.stat.go.jp/data/e-census/index.html" target="_blank" rel="noopener noreferrer" style={link}>総務省統計局「経済センサス」</a></p>
+      </div>
+
+<div style={box}>
+        <h2>飲食店密度の結論と、次の確認先</h2>
 
         <p>
           飲食店密度ランキングの上位が「オフィス街」と

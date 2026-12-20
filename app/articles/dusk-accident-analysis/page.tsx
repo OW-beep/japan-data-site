@@ -1,13 +1,10 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 
 import ArticleLayout from "@/components/ArticleLayout";
-import RakutenGifts from "@/components/RakutenGifts";
 import JsonLd from "@/components/JsonLd";
 import CompareCTA from "@/components/CompareCTA";
 import { ACCIDENT_YEAR_LABEL, SOURCE_NOTE, national } from "@/lib/trafficAccident";
-
-/** 楽天ブロックの取得に失敗しても、6時間以内に自動で再生成されるようにする */
-export const revalidate = 21600;
 
 export const metadata = {
   alternates: { canonical: "/articles/dusk-accident-analysis" },
@@ -107,6 +104,7 @@ export default function Page() {
         { rank: 3, name: "10〜12月の16〜18時台の事故", value: `${autumn1618.toFixed(1)}%` },
       ]}
     >
+      <ArticleDataNote slug="dusk-accident-analysis" />
       <p style={prNote}>
         ※本記事には広告(PR)が含まれます。広告を経由して購入された場合、
         当サイトが報酬を受け取ることがあります。データの分析内容は、広告主の
@@ -255,13 +253,9 @@ export default function Page() {
         </ul>
       </div>
 
-      <RakutenGifts
-        keyword="反射材"
-        heading="夕暮れ・夜の外出に:反射材を楽天市場で見る"
-      />
 
       <div style={box}>
-        <h2>この記事のデータについて(独自の加工)</h2>
+        <h2>日が短くなる秋、交通事故が増えるのは何時の集計の前提と出典</h2>
 
         <ul>
           <li>
@@ -308,8 +302,23 @@ export default function Page() {
         }}
       />
 
-      <div style={box}>
-        <h2>まとめ</h2>
+            <div style={box}>
+        <h2>10月の薄暮と夜の歩行者事故——日没時刻の変化に合わせた備え</h2>
+        <p>日没前後の事故の割合は、10月が6月の約2倍に達します。日没の時刻が通勤・通学からの帰宅時間帯に入ってくる秋に、薄暮の事故が増えるという構造です。平均の日没時刻は季節によって約数時間変わり、16〜18時台の事故の割合も10〜12月と6〜8月で差が出ます。「夕方は危ない」という感覚は、日没と帰宅時間が重なる時期に特に強く表れることがデータから確かめられます。</p>
+        <p>歩行者が関わる事故では、昼間と夜間で死亡事故になる割合に大きな差があります。夕暮れから夜は、運転者から歩行者が見えにくくなり、発見が遅れることで重大な事故になりやすくなります。薄暮の区分は警察庁の昼夜区分に基づき、日没前後1時間という定義でも集計しています。平均の日没時刻は事故地点の日没時刻を事故件数で平均した値であり、事故の多い地域に寄る点は前提として押さえてください。</p>
+        <p>備えとしては、夕方からの早めのライト点灯、反射材の活用、明るい服装、交差点での左右確認といった基本が有効です。特に子どもや高齢の家族が夕方に外出する場合は、日没時刻が早まる秋から冬にかけて、帰宅時間帯が暗くなることを意識してください。自治体や学校の見守り活動も、この時期に重点を置く意味があります。季節と時刻という、誰にでも当てはまる条件で事故の起きやすさが変わる点が、この分析の要点です。</p>
+        <ol>
+          <li>秋から冬は日没時刻を確認し、帰宅時間帯が暗くなる時期を把握する</li>
+          <li>夕方の外出では反射材と明るい服装を心がける</li>
+          <li>運転する側は早めのライト点灯と、交差点手前での速度調整を行う</li>
+          <li>子どもの通学路や高齢の家族の外出経路で、見通しの悪い場所を確認する</li>
+        </ol>
+        <p>事故の時刻と日没時刻の原典は警察庁の交通事故統計情報のオープンデータです。昼夜の区分の定義も原典で確認できます。</p>
+        <p>出典の確認先：<a href="https://www.npa.go.jp/publications/statistics/koutsuu/opendata/index_opendata.html" target="_blank" rel="noopener noreferrer" style={link}>警察庁 交通事故統計情報のオープンデータ</a></p>
+      </div>
+
+<div style={box}>
+        <h2>日が短くなる秋、交通事故が増えるのは何時の要点を振り返る</h2>
 
         <p>
           薄暮の事故の割合は、{maxDusk.month}が約{maxDusk.dusk.toFixed(1)}%、{minDusk.month}が約
@@ -319,7 +328,7 @@ export default function Page() {
         </p>
 
         <p>
-          <Link prefetch={false} href="/articles/pedestrian-accident-age-analysis" style={link}>
+          <Link prefetch={false} href="/articles/pedestrian-accident-municipal-analysis" style={link}>
             歩行者の事故、年齢で何が違うか
           </Link>
           {" ｜ "}

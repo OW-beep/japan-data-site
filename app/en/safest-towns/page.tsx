@@ -1,4 +1,5 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
 
 import { SITE_NAME } from "@/lib/site";
 
@@ -6,6 +7,7 @@ const PATH = "/en/safest-towns";
 
 export const metadata = {
   alternates: { canonical: PATH },
+  robots: { index: false, follow: true },
   title: "Where Is Japan Safest? Crime Data by Prefecture, Read Honestly | Japan Municipal Data",
   description:
     "Japan does not publish crime rates by town — it publishes them by prefecture. Iwate records 2.46 recognised penal-code offences per 1,000 residents; Osaka records 9.15. What the safest-prefecture data can and cannot tell you about choosing a town.",
@@ -147,24 +149,7 @@ export default function Page() {
           </Link>
           .
         </p>
-        <p style={{ ...para, marginBottom: 0 }}>
-          More in English:{" "}
-          <Link prefetch={false} href="/en/emptiest-places" style={link}>
-            Japan&apos;s emptiest places
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/oldest-towns" style={link}>
-            Japan&apos;s oldest towns
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/biggest-cities" style={link}>
-            Japan&apos;s biggest cities
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/island-villages" style={link}>
-            Life on Japan&apos;s island villages
-          </Link>
-        </p>
+        <RepresentativeLinks current="safest-towns" />
       </section>
 
       <p style={{ fontSize: 12, color: "#9ca3af" }}>

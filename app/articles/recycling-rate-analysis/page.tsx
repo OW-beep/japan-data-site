@@ -1,20 +1,17 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
-import RakutenGifts from "@/components/RakutenGifts";
 import PersonalNote from "@/components/PersonalNote";
 import CrossScatter from "@/components/CrossScatter";
 import { analyzeCross } from "@/lib/crossAnalysis";
-
-/** 楽天ブロックの取得に失敗しても、6時間以内に自動で再生成されるようにする */
-export const revalidate = 21600;
 
 export const metadata = {
   alternates: { canonical: "/articles/recycling-rate-analysis" },
   title: "ごみのリサイクル率ランキング分析｜大崎町はなぜ日本一なのか",
   description:
-    "ごみのリサイクル率ランキングを分析。全国的に知られる鹿児島県大崎町の28品目分別の仕組みと、上位自治体に共通する住民参加型の取り組みを、2023年度の最新データから読み解きます。",
+    "ごみのリサイクル率ランキングを分析。全国的に知られる鹿児島県大崎町の28品目分別の仕組みと、上位自治体に共通する住民参加型の取り組みを、2024年度の最新データから読み解きます。",
 };
 
 export default function Page() {
@@ -85,10 +82,11 @@ export default function Page() {
         { rank: 3, name: top15[2].name, value: `${top15[2].recyclingRate?.toFixed(1)}%` },
       ]}
     >
+      <ArticleDataNote slug="recycling-rate-analysis" />
       <div style={box}>
         <p style={lead}>
           ごみのリサイクル率は、ごみ総排出量のうちどれだけが
-          資源として再利用されたかを示す指標です。令和5年度
+          資源として再利用されたかを示す指標です。令和6年度(2024年度)
           「一般廃棄物処理事業実態調査」をもとに全国
           {base.length.toLocaleString()}
           自治体を比較したところ、全国平均は
@@ -202,7 +200,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>掛け合わせ分析：リサイクル率は「街の規模」では説明できない</h2>
+        <h2>リサイクル率は「街の規模」では説明できない</h2>
         <p>
           リサイクル率を他の指標と掛け合わせると、どれも
           関係が弱いことが分かります。人口規模との相関は
@@ -252,7 +250,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>データを読むときの注意点</h2>
+        <h2>ごみのリサイクル率の順位が語らないこと</h2>
 
         <p>
           東京23区は「東京二十三区清掃一部事務組合」が共同で
@@ -261,7 +259,7 @@ export default function Page() {
           いません。また、リサイクル率の算出方法は自治体に
           よって「集団回収量」の扱いなどに差があり、単純な
           横並び比較には一定の限界がある点もご留意ください。
-          今回のデータは令和5年度(2023年度)時点のもので、
+          今回のデータは令和6年度(2024年度)時点のもので、
           分別ルールの見直しなどにより、今後数値が変動する
           可能性もあります。
         </p>
@@ -283,13 +281,15 @@ export default function Page() {
         </p>
       </div>
 
-      <RakutenGifts
-        keyword="ゴミ箱 分別 キッチン"
-        heading="こまかい分別をラクにする、人気のゴミ箱・分別ボックスを楽天市場で見る"
-      />
 
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>大崎町と大都市——率の高さの裏にある集計の前提</h2>
+        <p>大崎町が「日本一」と呼ばれる背景には分別と資源化の仕組みがありますが、リサイクル率は集団回収や中間処理後再生利用量の数え方で差が出ます。環境省<a href="https://www.env.go.jp/press/press_04470.html" target="_blank" rel="noopener noreferrer" style={link}>「一般廃棄物の排出及び処理状況等」</a>の定義では、中間処理後再生利用量から固形燃料化やセメント原料化などを差し引いて算出します。つまり同じ分別努力でも、処理方式の違いで率は動きます。人口20万人以上の大都市で健闘する自治体がある一方、地理的条件が厳しい自治体では輸送距離が資源化の前提を変えます。</p>
+        <p>判断してよいのは「リサイクル率が高い自治体は資源化の仕組みが整っている可能性が高い」までで、率の順位を環境意識の順位と判断することはできません。次の一手は、候補自治体の分別区分・収集頻度と、ごみ処理手数料の有無を公式案内で確認することです。暮らしの手間は率ではなく、そちらに表れます。</p>
+      </div>
+
+      <div style={box}>
+        <h2>ごみのリサイクル率の結論と、次の確認先</h2>
 
         <p>
           ごみのリサイクル率ランキングからは、全国的に知られる

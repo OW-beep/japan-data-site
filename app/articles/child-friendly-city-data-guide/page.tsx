@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 
 import ArticleLayout from "@/components/ArticleLayout";
 import RakutenGifts from "@/components/RakutenGifts";
@@ -87,6 +88,7 @@ export default function Page() {
         value: `子ども割合 ${c.childRatio.toFixed(1)}%`,
       }))}
     >
+      <ArticleDataNote slug="child-friendly-city-data-guide" />
       <div style={box}>
         <h2>結論:出生率ランキングは、引っ越し先選びの答えにならない</h2>
         <p>
@@ -212,7 +214,15 @@ export default function Page() {
         </p>
       </div>
 
+      
+
       <div style={box}>
+        <h2>出生率が高い街が、子育て世帯の答えにならない場面</h2>
+        <p>出生率の上位には島しょ部や小規模な町村が並びますが、それは「その街で子どもが生まれやすい」ことと「引っ越し先として保育園に入りやすい」ことが別だという反例です。子どもの割合、保育園の入りやすさ、子育て世代の転入、小学校の規模、医療という5つのデータは、それぞれ違う問いへの答えです。出生率だけを見ると、待機児童の状況も、小児科までの距離も分かりません。逆に出生率が中位でも、子育て世代の転入が続く街は、実際に選ばれている証拠を持っています。</p>
+        <p>保育所の数や子ども人口などの原典は<a href="https://www.e-stat.go.jp/" target="_blank" rel="noopener noreferrer" style={link}>e-Stat</a>の社会・人口統計体系などで確認できます。ただし施設数は定員や年齢別の空きを表さないため、最終確認は自治体の保育担当窓口の待機児童数と入園案内が一次情報になります。数字は候補を絞る道具で、入園の可否そのものではありません。</p>
+        <p>判断手順は、①子どもの割合と子育て世代の転入で「同世代がいる街」を拾う、②保育園は施設数ではなく待機児童数と自宅からの距離で確認する、③小学校の規模と通学路を現地で見る、④小児科・夜間救急までの時間を測る、の順です。制度（医療費助成や保育料）は自治体ごとに違うため、候補が2〜3に絞れた段階で各自治体の公式案内を並べて比べるのが確実です。</p>
+      </div>
+<div style={box}>
         <h2>まとめ:数字で候補を絞り、制度と現地で決める</h2>
         <p>
           子どもの割合と転入のデータで候補を2〜3に絞り、各自治体の
@@ -237,7 +247,7 @@ export default function Page() {
       />
 
       <div style={box}>
-        <h2>Q&amp;A</h2>
+        <h2>子育てしやすい街の見方についてよくある質問</h2>
         {faq.map((f) => (
           <p key={f.q}>
             <strong>Q. {f.q}</strong>

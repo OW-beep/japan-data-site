@@ -1,4 +1,5 @@
 import { getMunicipalitiesPop, getCitiesPopWithTokyo23, shortName } from "@/lib/cityPopulation";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import ClusterLinks from "@/components/ClusterLinks";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -25,6 +26,8 @@ export function generateMetadata() {
   const names90 = band90.map((c) => shortName(c.name)).join("・");
   const names80 = band80.map((c) => shortName(c.name)).join("・");
   return {
+    // 人口規模別都市一覧の記事と対象が重なるためnoindex(follow維持)。
+    robots: { index: false, follow: true },
     alternates: { canonical: "/articles/near-million-cities" },
     title: `人口90万人・80万人の都市一覧(${year})｜100万人に最も近いのは${top ? shortName(top.name) : ""}`,
     description: `人口100万人まであとわずかの「準百万都市」を人口順に一覧。90万人台は${names90}など。最も近い都市が100万人まであと何人か、80万人台の都市も含めて2025年国勢調査で比較します。`,
@@ -96,6 +99,7 @@ export default function Page() {
         },
       ]}
     >
+      <ArticleDataNote slug="near-million-cities" />
       <div style={box}>
         <h2>人口70万〜99万人の自治体一覧</h2>
 
@@ -208,7 +212,7 @@ export default function Page() {
       />
 
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>90万人・80万人都市一覧から言えること</h2>
 
         <p>
           人口90万人・80万人台の都市は、100万人都市には

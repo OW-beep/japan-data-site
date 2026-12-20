@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -63,6 +64,7 @@ export default function Page() {
         { rank: 3, name: top15[2].name, value: `${top15[2].childPerDaycare.toFixed(0)}人` },
       ]}
     >
+      <ArticleDataNote slug="daycare-access" />
       <div style={box}>
         <p style={lead}>
           保育園(保育所)1施設あたりの子ども人口は、数字が
@@ -211,7 +213,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>データを読むときの注意点</h2>
+        <h2>保育園あたり子ども人口で誤解しやすいポイント</h2>
 
         <p>
           今回用いた保育園数は、政府統計に基づく特定時点の
@@ -225,8 +227,17 @@ export default function Page() {
         </p>
       </div>
 
+      
+
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>東京23区と大阪の差——「保育園あたり子ども人口」の向き</h2>
+        <p>保育園あたり子ども人口は、施設1か所あたりの子どもが多いほど「混んでいる」方向の指標です。人口20万人以上の都市に絞ると東京23区が上位を占め、大阪府内の都市は軒並み下位に来ます。ただし施設の規模（定員）は自治体や園ごとに違い、子ども人口の年齢範囲も保育需要そのものではありません。施設あたりの子どもが少ない自治体でも、希望する園に入れるとは限らず、逆に混んでいる自治体でも定員の大きな園が整備されている場合があります。</p>
+        <p>保育所数などの原典は<a href="https://www.e-stat.go.jp/" target="_blank" rel="noopener noreferrer" style={link}>e-Stat</a>の社会・人口統計体系などで確認できます。入園の可否を決めるのは自治体の利用調整であり、待機児童数と年齢別の空き状況が一次情報です。統計の順位と入園の実感がずれるのは、そのためです。</p>
+        <p>子育て世帯の手順は、①この指標で需給の緊張感を掴む、②候補自治体の待機児童数と入園案内を確認する、③自宅と職場からの送迎時間を実測する、④小規模保育から認可園への移行など制度の段取りを聞く、の順です。順位は候補を絞る入口で、最終判断は自治体の窓口情報と現地確認で決まります。</p>
+              <p>都道府県単位で見ても、保育の需給の緊張感には地域差があります。ただし県平均は県内の都市部の状況を薄めてしまうため、実際に住む自治体の数字と窓口情報が優先です。この指標を引っ越し先選びに使う場合は、施設あたりの子ども人口で緊張感を掴み、待機児童数で実態を確認し、送迎の動線で最終判断する、という三段構えが有効です。保育の入りやすさは年度や年齢（0歳児か3歳児か）でも変わるため、希望する入園時期に合わせた確認が必要です。数字は不安を減らす道具であり、順位で街を切り捨てる道具ではありません。</p>
+      </div>
+<div style={box}>
+        <h2>保育園あたり子ども人口の要点を振り返る</h2>
 
         <p>
           保育園1施設あたりの子ども人口は、人口規模の異なる

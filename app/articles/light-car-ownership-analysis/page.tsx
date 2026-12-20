@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
 import CrossInsight from "@/components/CrossInsight";
@@ -118,6 +119,7 @@ export default function Page() {
       dataNote="令和7年度の軽自動車税の課税台数(令和7年4月1日現在)です。軽四輪の乗用・自家用だけで、普通車、軽貨物、営業用は含みません。"
       top3={top20.slice(0, 3).map((r, i) => ({ rank: i + 1, name: r.name, value: dai(r.per100) }))}
     >
+      <ArticleDataNote slug="light-car-ownership-analysis" />
       <div style={box}>
         <p style={lead}>
           軽自動車は、どんな街で多いのか。総務省の令和7年度の課税データで、軽自動車(四輪の乗用・自家用)の台数を、人口100人あたりで比べると、
@@ -304,8 +306,16 @@ export default function Page() {
         </ul>
       </div>
 
+      
+
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>沖縄県が高く北海道が低い——軽自動車の多さは「車社会度」ではない</h2>
+        <p>都道府県で比べると沖縄県が高く、北海道は低いという結果でした。どちらも車が欠かせない地域ですが、軽自動車の割合は逆です。雪道での走行条件、世帯あたりの保有台数、所得水準、公共交通の有無などが重なって決まる数字であり、「軽自動車が多い＝車に頼る暮らし」と一方向には読めません。観光地ではレンタカーの台数が含まれる可能性もあり、上位の顔ぶれにはその影響も混ざります。</p>
+        <p>この統計は総務省「市町村税課税状況等の調」の軽自動車税の課税台数（軽四輪・乗用・自家用）が原典で、普通車・軽貨物・営業用は含みません。定義の確認は<a href="https://www.e-stat.go.jp/" target="_blank" rel="noopener noreferrer" style={link}>e-Stat</a>からたどれます。つまりこの順位は「車の台数」ではなく「課税対象の軽乗用車が人口に対してどれだけあるか」です。</p>
+        <p>車が必要な街で暮らす判断では、①軽自動車の多さから「車前提の街か」の目安を得る、②維持費は軽自動車税（種別割）だけでなく保険・車検・駐車場まで月額に直す、③冬道や坂道など地域条件で普通車が必要かを見極める、④買い物・通院の距離を実測する、の順が現実的です。順位の上下で街の暮らしやすさを決めることはできませんが、車を持つ前提の生活費を見積もる入口にはなります。</p>
+      </div>
+<div style={box}>
+        <h2>軽自動車が多い街・少ない街の結論と、次の確認先</h2>
         <p style={{ margin: 0 }}>
           軽自動車(四輪乗用・自家用)の台数は、全国の中央値で人口100人あたり{med.toFixed(1)}台。{fullName(top.name)}の{dai(top.per100)}から、
           {fullName(bottom.name)}の{dai(bottom.per100)}まで、大きな差があります。{rels.length > 0 ? `${rels.slice(0, 3).map((x) => trend(x.label === "所得" ? "所得" : x.label, x.r)).join("。")}。` : ""}

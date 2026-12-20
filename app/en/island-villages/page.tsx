@@ -1,4 +1,5 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
 
 import { SITE_NAME } from "@/lib/site";
 
@@ -6,6 +7,7 @@ const PATH = "/en/island-villages";
 
 export const metadata = {
   alternates: { canonical: PATH },
+  robots: { index: false, follow: true },
   title: "Life on Japan's Island Villages, in Data: From 45,000 People to 168 | Japan Municipal Data",
   description:
     "Japan's island municipalities range from Sado City (45,378 people, 44% elderly) to Aogashima Village — 168 people living inside a volcano caldera, the smallest municipality in Japan. Census data on ageing, density and empty houses across the islands.",
@@ -165,24 +167,7 @@ export default function Page() {
           </Link>
           .
         </p>
-        <p style={{ ...para, marginBottom: 0 }}>
-          More in English:{" "}
-          <Link prefetch={false} href="/en/youngest-towns" style={link}>
-            Japan&apos;s youngest towns
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/oldest-towns" style={link}>
-            Japan&apos;s oldest towns
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/emptiest-places" style={link}>
-            Japan&apos;s emptiest places
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/hidden-gems" style={link}>
-            3 towns the crowds haven&apos;t found yet
-          </Link>
-        </p>
+        <RepresentativeLinks current="island-villages" />
       </section>
 
       <p style={{ fontSize: 12, color: "#9ca3af" }}>

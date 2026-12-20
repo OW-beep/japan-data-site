@@ -1,4 +1,6 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
+import OverseasContext from "../OverseasContext";
 
 import { SITE_NAME } from "@/lib/site";
 
@@ -8,7 +10,7 @@ export const metadata = {
   alternates: { canonical: PATH },
   title: "The Fastest-Shrinking Towns in Japan: What the 2025 Census Revealed | Japan Municipal Data",
   description:
-    "Between the 2020 and 2025 censuses, 1,571 of Japan's 1,740 municipalities lost population and the median town shrank 7%. The fastest decliners — Suzu, Wajima, Yubari — and the big cities quietly losing tens of thousands, ranked from census data.",
+    "Between the 2020 and 2025 censuses, 1,571 of 1,740 of Japan's 1,741 municipalities (Futaba Town in Fukushima is excluded: its 2020 census population was recorded as zero, so no population-change rate can be defined) lost population and the median town shrank 7%. The fastest decliners — Suzu, Wajima, Yubari — and the big cities quietly losing tens of thousands, ranked from census data.",
   openGraph: {
     title: "The Fastest-Shrinking Towns in Japan",
     description:
@@ -56,13 +58,11 @@ export default function Page() {
       <p style={{ fontSize: 13, color: "#9ca3af", marginBottom: 20 }}>Published November 12, 2026</p>
       <p style={lead}>
         Japan&apos;s 2025 census confirmed the direction of travel: of the
-        country&apos;s 1,740 municipalities, <strong>1,571 lost population in
+        1,740 municipalities covered (of 1,741 in total; Futaba Town is excluded, as explained below), <strong>1,571 lost population in
         five years and only 169 grew</strong>. The median municipality shrank
         by 7.0%, and 495 towns lost more than a tenth of their people. This is
         the other end of the league table from our guide to the{" "}
-        <Link prefetch={false} href="/en/growing-towns" style={link}>
-          towns that are still growing
-        </Link>{" "}
+        towns that are still growing{" "}
         — the places where decline is fastest, and what is driving it.
       </p>
 
@@ -147,9 +147,7 @@ export default function Page() {
         <h2 style={h2}>Decline and ageing feed each other</h2>
         <p style={para}>
           Cross-reference this table with our ranking of Japan&apos;s{" "}
-          <Link prefetch={false} href="/en/oldest-towns" style={link}>
-            oldest towns
-          </Link>{" "}
+          oldest towns{" "}
           and the same names recur. Nanmoku (Gunma), the fastest-shrinking
           village on this list after the disaster towns, is also the oldest
           municipality in Japan: 68.9% of its 1,260 residents are over 65, and
@@ -162,9 +160,7 @@ export default function Page() {
         </p>
         <p style={{ ...para, marginBottom: 0 }}>
           The official projections in our{" "}
-          <Link prefetch={false} href="/en/future-2050" style={link}>
-            Japan in 2050
-          </Link>{" "}
+          Japan in 2050{" "}
           guide extend the same curves forward. The towns on this page are
           where those projections bite first.
         </p>
@@ -174,8 +170,7 @@ export default function Page() {
         <h2 style={h2}>Method and sources</h2>
         <p style={para}>
           Population change is computed from the 2020 and 2025 national
-          censuses (Statistics Bureau of Japan) for all 1,740 municipalities in
-          our database (designated-city wards are counted within their cities;
+          censuses (Statistics Bureau of Japan) for 1,740 of Japan&apos;s 1,741 municipalities — Futaba Town in Fukushima is excluded because its 2020 census population was recorded as zero, so no population-change rate can be defined (designated-city wards are counted within their cities;
           Tokyo&apos;s special wards individually). The full dataset, in
           Japanese, is behind the{" "}
           <Link prefetch={false} href="/ranking/decrease" style={link}>
@@ -183,29 +178,15 @@ export default function Page() {
           </Link>
           .
         </p>
-        <p style={{ ...para, marginBottom: 0 }}>
-          More in English:{" "}
-          <Link prefetch={false} href="/en/growing-towns" style={link}>
-            Japan is shrinking — but these towns are growing
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/oldest-towns" style={link}>
-            Japan&apos;s oldest towns
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/future-2050" style={link}>
-            Japan in 2050: the projection map
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/emptiest-places" style={link}>
-            Japan&apos;s emptiest places
-          </Link>
-        </p>
+        <RepresentativeLinks current="shrinking-towns" />
       </section>
 
       <p style={{ fontSize: 12, color: "#9ca3af" }}>
         {SITE_NAME} — data on all 1,741 Japanese municipalities, from official statistics.
       </p>
+      <OverseasContext>
+        <p style={{ margin: 0 }}>Population decline is now common across East Asia and much of Europe, but Japan publishes census counts for every one of its 1,741 municipalities, so the geography of shrinkage can be read town by town. Two cautions when comparing with other countries: municipal boundaries in Japan are comparatively stable, so a town rarely grows by annexation; and a small percentage loss in a large city can be more people than a dramatic percentage loss in a village.</p>
+      </OverseasContext>
     </main>
   );
 }

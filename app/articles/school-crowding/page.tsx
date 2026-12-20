@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -60,6 +61,7 @@ export default function Page() {
         { rank: 3, name: top15[2].name, value: `${Math.round(top15[2].perSchool).toLocaleString()}人` },
       ]}
     >
+      <ArticleDataNote slug="school-crowding" />
       <div style={box}>
         <p style={lead}>
           子育て世代の人口が増えている自治体では、学校の
@@ -236,7 +238,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>データを読むときの注意点</h2>
+        <h2>学校規模の数字の限界と、確かめ方</h2>
 
         <p>
           この指標は、子ども人口(0〜14歳、就学前の乳幼児も
@@ -251,7 +253,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>学校規模の要点を振り返る</h2>
 
         <p>
           小学校1校あたりの子ども人口ランキングでは、全国

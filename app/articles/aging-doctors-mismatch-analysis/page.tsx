@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 
 import ArticleLayout from "@/components/ArticleLayout";
 import PrefectureTileMap from "@/components/PrefectureTileMap";
@@ -12,7 +13,7 @@ const AGING_THRESHOLD = 35;
 
 export const metadata = {
   alternates: { canonical: PATH },
-  title: "高齢化が進む街ほど医師が少ない？高齢化率と医師数を掛け合わせた「医療ミスマッチ」分析",
+  title: "高齢化が進む街ほど医師は少ないのか｜高齢化率と医師数、決め手は拠点病院の有無",
   description:
     "高齢化率と人口あたり医師数を全国の自治体で掛け合わせると、相関は弱く、実態は「拠点病院があるかどうか」で決まっていました。高齢化率50%で医師が平均の3割しかいない街と、高齢化しても医師が多い例外の街を分析。老後の移住で見るべき指標も解説します。",
 };
@@ -113,7 +114,7 @@ export default function Page() {
 
   return (
     <ArticleLayout
-      title="高齢化が進む街ほど医師が少ない？「医療ミスマッチ」を掛け合わせて分析"
+      title="高齢化が進む街ほど医師は少ないのか｜高齢化率と医師数、決め手は拠点病院の有無"
       summary={`「高齢化が進んだ街では医療が手薄になる」は本当か。高齢化率と医師数を掛け合わせると相関は${r.toFixed(2)}と弱く、決め手は高齢化率ではなく「拠点病院があるか」でした。高齢化率50%でも医師が平均の3割の街と、高齢化しても医師が多い街の違いを読み解きます。`}
       heroLabel="高齢化率と医師数の相関係数"
       heroValue={r.toFixed(2)}
@@ -128,6 +129,7 @@ export default function Page() {
         { rank: 3, name: "ミスマッチの自治体", value: `${mismatch.length}市を抽出` },
       ]}
     >
+      <ArticleDataNote slug="aging-doctors-mismatch-analysis" />
       <div style={box}>
         <h2>結論:高齢化率では、医療の手薄さは測れない</h2>
         <p>
@@ -233,7 +235,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>この分析の方法と限界</h2>
+        <h2>高齢化率と医師数をどう集計したか、限界はどこか</h2>
         <p>
           医師数は自治体単位の集計で、診療科の内訳(内科・外科・小児科など)や、
           非常勤を含めた実際の診療体制までは区別していません。また医療は
@@ -245,7 +247,14 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>Q&amp;A</h2>
+        <h2>医療の拠点という例外——高齢化しても医師が多い街</h2>
+        <p>高齢化率が高いのに医師が多い自治体は、周辺地域の患者を受け入れる医療の拠点です。逆に高齢化率50%で医師が平均の6割未満の街もあります。都道府県で見ると西に多く首都圏に少ない分布もあり、高齢化率だけでは医療の手薄さは測れません。厚生労働省<a href="https://www.mhlw.go.jp/toukei/saikin/hw/ishi/22/dl/R04_2houdou.pdf" target="_blank" rel="noopener noreferrer" style={link}>「令和4年医師・歯科医師・薬剤師統計」</a>の医師数は勤務地ベースであり、拠点病院のある自治体に数値が集中します。</p>
+        <p>対象は人口3万人以上の自治体に限っています。小規模自治体では病院1つの有無で数値が跳ね上がるためです。ただし老後の住まい選びでは、小さな町の診療所と隣の市の病院を合わせた生活圏で見る必要があります。</p>
+        <p>判断してよいのは「高齢化率と医師数の組み合わせで、医療の届きにくさの候補を絞れる」までで、高齢化率から医療体制を判断することはできません。次の一手は、候補地の二次医療圏で救急受け入れ先と、かかりつけ診療所までの距離を確認することです。</p>
+      </div>
+
+      <div style={box}>
+        <h2>高齢化率と医師数の関係についてよくある質問</h2>
         {faq.map((f) => (
           <p key={f.q}>
             <strong>Q. {f.q}</strong>

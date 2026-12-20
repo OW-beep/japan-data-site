@@ -1,12 +1,9 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
-import RakutenGifts from "@/components/RakutenGifts";
 import PersonalNote from "@/components/PersonalNote";
-
-/** 楽天ブロックの取得に失敗しても、6時間以内に自動で再生成されるようにする */
-export const revalidate = 21600;
 
 export const metadata = {
   alternates: { canonical: "/articles/vacant-house-analysis" },
@@ -79,6 +76,7 @@ export default function Page() {
         { rank: 3, name: top15[2].name, value: `${top15[2].vacancyRate.toFixed(1)}%` },
       ]}
     >
+      <ArticleDataNote slug="vacant-house-analysis" />
       <div style={box}>
         <p style={lead}>
           空き家率は、総住宅数に占める空き家の割合を示す指標
@@ -205,7 +203,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>データを読むときの注意点</h2>
+        <h2>空き家率で見落としやすい前提</h2>
 
         <p>
           この調査は、市・区および人口1万5千人以上の町村
@@ -236,13 +234,18 @@ export default function Page() {
         </p>
       </div>
 
-      <RakutenGifts
-        keyword="DIY リフォーム 工具セット"
-        heading="中古・空き家のセルフリノベーションに人気の工具を楽天市場で見る"
-      />
+
+      
 
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>軽井沢町と夕張市——同じ空き家率でも中身が正反対</h2>
+        <p>空き家率の上位には、別荘地の軽井沢町と、人口減少が進む夕張市のように、性質の違う空き家が並びます。統計の「空き家」には二次的住宅（別荘など）や賃貸用・売却用の住宅も含まれ、放置された家だけではありません。空き家率が高いからといって、住める家が安く手に入るとは限らず、別荘地では価格も維持管理の条件も別です。逆に空き家率が低い新興住宅地は、需要が強い反面、住まい探しの競争も激しくなります。</p>
+        <p>原典は住宅・土地統計調査で、総務省統計局の<a href="https://www.stat.go.jp/data/jyutaku/index.html" target="_blank" rel="noopener noreferrer" style={link}>住宅・土地統計調査</a>のページで定義を確認できます。空き家の内訳（二次的住宅・賃貸用・売却用・その他）を見ることが、率の意味を分ける鍵です。その他の空き家が多い自治体と、二次的住宅が多い自治体では、政策課題も住まい選びの条件も違います。</p>
+        <p>住まい選びでの手順は、①空き家率の内訳を確認する、②自治体の空き家バンクに実際に住める物件があるかを見る、③価格だけでなく修繕費と冬季の管理条件を見積もる、④周辺の生活インフラの持続性を将来推計で確かめる、の順です。空き家率は街の需要と供給のバランスを示す数字で、高い・低いのどちらにも理由があります。</p>
+              <p>人口20万人以上の大都市で見ると、空き家率の上位は地方都市に寄ります。大都市の中でも、開発の時期や住宅の築年数で空き家の出方は違います。空き家率が低い新興住宅地は、子育て世代の流入が続く一方で、将来一斉に高齢化する時期が来ます。空き家は現在の需給だけでなく、住宅ストックの年齢構成の結果でもあります。住まい選びでは、空き家率の数字に加えて、その街の住宅がいつ建てられたか、空き家バンクの物件が実際に住める状態かを確認することが、失敗を避ける近道です。</p>
+      </div>
+<div style={box}>
+        <h2>空き家率で分かったこと、残る問い</h2>
 
         <p>
           空き家率ランキングの上位は、別荘・セカンドハウスの

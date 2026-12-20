@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { getMunicipalities } from "@/lib/municipalities";
 import ArticleLayout from "@/components/ArticleLayout";
 import RankingBarChart from "@/components/RankingBarChart";
@@ -95,6 +96,7 @@ export default function Page() {
         { rank: 3, name: top15[2].name, value: `${top15[2].welfareRatio.toFixed(1)}%` },
       ]}
     >
+      <ArticleDataNote slug="welfare-aging" />
       <div style={box}>
         <p style={lead}>
           民生費とは、児童福祉・高齢者福祉・障害者福祉・生活保護
@@ -273,7 +275,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>データを読むときの注意点</h2>
+        <h2>民生費と高齢化率の意外な関係の数字の限界と、確かめ方</h2>
 
         <p>
           民生費比率は、歳入決算総額に占める民生費の「割合」
@@ -299,7 +301,14 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>まとめ</h2>
+        <h2>沖縄の2都市と都市部の区——民生費の主役は高齢者ではない</h2>
+        <p>民生費比率と高齢化率の相関は-0.61で、上位には東京・大阪の都市部と沖縄県の2都市が並びました。民生費には児童福祉・生活保護・障害者福祉が含まれ、都市部では児童と生活保護、沖縄では子どもの多さが比率を押し上げます。高齢化率が高い自治体では歳入総額に対する比率が下がって見える場合もあり、絶対額と比率は別物です。</p>
+        <p>民生費・歳入総額は総務省<a href="https://www.soumu.go.jp/iken/jokyo_chousa_shiryo.html" target="_blank" rel="noopener noreferrer" style={link}>「地方財政状況調査」</a>に基づく2022年度決算の収録値です。内訳(児童福祉費・高齢者福祉費・生活保護費)は市区町村単位で公開されていないことが多く、合計値ベースの比較が現実的な選択肢になります。</p>
+        <p>判断してよいのは「民生費比率の高さは高齢化の表れではない」ことまでで、比率から高齢者福祉の手厚さを判断することはできません。次の一手は、候補自治体の決算資料で民生費の内訳と、介護・子育て支援の実額を確認することです。</p>
+      </div>
+
+      <div style={box}>
+        <h2>民生費と高齢化率の意外な関係を暮らしの判断に使うなら</h2>
 
         <p>
           民生費比率と高齢化率の相関係数は

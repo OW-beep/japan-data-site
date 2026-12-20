@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 import NewBadge from "@/components/NewBadge";
-import { articleEntries, isNew } from "@/lib/articles";
+import { articleEntries, isNew, NOINDEX_ARTICLE_SLUGS } from "@/lib/articles";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/articles" },
@@ -16,8 +16,10 @@ export default function Page() {
   const sorted = [...articleEntries].sort((a, b) =>
     a.date < b.date ? 1 : a.date > b.date ? -1 : 0
   );
-  const latest = sorted.slice(0, 3);
-  const rest = sorted;
+  const main = sorted.filter((a) => !NOINDEX_ARTICLE_SLUGS.has(a.slug));
+  const auxiliary = sorted.filter((a) => NOINDEX_ARTICLE_SLUGS.has(a.slug));
+  const latest = main.slice(0, 3);
+  const rest = main;
 
   return (
     <main
@@ -32,7 +34,7 @@ export default function Page() {
       </h1>
 
       <p style={{ color: "#4b5563", lineHeight: 1.8, marginBottom: 24 }}>
-        全国自治体データをもとにした分析記事の一覧です(全{sorted.length}本、新しい順)。
+        全国自治体データをもとにした分析記事の一覧です(代表記事{main.length}本、新しい順)。
       </p>
 
       <h2 style={{ fontSize: 20, marginBottom: 12 }}>🆕 最新の記事</h2>
@@ -42,12 +44,29 @@ export default function Page() {
         ))}
       </div>
 
-      <h2 style={{ fontSize: 20, margin: "36px 0 12px" }}>すべての記事</h2>
+      <h2 style={{ fontSize: 20, margin: "36px 0 12px" }}>すべての代表記事</h2>
       <div style={grid}>
         {rest.map((a) => (
           <ArticleItem key={a.slug} a={a} />
         ))}
       </div>
+
+      <h2 style={{ fontSize: 18, margin: "48px 0 8px", color: "#6b7280" }}>
+        補助記事(代表記事へ統合・集約したもの)
+      </h2>
+      <p style={{ color: "#6b7280", fontSize: 14, lineHeight: 1.8, marginBottom: 16 }}>
+        検索の入口は代表記事に集約しています。以下の記事は内容が代表記事と重なるため
+        補助として残しており、まず代表記事から読むことをおすすめします。
+      </p>
+      <ul style={{ lineHeight: 2, fontSize: 14, color: "#6b7280", paddingLeft: 20 }}>
+        {auxiliary.map((a) => (
+          <li key={a.slug}>
+            <Link prefetch={false} href={`/articles/${a.slug}`} style={{ color: "#6b7280" }}>
+              {a.title}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </main>
   );
 }

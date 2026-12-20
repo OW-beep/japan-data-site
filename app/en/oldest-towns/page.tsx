@@ -1,4 +1,5 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
 
 import { SITE_NAME } from "@/lib/site";
 
@@ -6,6 +7,7 @@ const PATH = "/en/oldest-towns";
 
 export const metadata = {
   alternates: { canonical: PATH },
+  robots: { index: false, follow: true },
   title: "Japan's Oldest Towns: Where Two in Three Residents Are Over 65 | Japan Municipal Data",
   description:
     "In Nanmoku Village, Gunma, 68.9% of residents are 65 or older and just 2.3% are children — against a national figure of 28.7%. The 10 oldest municipalities in Japan from the 2025 census, and what daily life looks like at the front line of ageing.",
@@ -147,31 +149,14 @@ export default function Page() {
         <p style={para}>
           Age shares are computed from the 2025 national census (Statistics
           Bureau of Japan): residents aged 65+ and under 15 as a share of each
-          municipality&apos;s population, for all 1,740 municipalities. The
+          municipality&apos;s population, for all 1,741 municipalities. The
           full dataset, in Japanese, is behind the{" "}
           <Link prefetch={false} href="/ranking/aging" style={link}>
             ageing-rate ranking
           </Link>
           .
         </p>
-        <p style={{ ...para, marginBottom: 0 }}>
-          More in English:{" "}
-          <Link prefetch={false} href="/en/youngest-towns" style={link}>
-            Japan&apos;s youngest towns
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/shrinking-towns" style={link}>
-            The fastest-shrinking towns in Japan
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/future-2050" style={link}>
-            Japan in 2050: the projection map
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/island-villages" style={link}>
-            Life on Japan&apos;s island villages
-          </Link>
-        </p>
+        <RepresentativeLinks current="oldest-towns" />
       </section>
 
       <p style={{ fontSize: 12, color: "#9ca3af" }}>

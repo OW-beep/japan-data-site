@@ -20,7 +20,7 @@ const RANKING_BY_LABEL: Record<string, string> = {
  *
  * 監査で「次の行動に寄与するきっかけ」が japan-data 側の弱みだったため、
  * ページを読んだ後に読者が取りうる行動(比べる・順位表で確認する・県内を見る・
- * レポートで深掘りする)を、末尾に共通ブロックとして置く。
+ * )を、末尾に共通ブロックとして置く。
  * ランキングへのリンクは、その自治体で際立つ指標(insight.standouts)に合わせて変える。
  */
 export default function CityNextSteps({ code, cityName, pref }: Props) {
@@ -50,12 +50,6 @@ export default function CityNextSteps({ code, cityName, pref }: Props) {
       title: `${pref}の自治体を見る`,
       desc: `同じ${pref}の自治体のデータと県内順位を一覧できます。近くの街との違いを見る入口に。`,
       href: `/prefecture/${encodeURIComponent(pref)}`,
-    },
-    {
-      icon: "📄",
-      title: "自治体調査レポートで深掘りする",
-      desc: "数字の背景まで知りたいときは、1自治体を17ページ前後で分析した調査レポート(無料サンプルあり)が使えます。",
-      href: "/reports",
     },
   ];
 

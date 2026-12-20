@@ -37,29 +37,63 @@ export default function RankingInsightFAQ({
   if (items.length === 0) return null;
 
   const top = items[0];
-  const bottom = items[items.length - 1];
   const count = totalCount ?? items.length;
 
-  const faq = [
+  // 固定3問(1位/最下位/対象数)をやめ、この指標の分布で目立つ事実から問いを選ぶ。
+  const nums = items
+    .map((it) => Number(String(it.displayValue).replace(/[^0-9.\-]/g, "")))
+    .filter((v) => Number.isFinite(v));
+  const sorted = [...nums].sort((a, b) => a - b);
+  const median = sorted.length ? sorted[Math.floor(sorted.length / 2)] : null;
+  const zeroCount = nums.filter((v) => v === 0).length;
+  const prefOf = (name: string) => name.split(/[\s　]/)[0];
+  const top50 = items.slice(0, 50);
+  const prefCounts = new Map<string, number>();
+  for (const it of top50) prefCounts.set(prefOf(it.name), (prefCounts.get(prefOf(it.name)) ?? 0) + 1);
+  const [topPref, topPrefCount] = [...prefCounts.entries()].sort((a, b) => b[1] - a[1])[0] ?? ["", 0];
+  const tenth = items[9];
+
+  const candidates: { q: string; a: string; salience: number }[] = [
     {
       q: `${metricName}ランキングで1位はどこですか？`,
-      a: `${top.name}です(${top.displayValue})。${
-        topNote ?? ""
-      }`.trim(),
-    },
-    ...(items.length > 1
-      ? [
-          {
-            q: `${metricName}が最も低い(少ない)のはどこですか？`,
-            a: `今回のランキングの中では${bottom.name}です(${bottom.displayValue})。`,
-          },
-        ]
-      : []),
-    {
-      q: `このランキングは何${unitLabel}を対象にしていますか？`,
-      a: `全国${count.toLocaleString()}${unitLabel}を対象に集計しています。`,
+      a: `${top.name}です(${top.displayValue})。${topNote ?? ""}`.trim(),
+      salience: 0.5,
     },
   ];
+  if (median != null && nums.length >= 20) {
+    candidates.push({
+      q: `${metricName}の真ん中（中央値）はどれくらいですか？`,
+      a: `表示対象${items.length.toLocaleString()}${unitLabel}の中央値は約${median.toLocaleString()}です。1位の${top.displayValue}と比べると、順位表の上位が全体からどれだけ離れているかが分かります。`,
+      salience: 0.8,
+    });
+  }
+  if (zeroCount >= 3) {
+    candidates.push({
+      q: `${metricName}が0の${unitLabel}はいくつありますか？`,
+      a: `${zeroCount.toLocaleString()}${unitLabel}です（表示対象の${((zeroCount / items.length) * 100).toFixed(1)}%）。0が多い指標では、上位の順位よりも「0かどうか」が実態を分けます。`,
+      salience: zeroCount / items.length + 0.6,
+    });
+  }
+  if (top50.length >= 20 && topPrefCount >= 5) {
+    candidates.push({
+      q: `${metricName}の上位に多い都道府県はどこですか？`,
+      a: `上位${top50.length}のうち${topPrefCount}${unitLabel}が${topPref}です。地域の偏りがある指標なので、全国順位と県内順位を分けて読むのが合っています。`,
+      salience: topPrefCount / top50.length + 0.4,
+    });
+  }
+  if (tenth) {
+    candidates.push({
+      q: `${metricName}で10位はどこですか？1位との差は？`,
+      a: `10位は${tenth.name}(${tenth.displayValue})です。1位${top.name}(${top.displayValue})との開きが、上位の詰まり具合を示します。`,
+      salience: 0.45,
+    });
+  }
+  candidates.push({
+    q: `このランキングは何${unitLabel}を対象にしていますか？`,
+    a: `全国${count.toLocaleString()}${unitLabel}を対象に集計しています。`,
+    salience: 0.3,
+  });
+  const faq = candidates.sort((a, b) => b.salience - a.salience).slice(0, 3);
 
   return (
     <section
@@ -73,7 +107,7 @@ export default function RankingInsightFAQ({
       }}
     >
       <h2 style={{ fontSize: 18, marginBottom: 8 }}>
-        Q&amp;A：{metricName}ランキングについて
+        {metricName}について、分布から答える3問
       </h2>
 
       {faq.map((item) => (

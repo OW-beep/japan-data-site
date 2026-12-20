@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 import { notFound } from "next/navigation";
 import { isReleased, releaseDate } from "@/lib/release";
 
@@ -30,6 +31,9 @@ export function generateMetadata() {
   const top = byRate[0];
   const year = use2025 ? "2020→2025" : "最新";
   return {
+    // 100万人都市一覧の記事と対象が重なる薄い記事のためnoindex(follow維持)。
+    // 内容は一覧記事側で読める。
+    robots: { index: false, follow: true },
     alternates: { canonical: "/articles/million-cities-population-change" },
     title: `100万人都市の人口増減ランキング【2020→2025】増えたのは${inc.length}市`,
     description: `令和2年と令和7年の国勢調査を比べて、人口100万人以上の${million.length}都市の人口がどう変わったかを調べました。増えた都市・減った都市、100万人まであと一歩の千葉市の見通し、政令指定都市20市の増減ランキングまで。`,
@@ -94,6 +98,7 @@ export default function Page() {
         value: `${sign(changePct(c))}${changePct(c).toFixed(1)}%`,
       }))}
     >
+      <ArticleDataNote slug="million-cities-population-change" />
       <div style={box}>
         <h2>{n}都市の人口増減(増加率順)</h2>
         <div style={{ overflowX: "auto" }}>
@@ -204,7 +209,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>Q&amp;A</h2>
+        <h2>100万人都市の人口は増えた?減った?(2020→2025)の疑問に答える</h2>
         {faq.map((f) => (
           <p key={f.q}>
             <strong>Q. {f.q}</strong>

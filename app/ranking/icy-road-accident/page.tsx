@@ -6,9 +6,9 @@ import AdSense from "../../../components/AdSense";
 import DataAsOf from "../../../components/DataAsOf";
 import RankingEditorial from "../../../components/ranking/RankingEditorial";
 import RankingCommentary from "../../../components/ranking/RankingCommentary";
+import RankingTools from "../RankingTools";
 import JsonLd from "../../../components/JsonLd";
 import CompareCTA from "../../../components/CompareCTA";
-import RakutenGifts from "../../../components/RakutenGifts";
 import { dataSources } from "../../../lib/dataSources";
 import { getMunicipalities } from "../../../lib/municipalities";
 import {
@@ -20,8 +20,8 @@ import {
 } from "../../../lib/trafficAccident";
 import { withTop1 } from "@/lib/rankingMeta";
 
-/** 楽天ブロックの取得に失敗しても、6時間以内に自動で再生成されるようにする */
-export const revalidate = 21600;
+/** データ更新を反映するため、24時間以内に自動で再生成されるようにする */
+export const revalidate = 86400;
 
 const MIN_ACCIDENTS = 50;
 
@@ -34,7 +34,8 @@ const baseMetadata: Metadata = {
     "凍結・積雪路面の事故が多い市区町村ランキング｜雪道・凍結路の人身事故の割合【令和7年】",
   description:
     "警察庁の交通事故統計オープンデータ(令和7年)をもとに、人身事故のうち路面が凍結・積雪していた事故の割合を市区町村別に比較。雪道・凍結路の事故が多い自治体がわかります。",
-  robots: healthy() ? undefined : { index: false, follow: true },
+  // v52: 事故の入口は市区町村別ランキングに集約しnoindex(follow維持)。凍結・積雪割合の表と道具は残す。
+  robots: { index: false, follow: true },
 };
 
 export function generateMetadata() {
@@ -112,6 +113,8 @@ export default function IcyRoadAccidentRankingPage() {
         <p style={{ margin: "0 0 10px" }}>
           この割合は雪の多さだけでなく、冬の交通量や道路環境も映します。割合の高い地域は、冬の装備や運転への備えが日常の一部になっている地域でもあります。冬に訪れる際の心構えの目安として、また移住先の冬の暮らしを想像する材料としてご覧ください。
         </p>
+              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}凍結・積雪路面の事故割合は、雪の多さだけでなく冬の交通量や道路環境も映します。全国の人身事故に占める割合は1.5%ですが、黒石市36.4%、五所川原市33.3%、小樽市30.3%と、雪国では人身事故の約3件に1件が凍結・積雪路面で起きています。対象751自治体のうち406では凍結・積雪路面の事故が1件もありませんでした。件数そのものの多さとは別の物差しである点に注意してください。</p>
+        <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}冬に訪れる際の心構えや、移住先の冬の暮らしを想像する材料として使ってください。割合が高い地域では、スタッドレスタイヤや除雪体制が前提の暮らしになります。出典は警察庁「交通事故統計情報のオープンデータ」令和7年で、人身事故が50件以上の市区町村が対象です。物損事故は含みません。人口あたりの事故件数は市区町村別交通事故ランキングで確認できます。単年の降雪状況で割合は振れるため、複数年の傾向として読むのが適切です。</p>
       </RankingEditorial>
 
       <MetricBox
@@ -143,11 +146,6 @@ export default function IcyRoadAccidentRankingPage() {
       </section>
 
       <AdSense />
-
-      <RakutenGifts
-        keyword="スノーブラシ"
-        heading="冬の車の備えに:スノーブラシなどを楽天市場で見る"
-      />
 
       <h2 style={{ fontSize: 22, margin: "32px 0 12px" }}>
         凍結・積雪路面の事故の割合が高い自治体 上位100
@@ -208,7 +206,8 @@ export default function IcyRoadAccidentRankingPage() {
       />
 
       <CompareCTA />
-          <RankingCommentary slug="icy-road-accident" />
+          <RankingTools slug="icy-road-accident" />
+      <RankingCommentary slug="icy-road-accident" />
 
     </main>
   );

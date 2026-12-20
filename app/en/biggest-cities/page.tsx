@@ -1,4 +1,5 @@
 import Link from "next/link";
+import RepresentativeLinks from "../RepresentativeLinks";
 
 import { SITE_NAME } from "@/lib/site";
 
@@ -6,6 +7,7 @@ const PATH = "/en/biggest-cities";
 
 export const metadata = {
   alternates: { canonical: PATH },
+  robots: { index: false, follow: true },
   title: "Japan's Biggest Cities in 2025, Ranked: Yokohama (3.75 Million) Is No. 1 | Japan Municipal Data",
   description:
     "Yokohama (3.75 million) is Japan's largest city — because Tokyo's 23 wards, 9.94 million people, count separately. The top 14 municipalities in the 2025 census with growth and ageing compared: Fukuoka is booming, Kitakyushu is the oldest big city in Japan.",
@@ -150,24 +152,7 @@ export default function Page() {
           </Link>
           .
         </p>
-        <p style={{ ...para, marginBottom: 0 }}>
-          More in English:{" "}
-          <Link prefetch={false} href="/en/tokyo-wards" style={link}>
-            Tokyo&apos;s 23 wards, compared
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/daytime-population" style={link}>
-            Daytime population extremes
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/growing-towns" style={link}>
-            Japan is shrinking — but these towns are growing
-          </Link>
-          {" · "}
-          <Link prefetch={false} href="/en/company-towns" style={link}>
-            Where Japan&apos;s new companies are born
-          </Link>
-        </p>
+        <RepresentativeLinks current="biggest-cities" />
       </section>
 
       <p style={{ fontSize: 12, color: "#9ca3af" }}>

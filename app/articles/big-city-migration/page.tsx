@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArticleDataNote from "@/lib/ArticleDataNote";
 
 import ArticleLayout from "@/components/ArticleLayout";
 import AffiliateSlot from "@/components/AffiliateSlot";
@@ -11,8 +12,8 @@ import { BOOKS } from "@/lib/amazonBooks";
 import { getMunicipalities } from "@/lib/municipalities";
 import { isDesignatedCity } from "@/lib/designatedCities";
 
-/** 楽天ブロックの取得に失敗しても、6時間以内に自動で再生成されるようにする */
-export const revalidate = 21600;
+/** 楽天ブロックの取得に失敗しても、24時間以内に自動で再生成されるようにする */
+export const revalidate = 86400;
 
 export const metadata = {
   alternates: { canonical: "/articles/big-city-migration" },
@@ -104,6 +105,7 @@ export default function Page() {
         value: `${sign(r.netRate)}%`,
       }))}
     >
+      <ArticleDataNote slug="big-city-migration" />
       <p style={prNote}>
         ※本記事には広告(PR)が含まれます。広告を経由して購入された場合、
         当サイトが報酬を受け取ることがあります。データの分析内容は、広告主の
@@ -215,7 +217,7 @@ export default function Page() {
       </div>
 
       <div style={box}>
-        <h2>データを読むときの注意点</h2>
+        <h2>引っ越し先に選ばれている大都市はどこの数字の限界と、確かめ方</h2>
 
         <ul>
           <li>1年分の移動の数字です。年によって順位が入れ替わることがあります。</li>
@@ -284,8 +286,23 @@ export default function Page() {
         }}
       />
 
-      <div style={box}>
-        <h2>まとめ</h2>
+            <div style={box}>
+        <h2>転入超過率と人数、政令指定都市20市と東京23区で見え方が変わる理由</h2>
+        <p>政令指定都市20市と東京23区を転入超過率で比べると、人口の小さい区ほど率が大きく出やすく、人数で比べると横浜市や大阪市のような大規模都市が上位に来ます。どちらが正しい見方ということはなく、「その街の規模に対してどれだけ人が増えているか」を見るなら率、「実際にどれだけの人が動いたか」を見るなら人数が向いています。引っ越し先の候補として街の勢いを測るなら率、住宅需要や混雑の変化を考えるなら人数、という使い分けが実務的です。</p>
+        <p>注意したいのは、転入超過が住宅供給のタイミングに強く左右される点です。大規模マンションの竣工が重なった年は転入が跳ね上がりますが、翌年も続くとは限りません。逆に、再開発の工事期間中は一時的に転出が増えることもあります。単年の順位で「選ばれている街」と断定せず、数年続けて超過しているかを確認してください。東京23区でも転入超過の区と転出超過の区が混在しており、都心回帰が一様に進んでいるわけではありません。</p>
+        <p>転入超過の内訳を年齢で分けることも重要です。20代の転入が多い都市は進学・就職の受け皿として機能しており、子育て世代の転入が多い都市は住宅取得の受け皿として機能しています。同じ転入超過でも、街に求められる行政サービスはまったく違います。政令指定都市と東京23区では人口規模の桁が違うため、率と人数のどちらで見るかで印象が大きく変わる点も押さえてください。引っ越し先を検討する際は、転入超過の大きさそのものより、自分と同じ世代や世帯構成の人が集まっているかどうかが、暮らしの実感に直結します。社会増減率や20代純移動率のランキングと往復しながら、候補地の性格を把握してください。人数と率の両方を見る習慣が、都市の勢いを誤読しないための基本です。</p>
+        <ol>
+          <li>気になる都市の転入超過率と人数の両方を確認する</li>
+          <li>直近数年で超過が続いているか、単年の跳ね上がりでないかを見る</li>
+          <li>20代純移動率で、若い世代の動きと全体の動きが一致するか確かめる</li>
+          <li>人口の入れ替わり率で、増減の裏にある出入りの激しさも把握する</li>
+        </ol>
+        <p>転入・転出の原典は総務省統計局の住民基本台帳人口移動報告です。住民票を移さない学生などは捉えきれないため、実際の人の動きとは差が出る場合があります。</p>
+        <p>出典の確認先：<a href="https://www.stat.go.jp/data/idou/index.html" target="_blank" rel="noopener noreferrer" style={link}>総務省統計局「住民基本台帳人口移動報告」</a></p>
+      </div>
+
+<div style={box}>
+        <h2>引っ越し先に選ばれている大都市はどこ、結局どう読めばよいか</h2>
 
         <p>
           政令指定都市{designated.length}市のうち、転入超過は{gain.length}市、転出超過は
