@@ -96,6 +96,7 @@ export default function IncomeRankingPage() {
 
           <RankingInsightFAQ
             metricName="平均年収"
+            totalCount={ranking.length}
             unitLabel="都道府県"
             items={ranking.map((r) => ({
               name: r.pref,

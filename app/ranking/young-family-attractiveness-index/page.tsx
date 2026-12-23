@@ -21,7 +21,8 @@ export const metadata: Metadata = {
 };
 
 export default function YoungFamilyRankingPage() {
-  const ranking = getYoungFamilyAttractivenessScores().slice(0, 100);
+  const allScores = getYoungFamilyAttractivenessScores();
+  const ranking = allScores.slice(0, 100);
 
   return (
     <main style={{ maxWidth: 900, margin: "0 auto", padding: 24 }}>
@@ -60,7 +61,6 @@ export default function YoungFamilyRankingPage() {
         <p style={{ margin: "0 0 10px" }}>
           一方、下位には一宮町、白子町、岬町といった沿岸の町が並びます。この指数は相対的なスコアで、保育環境そのものは<a href="/ranking/daycare" style={{ color: "#2563eb" }}>保育所のランキング</a>など個別の指標でも確認できます。数字の背景にある「人の動き」とあわせて読むと、いまの人の動きの姿が見えてきます。
         </p>
-              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}子育て世代吸引力指数は、保育の受け皿、20代の純移動、婚姻の動きを合成した独自指数です。墨田区、中央区、台東区、千代田区、品川区と東京の区が上位を占めました。この指数は相対的なスコアであり、保育環境そのものは保育園あたり子ども人口など個別の指標でも確認できます。</p>
         <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}子育て世帯の移住先選びでは、スコアの順位よりも、保育の入りやすさ、住宅価格、通勤アクセスといった個別条件を優先してください。都心の上位は若い世代の流入が評価を押し上げている面があり、住宅コストの高さは指数に含まれていません。元データの時点は指標ごとに異なります。計算方法はデータの出典と算出方法のページで確認できます。数字の背景にある人の動きとあわせて読むと、いまの人の動きの姿が見えてきます。</p>
       </RankingEditorial>
 
@@ -68,6 +68,7 @@ export default function YoungFamilyRankingPage() {
 
       <RankingInsightFAQ
         metricName="子育て世代吸引力指数"
+        totalCount={allScores.length}
         items={ranking.map((c) => ({
           name: c.name,
           displayValue: `${c.score.toFixed(2)}`,

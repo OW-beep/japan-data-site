@@ -18,7 +18,15 @@ export const metadata = {
 
 export default function Page() {
   // 令和7年国勢調査(取れていなければ令和2年)の年齢別人口で計算する
-  const ranking = getAgeRows().rows.map((c) => ({
+  const allRows = getAgeRows().rows;
+  // 全国平均の定義: 人口加重平均(全人口を合算)と、自治体を等しく数えた単純平均
+  const weightedAverage =
+    (allRows.reduce((sum, c) => sum + c.elderly, 0) /
+      allRows.reduce((sum, c) => sum + c.pop, 0)) *
+    100;
+  const simpleAverage =
+    allRows.reduce((sum, c) => sum + c.elderlyRate, 0) / allRows.length;
+  const ranking = allRows.map((c) => ({
     ...c,
     population: c.pop,
     elderlyPopulation: c.elderly,
@@ -158,10 +166,11 @@ export default function Page() {
         </p>
 
         <p>
-          全国の高齢化率は、市区町村単位の単純平均では
-          約36.6%であり、これは人口で重み付けした
-          全国計の高齢化率(28.7%)より
-          7.9ポイント高くなっています。
+          全国の高齢化率は、全{allRows.length.toLocaleString()}市区町村を
+          1つずつ等しく数えた単純平均では約{simpleAverage.toFixed(1)}%であり、
+          これは全人口を合算した人口加重平均の全国計
+          ({weightedAverage.toFixed(1)}%)より
+          {(simpleAverage - weightedAverage).toFixed(1)}ポイント高くなっています。
           これは、人口の少ない町村ほど高齢化率が高い傾向にあり、
           単純平均では小規模自治体の影響が大きく出るためです。
           なお、本記事で紹介するTOP50の平均は

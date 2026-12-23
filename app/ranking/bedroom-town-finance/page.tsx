@@ -22,7 +22,8 @@ export const metadata: Metadata = {
 };
 
 export default function BedroomTownFinanceRankingPage() {
-  const ranking = getBedroomTownFinanceScores().slice(0, 100);
+  const allScores = getBedroomTownFinanceScores();
+  const ranking = allScores.slice(0, 100);
 
   return (
     <main style={{ maxWidth: 900, margin: "0 auto", padding: 24 }}>
@@ -70,6 +71,7 @@ export default function BedroomTownFinanceRankingPage() {
 
       <RankingInsightFAQ
         metricName="ベッドタウン財政力スコア"
+        totalCount={allScores.length}
         items={ranking.map((c) => ({
           name: c.name,
           displayValue: `昼夜比${c.dayNightRatio.toFixed(1)} / 財政力${c.score.toFixed(2)}`,

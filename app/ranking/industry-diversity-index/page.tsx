@@ -21,7 +21,8 @@ export const metadata: Metadata = {
 };
 
 export default function IndustryDiversityRankingPage() {
-  const ranking = getIndustryDiversityScores().slice(0, 100);
+  const allScores = getIndustryDiversityScores();
+  const ranking = allScores.slice(0, 100);
 
   return (
     <main style={{ maxWidth: 900, margin: "0 auto", padding: 24 }}>
@@ -68,6 +69,7 @@ export default function IndustryDiversityRankingPage() {
 
       <RankingInsightFAQ
         metricName="産業多様性指数"
+        totalCount={allScores.length}
         items={ranking.map((c) => ({
           name: c.name,
           displayValue: `${c.score.toFixed(3)}(${c.dominantLabel}${c.dominantShare.toFixed(0)}%)`,

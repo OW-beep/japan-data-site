@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import OperatorMark from "@/components/OperatorMark";
 import ShowcaseArticles from "@/components/ShowcaseArticles";
-import { articleEntries } from "@/lib/articles";
+import { articleEntries, NOINDEX_ARTICLE_SLUGS } from "@/lib/articles";
 import { getMunicipalities2025 } from "@/lib/city2025";
 import { COMMENTARY } from "@/lib/rankingCommentary";
 import { AGRI_PUBLISHED } from "@/lib/agriOutput";
@@ -15,6 +15,15 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
+  // 記事の実数: 全件(articleEntries)には、代表記事へ統合・集約した
+  // 補助記事(NOINDEX_ARTICLE_SLUGS)も含まれる。補助記事は検索の入口を
+  // 代表記事に集約するためnoindexとし、sitemapにも載せていない。
+  // そのため「全件」と「sitemap掲載件数」は一致しない。
+  const mainArticleCount = articleEntries.filter(
+    (a) => !NOINDEX_ARTICLE_SLUGS.has(a.slug)
+  ).length;
+  const auxiliaryArticleCount = articleEntries.length - mainArticleCount;
+
   return (
     <main style={wrap}>
       <h1 style={h1}>このサイトについて</h1>
@@ -143,6 +152,14 @@ export default function Page() {
           </div>
         ))}
       </div>
+      <p style={p}>
+        データ分析記事は全{articleEntries.length}本で、内訳は代表記事
+        {mainArticleCount}本と、代表記事へ統合・集約した補助記事
+        {auxiliaryArticleCount}本です。補助記事は内容が代表記事と
+        重なるため、検索エンジン向けにはnoindexとし、サイトマップ
+        (sitemap.xml)にも載せていません。そのため、サイトマップに
+        掲載される記事は代表記事の{mainArticleCount}本です。
+      </p>
       <p style={p}>
         すべての自治体ページに、その自治体の順位・全国や県内での位置づけ・将来推計など、
         収録データから計算した読み解きを載せています。数値の出典と算出方法は

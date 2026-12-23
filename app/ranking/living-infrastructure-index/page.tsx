@@ -17,7 +17,8 @@ export const metadata: Metadata = {
 };
 
 export default function LivingInfrastructureRankingPage() {
-  const ranking = getLivingInfrastructureScores().slice(0, 100);
+  const allScores = getLivingInfrastructureScores();
+  const ranking = allScores.slice(0, 100);
 
   return (
     <main style={{ maxWidth: 900, margin: "0 auto", padding: 24 }}>
@@ -56,7 +57,6 @@ export default function LivingInfrastructureRankingPage() {
         <p style={{ margin: "0 0 10px" }}>
           この指数は施設の絶対数ではなく「人口あたりの厚み」を見るため、人口の少ない自治体ほど数字が動きやすい面があります。空き家率の高さはマイナスに働きます。買い物の場や集いの場への近さという、暮らしの実感に近い部分を切り取った指標としてご覧ください。
         </p>
-              <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}生活基盤充実度指数は、商業集積・公民館数・空き家率を合成した独自指数です。千代田区が突出した1位、2位に尾花沢市が入るように、人口あたりの施設の厚みを評価する設計のため、大きな施設がなくても地域の拠点が細かく置かれた市町村が上位に来ます。施設の絶対数ではなく「人口あたりの厚み」を見るため、人口の少ない自治体ほど数字が動きやすい面があります。空き家率の高さはマイナスに働きます。買い物の場や集いの場への近さという、暮らしの実感に近い部分を切り取った指標です。</p>
         <p style={{ margin: "0 0 10px" }}>{/* v49-editorial */}合成指数の読み方として、どの要素で評価されているかを確認することが大切です。商業集積で上位に来る自治体と、公民館の細かさで評価される自治体では、暮らしの性格が異なります。移住先選びでは、大型小売店や高齢者あたり小売店数、空き家率といった個別指標と往復して確認してください。元データの時点は指標ごとに異なります。計算方法はデータの出典と算出方法のページで確認できます。順位は入口として、実際の買い物環境や移動手段を個別に確かめるのが確実です。</p>
               <p style={{ margin: "0 0 10px" }}>{/* v52-deepening */}上位の顔ぶれは千代田区17.15点、尾花沢市14.78点、大月市8.95点、内子町8.53点と性格が大きく異なります。都心の商業集積で高くなる自治体と、人口あたりの施設の厚みで高くなる地方都市が混在するのがこの指数の特徴です。対象は四つの指標がそろう1,058自治体に限られます。</p>
         <p style={{ margin: "0 0 10px" }}>{/* v52-deepening */}誤解しやすいのは、暮らしやすさの総合評価として読むことです。店や公民館の数だけで距離や質は測れず、観光地や都心部では住民以外の利用者の分も数字に入ります。空き家率が高い別荘地は、生活の基盤が整っていてもスコアが下がる場合があります。</p>
@@ -69,6 +69,7 @@ export default function LivingInfrastructureRankingPage() {
 
       <RankingInsightFAQ
         metricName="生活基盤充実度指数"
+        totalCount={allScores.length}
         items={ranking.map((c) => ({
           name: c.name,
           displayValue: `${c.score.toFixed(2)}`,

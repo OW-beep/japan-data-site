@@ -426,7 +426,7 @@ export default function FunabashiDeepDive() {
 
       {/* ============ 2. 独自見解 ============ */}
       <section style={card}>
-        <h2 style={h2}>編集部の読み解き</h2>
+        <h2 style={h2}>運営者の読み解き</h2>
 
         <h3 style={h3}>「プラトー型」の大都市 ― ピークが遅く、その後もほぼ横ばい</h3>
         <p style={p}>

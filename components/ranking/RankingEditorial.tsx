@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
  * ランキングページ冒頭の「読み解き」欄。
  *
  * 表だけのページにしないため、指標の構造や誤読しやすい点を
- * 編集部が文章で補うための共通枠。本文は各ページ側で書く
+ * 運営者が文章で補うための共通枠。本文は各ページ側で書く
  * (自動生成文は入れない)。
  */
 export default function RankingEditorial({ children }: { children: ReactNode }) {

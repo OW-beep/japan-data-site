@@ -7,6 +7,10 @@ type Props = {
   /** 見出し(例:「楽天市場で見る」) */
   heading?: string;
   hits?: number;
+  /** 金額の意味(例:ふるさと納税なら「寄付額」) */
+  priceLabel?: string;
+  /** ブロックを小さく見せる(トップページ用) */
+  compact?: boolean;
 };
 
 /**
@@ -19,8 +23,16 @@ type Props = {
  * ページ数が多い場所(自治体ページ)では、ビルド時のAPI呼び出しを避けるため
  * components/city/LazyGifts.tsx を使う。
  */
-export default async function RakutenGifts({ keyword, heading = "楽天市場で見る", hits = 5 }: Props) {
+export default async function RakutenGifts({
+  keyword,
+  heading = "楽天市場で見る",
+  hits = 5,
+  priceLabel,
+  compact = false,
+}: Props) {
   const items = await searchRakutenItems(keyword, hits);
   if (!items || items.length === 0) return null;
-  return <RakutenGiftsView items={items} heading={heading} />;
+  return (
+    <RakutenGiftsView items={items} heading={heading} priceLabel={priceLabel} compact={compact} />
+  );
 }

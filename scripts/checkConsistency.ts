@@ -43,6 +43,8 @@ const ALLOW_OLD_BASE: Record<string, string> = {
     "医師数ランキングの実母数1,740(分母は2020年国勢調査人口で、人口0の双葉町を除く旨を本文に明記済み)",
   "lib/dataSources.ts":
     "医師数ランキングの実母数1,740の出典表示(双葉町除外と分母の基準年を明記済み)",
+  "app/methodology/page.tsx":
+    "母数の定義一覧として1,740(双葉町除外)と1,717(PDFサンプル制作時点)の定義・除外理由を明記済み",
   "scripts/checkConsistency.ts": "このスクリプト自身の説明文",
 };
 

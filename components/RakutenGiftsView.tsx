@@ -4,13 +4,31 @@ import type { RakutenItem } from "@/lib/rakuten";
  * 楽天市場の商品ブロックの見た目だけ(データ取得なし)。
  * サーバー側の RakutenGifts と、スクロールして見えたときに取得する LazyGifts の両方で使う。
  */
-export default function RakutenGiftsView({ items, heading = "楽天市場で見る" }: { items: RakutenItem[]; heading?: string }) {
+export default function RakutenGiftsView({
+  items,
+  heading = "楽天市場で見る",
+  priceLabel,
+  compact = false,
+}: {
+  items: RakutenItem[];
+  heading?: string;
+  /** 金額の意味(例:ふるさと納税なら「寄付額」)。商品名中の金額表記と混同させないため */
+  priceLabel?: string;
+  /** トップページなど、ブロックを小さく見せたい場所用 */
+  compact?: boolean;
+}) {
   return (
-    <div style={wrap}>
+    <div style={compact ? { ...wrap, padding: "12px 14px" } : wrap}>
       <div style={badge}>PR</div>
       <div style={title}>{heading}</div>
 
-      <div style={grid}>
+      <div
+        style={
+          compact
+            ? { ...grid, gridTemplateColumns: "repeat(auto-fill, minmax(100px, 120px))", gap: 10 }
+            : grid
+        }
+      >
         {items.map((item) => (
           <a
             key={item.url}
@@ -38,7 +56,7 @@ export default function RakutenGiftsView({ items, heading = "楽天市場で見�
             <div style={itemName}>{item.name}</div>
             <div style={priceRow}>
               <span style={price}>
-                ¥{item.price.toLocaleString()}
+                {priceLabel ? `${priceLabel} ` : ""}¥{item.price.toLocaleString()}
               </span>
               <span style={shop}>{item.shopName}</span>
             </div>
@@ -48,8 +66,9 @@ export default function RakutenGiftsView({ items, heading = "楽天市場で見�
 
       <p style={disclosure}>
         本ブロックは楽天市場のアフィリエイトプログラムを利用しており、
-        表示価格や在庫状況は変動する場合があります。最新の情報は商品
-        ページでご確認ください。
+        商品名は表示用に短く整えています。表示金額
+        {priceLabel ? `(${priceLabel})` : ""}や在庫状況は変動する場合が
+        あります。最新の情報は商品ページでご確認ください。
       </p>
     </div>
   );

@@ -44,7 +44,15 @@ export default function RankingInsightFAQ({
     .map((it) => Number(String(it.displayValue).replace(/[^0-9.\-]/g, "")))
     .filter((v) => Number.isFinite(v));
   const sorted = [...nums].sort((a, b) => a - b);
-  const median = sorted.length ? sorted[Math.floor(sorted.length / 2)] : null;
+  const median = sorted.length
+    ? sorted.length % 2 === 1
+      ? sorted[Math.floor(sorted.length / 2)]
+      : (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2
+    : null;
+  // items が上位だけの切り取り(top100等)のとき、その中央値・0件割合は
+  // 全対象の分布ではない(例: 財政健全度は全1,552の中央値-0.34に対し
+  // 上位100の中央値は5.33)。母数全体が渡された場合だけ分布の問いを出す。
+  const isFullPopulation = totalCount != null && items.length >= totalCount;
   const zeroCount = nums.filter((v) => v === 0).length;
   const prefOf = (name: string) => name.split(/[\s　]/)[0];
   const top50 = items.slice(0, 50);
@@ -60,17 +68,17 @@ export default function RankingInsightFAQ({
       salience: 0.5,
     },
   ];
-  if (median != null && nums.length >= 20) {
+  if (isFullPopulation && median != null && nums.length >= 20) {
     candidates.push({
       q: `${metricName}の真ん中（中央値）はどれくらいですか？`,
-      a: `表示対象${items.length.toLocaleString()}${unitLabel}の中央値は約${median.toLocaleString()}です。1位の${top.displayValue}と比べると、順位表の上位が全体からどれだけ離れているかが分かります。`,
+      a: `対象${count.toLocaleString()}${unitLabel}全体の中央値は約${median.toLocaleString()}です。1位の${top.displayValue}と比べると、順位表の上位が全体からどれだけ離れているかが分かります。`,
       salience: 0.8,
     });
   }
-  if (zeroCount >= 3) {
+  if (isFullPopulation && zeroCount >= 3) {
     candidates.push({
       q: `${metricName}が0の${unitLabel}はいくつありますか？`,
-      a: `${zeroCount.toLocaleString()}${unitLabel}です（表示対象の${((zeroCount / items.length) * 100).toFixed(1)}%）。0が多い指標では、上位の順位よりも「0かどうか」が実態を分けます。`,
+      a: `${zeroCount.toLocaleString()}${unitLabel}です（対象全体の${((zeroCount / items.length) * 100).toFixed(1)}%）。0が多い指標では、上位の順位よりも「0かどうか」が実態を分けます。`,
       salience: zeroCount / items.length + 0.6,
     });
   }
@@ -90,7 +98,10 @@ export default function RankingInsightFAQ({
   }
   candidates.push({
     q: `このランキングは何${unitLabel}を対象にしていますか？`,
-    a: `全国${count.toLocaleString()}${unitLabel}を対象に集計しています。`,
+    a:
+      count > items.length
+        ? `対象は全国${count.toLocaleString()}${unitLabel}で、このページには上位${items.length.toLocaleString()}${unitLabel}を表示しています。`
+        : `全国${count.toLocaleString()}${unitLabel}を対象に集計しています。`,
     salience: 0.3,
   });
   const faq = candidates.sort((a, b) => b.salience - a.salience).slice(0, 3);

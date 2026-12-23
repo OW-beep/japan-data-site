@@ -4,7 +4,6 @@ import AdSense from "../../../components/AdSense";
 import DataAsOf from "../../../components/DataAsOf";
 import CompareCTA from "../../../components/CompareCTA";
 import JsonLd from "../../../components/JsonLd";
-import RankingInsightFAQ from "../../../components/ranking/RankingInsightFAQ";
 import Link from "next/link";
 import { getCorporateGrowthRanking } from "../../../lib/corporateRegistration";
 
@@ -91,16 +90,6 @@ export default function Page() {
       </RankingEditorial>
 
       <AdSense />
-
-      <RankingInsightFAQ
-        metricName="新設法人純増数"
-        items={ranking.slice(0, 10).map((c) => ({
-          name: c.name,
-          displayValue: `${c.netGrowth.toLocaleString()}件`,
-        }))}
-        totalCount={ranking.length}
-        topNote="新設法人数が閉鎖法人数を大きく上回っており、企業活動が活発な地域であることを示します。"
-      />
 
       <div style={{ marginTop: 20 }}>
         <table style={{ width: "100%", borderCollapse: "collapse" }}>

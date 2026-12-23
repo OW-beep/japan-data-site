@@ -267,10 +267,11 @@ export default async function Home() {
       <RankingSection />
 
       {/* ふるさと納税の案内(広告)。サイトの主役は独自分析と比較ツールであり、
-          商品ブロックが目的に見えないよう最下部に置き、3点までに絞る。
+          商品ブロックが目的に見えないよう最下部に置き、2点までの
+          コンパクト表示に絞る(v60)。
           A8の枠は lib/affiliates.ts の furusato が設定されている間だけ表示される。
           楽天の返礼品ブロックは、APIキーが未設定なら何も表示されない */}
-      <section style={{ maxWidth: 760, margin: "8px auto 0" }}>
+      <section style={{ maxWidth: 640, margin: "8px auto 0" }}>
         <h2 style={{ fontSize: 22, fontWeight: 800, marginBottom: 8 }}>
           ふるさと納税を検討する方へ
         </h2>
@@ -286,7 +287,9 @@ export default async function Home() {
         <RakutenGifts
           keyword="ふるさと納税 返礼品"
           heading="寄付先を決めたら、楽天ふるさと納税で返礼品を見る"
-          hits={3}
+          hits={2}
+          priceLabel="寄付額"
+          compact
         />
       </section>
     </main>

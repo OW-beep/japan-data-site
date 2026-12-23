@@ -278,9 +278,9 @@ export function PrimarySourceQuote({
 }
 
 /**
- * 編集部が実際に絞り込んだ記録。サイトの実データ計算をそのまま表示するため、
+ * 運営者が実際に絞り込んだ記録。サイトの実データ計算をそのまま表示するため、
  * 数値はデータ更新に追随し、読者はCSVと比較ツールで同じ条件を再現できる。
- * 利用者の声や実績ではなく、編集部の作業ログであることを明記する。
+ * 利用者の声や実績ではなく、運営者の作業ログであることを明記する。
  */
 export function EditorialLog({
   title, premise, steps, finalCandidates, checks,
@@ -290,7 +290,7 @@ export function EditorialLog({
 }) {
   return (
     <section style={{ ...card, borderLeft: "4px solid #059669", background: "#ecfdf5" }}>
-      <div style={{ fontWeight: 800, marginBottom: 6 }}>編集部が実際に絞り込んだ記録: {title}</div>
+      <div style={{ fontWeight: 800, marginBottom: 6 }}>運営者が実際に絞り込んだ記録: {title}</div>
       <p style={{ ...p, marginBottom: 8 }}>{premise}</p>
       <ol style={{ ...ol, marginBottom: 8 }}>
         {steps.map((step, i) => <li key={i}>{step}</li>)}
@@ -298,7 +298,7 @@ export function EditorialLog({
       <p style={{ ...p, marginBottom: 8 }}><strong>最終候補(この条件での上位):</strong>{finalCandidates}</p>
       <p style={{ ...p, marginBottom: 0 }}>
         <strong>ここから先に確認すること:</strong>{checks.join(" / ")}。
-        この記録は編集部の作業ログで、読者の活用実績ではありません。条件を変えれば候補は変わります。
+        この記録は運営者の作業ログで、読者の活用実績ではありません。条件を変えれば候補は変わります。
         同じ絞り込みは<Link prefetch={false} href="/data" style={link}>CSVデータ</Link>と
         <Link prefetch={false} href="/compare" style={link}>自治体比較ツール</Link>で再現できます。
       </p>

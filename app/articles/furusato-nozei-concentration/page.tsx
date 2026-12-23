@@ -128,7 +128,9 @@ export default function Page() {
 
         <p>
           総務省の現況調査(令和7年度の受入額)をもとに、全国{sorted.length.toLocaleString()}
-          自治体の受入額を集計しました。受入額の合計は約{oku(total, 0)}億円で、
+          市区町村の受入額を集計しました。受入額の合計は市区町村計で
+          約{oku(total, 0)}億円(都道府県分を含む全国計1兆3,314億円とは
+          対象が異なります)で、シェアの母数はこの市区町村計です。
           上位10自治体だけで<strong>約{share10.toFixed(1)}%</strong>、上位100自治体で
           <strong>約{share100.toFixed(1)}%</strong>を占めています。
         </p>

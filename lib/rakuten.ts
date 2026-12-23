@@ -65,6 +65,30 @@ const ENDPOINT = "https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/2
 /** 表示サイズ(約140px)の2倍強を取得する。楽天のサムネイルは ?_ex=幅x高さ で大きさを指定できる */
 const IMAGE_SIZE = 300;
 
+/**
+ * 楽天の商品名は検索対策の長文(【ふるさと納税】【18000円】…のような
+ * 宣伝文句や金額の羅列)になっていることが多い。そのまま出すと、
+ * 商品名中の金額(例:「18000円」)と実際に表示する価格・寄付額
+ * (例:¥12,000)が食い違って見えるため、表示用に短く整える。
+ *  - 【…】[ … ] の宣伝タグは落とす
+ *  - 「18,000円」「18000円分」「¥18,000」のような金額表記は落とす
+ *    (金額は価格欄の値だけを見せる)
+ *  - 残りが長すぎる場合は途中で切る
+ * 元の商品名はリンク先の商品ページで確認できる。
+ */
+export function cleanRakutenItemName(raw: string): string {
+  const cleaned = raw
+    .replace(/【[^】]*】/g, " ")
+    .replace(/\[[^\]]*\]/g, " ")
+    .replace(/[¥￥]\s*[\d,]+/g, " ")
+    .replace(/[\d,]+\s*万円/g, " ")
+    .replace(/[\d,]+\s*円分?/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const name = cleaned || raw.trim();
+  return name.length > 56 ? `${name.slice(0, 56)}…` : name;
+}
+
 function hiResImage(url: string | undefined | null): string | null {
   if (!url) return null;
   if (/[?&]_ex=\d+x\d+/.test(url)) {
@@ -206,7 +230,7 @@ export async function searchRakutenItems(
     }
 
     const items: RakutenItem[] = data.Items.map((item) => ({
-      name: item.itemName,
+      name: cleanRakutenItemName(item.itemName),
       price: item.itemPrice,
       url: item.affiliateUrl || item.itemUrl,
       imageUrl: hiResImage(item.mediumImageUrls?.[0]),

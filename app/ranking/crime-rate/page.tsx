@@ -102,6 +102,7 @@ export default function CrimeRateRankingPage() {
 
           <RankingInsightFAQ
             metricName="刑法犯認知件数(人口千人あたり)"
+            totalCount={ranking.length}
             unitLabel="都道府県"
             items={ranking.map((r) => ({
               name: r.pref,

@@ -4,7 +4,6 @@ import AdSense from "../../../components/AdSense";
 import DataAsOf from "../../../components/DataAsOf";
 import CompareCTA from "../../../components/CompareCTA";
 import JsonLd from "../../../components/JsonLd";
-import RankingInsightFAQ from "../../../components/ranking/RankingInsightFAQ";
 import Link from "next/link";
 import { getCapitalElevationRanking } from "../../../lib/capitalElevation";
 
@@ -83,16 +82,6 @@ export default function Page() {
       </RankingEditorial>
 
       <AdSense />
-
-      <RankingInsightFAQ
-        metricName="県庁所在地の標高"
-        unitLabel="都道府県"
-        items={ranking.map((c) => ({
-          name: `${c.pref} ${c.city}`,
-          displayValue: `${c.elevationM}m`,
-        }))}
-        topNote="内陸の盆地にあり、周囲を山に囲まれた立地が背景にあります。"
-      />
 
       <div style={{ marginTop: 20 }}>
         <table style={{ width: "100%", borderCollapse: "collapse" }}>

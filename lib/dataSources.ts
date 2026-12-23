@@ -80,10 +80,12 @@ export const dataSources: Record<string, DataSource> = {
   dentist: {
     ...SSDSE_BASE,
     dataYear: "2022年(医師・歯科医師・薬剤師統計)",
+    scope: "対象1,575自治体(2020年国勢調査人口3,000人以上。全1,741市区町村から人口3,000人未満の166自治体を除く)",
   },
   pharmacist: {
     ...SSDSE_BASE,
     dataYear: "2022年(医師・歯科医師・薬剤師統計)",
+    scope: "対象1,575自治体(2020年国勢調査人口3,000人以上。全1,741市区町村から人口3,000人未満の166自治体を除く)",
     notes: "勤務地ベースの集計のため、病院・研究機関・薬局チェーン本部がある自治体に数値が集中しやすい点にご注意ください。",
   },
   hospital: {
@@ -109,7 +111,7 @@ export const dataSources: Record<string, DataSource> = {
     dataYear: FINANCE_INDEX_YEAR
       ? `${FINANCE_INDEX_YEAR}年度決算(3か年平均)`
       : "2018年度決算(3か年平均。取得元のe-Statの表が2018年度までのため。更新作業中)",
-    scope: "全国1,741市区町村",
+    scope: "対象1,718団体(全1,741市区町村から、財政力指数が収録されていない東京23区を除く)",
   },
   "balance-ratio": {
     sourceName: "総務省「地方財政状況調査」(e-Stat)",
@@ -169,7 +171,7 @@ export const dataSources: Record<string, DataSource> = {
     sourceName:
       "e-Stat「社会・人口統計体系」G 文化・スポーツ・市区町村データ(統計表ID: 0000020207)",
     dataYear: "2021年度(社会教育調査、3年ごと実施)",
-    scope: "全国1,741市区町村",
+    scope: "対象1,575自治体(2020年国勢調査人口3,000人以上。全1,741市区町村から人口3,000人未満の166自治体を除く)",
   },
   daycare: {
     sourceName:
@@ -241,7 +243,7 @@ export const dataSources: Record<string, DataSource> = {
     sourceName:
       "統計センター SSDSE-市区町村(SSDSE-A、小売店数)＋e-Stat「社会・人口統計体系」(高齢者人口)",
     dataYear: "小売店数は2021年(経済センサス)、人口は令和2年国勢調査",
-    scope: "全国1,741市区町村",
+    scope: "対象1,575自治体(2020年国勢調査人口3,000人以上。全1,741市区町村から人口3,000人未満の166自治体を除く)",
     notes:
       "小売店の「実際の距離・アクセスのしやすさ」ではなく、人口あたりの店舗数から算出した簡易的な指標です。",
   },

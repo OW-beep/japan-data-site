@@ -5,7 +5,6 @@ import DataAsOf from "../../../components/DataAsOf";
 import CompareCTA from "../../../components/CompareCTA";
 import AffiliateSlot from "../../../components/AffiliateSlot";
 import JsonLd from "../../../components/JsonLd";
-import RankingInsightFAQ from "../../../components/ranking/RankingInsightFAQ";
 import Link from "next/link";
 import { getRealEstatePriceRanking } from "../../../lib/realEstatePrice";
 
@@ -118,17 +117,6 @@ export default function Page() {
       <h2 style={{ fontSize: 22, marginTop: 24, marginBottom: 12 }}>
         宅地(土地)の平米単価 TOP50
       </h2>
-
-      <RankingInsightFAQ
-        metricName="宅地(土地)の平米単価"
-        items={landRanking.slice(0, 10).map((c) => ({
-          name: c.name,
-          displayValue: `${Math.round(
-            (c.landPricePerSqm ?? 0) / 10000
-          ).toLocaleString()}万円/m²`,
-        }))}
-        totalCount={landRanking.length}
-      />
 
       <div style={{ marginTop: 12 }}>
         <table style={{ width: "100%", borderCollapse: "collapse" }}>

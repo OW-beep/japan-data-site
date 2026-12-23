@@ -7,7 +7,6 @@ import DataAsOf from "../../../components/DataAsOf";
 import RankingEditorial from "../../../components/ranking/RankingEditorial";
 import RankingCommentary from "../../../components/ranking/RankingCommentary";
 import RankingTools from "../RankingTools";
-import RankingInsightFAQ from "../../../components/ranking/RankingInsightFAQ";
 import JsonLd from "../../../components/JsonLd";
 import CompareCTA from "../../../components/CompareCTA";
 import { dataSources } from "../../../lib/dataSources";
@@ -163,17 +162,6 @@ export default function LifeExpectancyRankingPage() {
       </section>
 
       <AdSense />
-
-      <RankingInsightFAQ
-        metricName="平均寿命(女性)"
-        unitLabel="市区町村"
-        totalCount={units.length}
-        items={topFemale.slice(0, 10).map((u) => ({
-          name: u.name,
-          displayValue: `女性${u.female.toFixed(1)}歳 / 男性${u.male.toFixed(1)}歳`,
-        }))}
-        topNote="女性の平均寿命が全国で最も長いことを示します。"
-      />
 
       <h2 style={{ fontSize: 22, margin: "32px 0 12px" }}>
         平均寿命が長い市区町村 上位50(女性)
