@@ -113,7 +113,7 @@ export default function CityPrefectureContext({ code }: { code: string }) {
       <p style={p}>
         {ctx.furusatoPerCapita && ctx.furusatoPerCapita.median > 0 && (
           <>
-            ふるさと納税の受入額は住民1人あたり約{n(Math.round(ctx.furusatoPerCapita.value))}円で、
+            ふるさと納税の受入額は住民1人あたり約{n(Math.round(ctx.furusatoPerCapita.value))}円（令和7年度の受入額を2020年国勢調査人口で割った値）で、
             {ctx.pref}内{n(ctx.furusatoPerCapita.rank)}位、県内中央値の約
             {(ctx.furusatoPerCapita.value / ctx.furusatoPerCapita.median).toFixed(1)}倍にあたります。
           </>
@@ -130,7 +130,7 @@ export default function CityPrefectureContext({ code }: { code: string }) {
       </p>
       <p style={note}>
         県内の順位と中央値は当サイトの収録データから算出しています(課税所得は総務省「市町村税課税状況等の調」
-        令和7年度、将来人口は国立社会保障・人口問題研究所の令和5年推計、ふるさと納税は総務省の現況調査、
+        令和7年度、将来人口は国立社会保障・人口問題研究所の令和5年推計、ふるさと納税は総務省の現況調査（1人あたり額の分母は2020年国勢調査人口）、
         昼夜間人口は国勢調査)。
       </p>
     </section>

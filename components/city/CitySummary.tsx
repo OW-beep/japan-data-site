@@ -14,7 +14,9 @@ type Props = {
 
 const n = (v: number) => Math.round(v).toLocaleString("ja-JP");
 const signed = (v: number, digits = 1) =>
-  `${v > 0 ? "+" : ""}${v.toFixed(digits)}`;
+  digits === 0
+    ? `${v > 0 ? "+" : ""}${Math.round(v).toLocaleString("ja-JP")}`
+    : `${v > 0 ? "+" : ""}${v.toFixed(digits)}`;
 
 /**
  * 自治体ページ冒頭 (v57)。
@@ -45,11 +47,12 @@ export default function CitySummary({ city }: Props) {
         <h2 style={h2}>{cityName}の規模を、面積と並べて読む</h2>
         <p style={p}>
           {pref}の{cityName}には{n(city.population)}人が住んでいます
+          （2025年国勢調査）
           {city.area ? (
             <>
-              。市域は{city.area.toLocaleString()}㎢で、単純に割ると1㎢あたり
+              。区域は{city.area.toLocaleString()}㎢で、単純に割ると1㎢あたり
               {density ? n(density) : "—"}人です。この平均は、住んでいる場所の
-              混み具合そのものではありません。山林や水面を含む市域では、
+              混み具合そのものではありません。山林や水面を含む区域では、
               実際の居住地は平均よりずっと密になります
             </>
           ) : null}
@@ -101,9 +104,9 @@ export default function CitySummary({ city }: Props) {
   const second = prefHeavy
     ? `${pref}の中では${ins.prefCount}市区町村中${ins.popRankInPref}位の規模で、県の人口の動きを左右する側の自治体です。全国では${n(ins.total)}市区町村中${ins.popRank}位。高齢化率は${pref}平均${ins.elderlyPref.toFixed(1)}%と比べて${Math.abs(eldGapPref).toFixed(1)}ポイント${eldGapPref >= 0 ? "高く" : "低く"}、県全体の姿とこの街の姿は同じではありません。`
     : density != null && density >= 3000
-      ? `住まい方の密度も特徴です。人口密度は1㎢あたり${n(density)}人（全国${ins.densityRank}位）で、市域の平均としてはかなり密な側に入ります。ただしこれは山林・水面を含む平均なので、駅前と郊外では体感が大きく違います。面積${city.area?.toLocaleString()}㎢のどこに人が集まっているかは、下の地図とあわせて読んでください。`
+      ? `住まい方の密度も特徴です。人口密度は1㎢あたり${n(density)}人（全国${ins.densityRank}位）で、区域全体の平均としてはかなり密な側に入ります。ただしこれは山林・水面を含む平均なので、駅前と郊外では体感が大きく違います。面積${city.area?.toLocaleString()}㎢のどこに人が集まっているかは、下の地図とあわせて読んでください。`
       : density != null && density <= 150
-        ? `面積${city.area?.toLocaleString()}㎢に対して人口密度は1㎢あたり${n(density)}人です。広い市域に人が散らばる形なので、役所・病院・買い物先までの距離は、住む場所ごとに大きく変わります。平均の密度より、集落の位置と移動手段が暮らしを決めます。`
+        ? `面積${city.area?.toLocaleString()}㎢に対して人口密度は1㎢あたり${n(density)}人です。広い区域に人が散らばる形なので、役所・病院・買い物先までの距離は、住む場所ごとに大きく変わります。平均の密度より、集落の位置と移動手段が暮らしを決めます。`
         : ins.financeIndex != null && ins.financeIndex >= 1
           ? `財政の面では、財政力指数が${ins.financeIndex.toFixed(2)}と1.0を超えています（指数のある${n(ins.financeCount)}団体中${ins.financeRank}位）。普通交付税に頼らない水準ですが、それは収入の強さの話で、支出の余裕とは別です。経常収支比率とあわせて下の財政の節で確認してください。`
           : `全国では${n(ins.total)}市区町村中${ins.popRank}位、${pref}内では${ins.prefCount}市区町村中${ins.popRankInPref}位の規模です。高齢化率は${pref}平均${ins.elderlyPref.toFixed(1)}%に対して${Math.abs(eldGapPref).toFixed(1)}ポイント${eldGapPref >= 0 ? "高い" : "低い"}水準で、県の中での立ち位置は全国平均との差とは別の顔を見せます。`;

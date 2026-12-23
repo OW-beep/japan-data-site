@@ -54,7 +54,7 @@ export default function CityNarrative({
     ? `総人口は${signed(dPop)}人（${i.popChangePct > 0 ? "+" : ""}${i.popChangePct.toFixed(1)}%）なのに、15〜64歳の現役世代は概算で${signed(dWork!)}人と逆向きに動いています。総数の増減だけでは、この街の担い手の変化は読めません。`
     : childOpposite
       ? `総人口は${signed(dPop)}人ですが、15歳未満の子どもは概算で${signed(dChd!)}人と逆向きです。保育と学校の需要は総数ではなく、この子どもの実数で決まります。`
-      : `2020年から2025年にかけて、${i.short}の人口は${n(i.pop2020)}人から${n(i.pop)}人へ、${signed(dPop)}人（${i.popChangePct > 0 ? "+" : ""}${i.popChangePct.toFixed(1)}%）動きました。増減率の全国順位は${i.popChangeRank}位/${n(i.total)}です。`;
+      : `2020年から2025年にかけて、${i.short}の人口は${n(i.pop2020)}人から${n(i.pop)}人へ、${signed(dPop)}人（${i.popChangePct > 0 ? "+" : ""}${i.popChangePct.toFixed(1)}%）動きました。増減率の全国順位は${i.popChangeRank}位/${n(i.popChangeTotal)}です（2020年人口が0の双葉町を除く）。`;
 
   const rows =
     dEld != null && dChd != null && dWork != null

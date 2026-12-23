@@ -39,6 +39,10 @@ const ALLOW_OLD_BASE: Record<string, string> = {
   "lib/articles.ts": "上記記事の登録title/desc(対象1,740と除外理由を明記済み)",
   "app/reports/page.tsx":
     "PDFサンプル本体に記載された財政健全度の母数1,717団体(制作時点の実物表記。サイト本体の母数1,718・ランキング母数1,552との違いを本文に明記済み。v53で実物と一致させた)",
+  "app/ranking/doctors/page.tsx":
+    "医師数ランキングの実母数1,740(分母は2020年国勢調査人口で、人口0の双葉町を除く旨を本文に明記済み)",
+  "lib/dataSources.ts":
+    "医師数ランキングの実母数1,740の出典表示(双葉町除外と分母の基準年を明記済み)",
   "scripts/checkConsistency.ts": "このスクリプト自身の説明文",
 };
 

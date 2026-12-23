@@ -40,7 +40,7 @@ export default function CityStats({ city }: Props) {
     {
       title: "人口",
       value: city.population.toLocaleString() + " 人",
-      sub: "",
+      sub: "2025年国勢調査",
       icon: "👥",
     },
     {
@@ -49,7 +49,7 @@ export default function CityStats({ city }: Props) {
         city.area != null
           ? city.area.toLocaleString() + " km²"
           : "-",
-      sub: "",
+      sub: "国土地理院公表値",
       icon: "🗺️",
     },
     {
@@ -58,7 +58,7 @@ export default function CityStats({ city }: Props) {
         city.populationDensity != null
           ? city.populationDensity.toLocaleString() + " 人/km²"
           : "-",
-      sub: "",
+      sub: "2025年人口÷面積",
       icon: "🏙️",
     },
     {
@@ -67,7 +67,7 @@ export default function CityStats({ city }: Props) {
         city.childPopulation != null
           ? city.childPopulation.toLocaleString() + " 人"
           : "-",
-      sub: "",
+      sub: "2025年国勢調査（15歳未満）",
       icon: "👶",
     },
     {
@@ -76,7 +76,7 @@ export default function CityStats({ city }: Props) {
         city.agingRate != null
           ? city.agingRate.toFixed(1) + "%"
           : "-",
-      sub: "",
+      sub: "2025年国勢調査",
       icon: "👴",
     },
     {
@@ -85,7 +85,7 @@ export default function CityStats({ city }: Props) {
         city.birthRate != null
           ? city.birthRate.toFixed(2)
           : "-",
-      sub: "",
+      sub: "2018〜2022年の5年計（データのある1,683自治体）",
       icon: "🍼",
     },
     {
@@ -94,7 +94,7 @@ export default function CityStats({ city }: Props) {
         city.financeIndex != null
           ? city.financeIndex.toFixed(2)
           : "-",
-      sub: financeComment(city.financeIndex),
+      sub: `${financeComment(city.financeIndex)}（2022年度決算・3か年平均）`,
       icon: "💰",
     },
   ];
@@ -167,9 +167,9 @@ export default function CityStats({ city }: Props) {
               <div
                 style={{
                   marginTop: 8,
-                  fontSize: 14,
-                  color: "#2563eb",
-                  fontWeight: 600,
+                  fontSize: 13,
+                  color: "#6b7280",
+                  lineHeight: 1.6,
                 }}
               >
                 {card.sub}

@@ -617,13 +617,14 @@ const BASE_COMMENTARY: Record<string, CommentaryConfig> = {
       const popByCode = new Map(
         getCities().map((c) => [c.code, c.population])
       );
-      return getLifeExpectancyUnits()
-        .filter((u) => popByCode.has(u.code))
-        .map((u) => ({
-          name: u.name,
-          population: popByCode.get(u.code) ?? 0,
-          value: u.female,
-        }));
+      // 浜松市の旧7区は現在の自治体コードにないため人口は引けないが、
+      // 平均寿命の母数(1,887)には含める。人口不明は NaN にして、
+      // 人口規模別・相関の集計からは自然に外れるようにする。
+      return getLifeExpectancyUnits().map((u) => ({
+        name: u.name,
+        population: popByCode.get(u.code) ?? NaN,
+        value: u.female,
+      }));
     },
     facts: () => {
       const units = getLifeExpectancyUnits();
@@ -664,13 +665,14 @@ const BASE_COMMENTARY: Record<string, CommentaryConfig> = {
       const popByCode = new Map(
         getCities().map((c) => [c.code, c.population])
       );
-      return getLifeExpectancyUnits()
-        .filter((u) => popByCode.has(u.code))
-        .map((u) => ({
-          name: u.name,
-          population: popByCode.get(u.code) ?? 0,
-          value: u.male,
-        }));
+      // 浜松市の旧7区は現在の自治体コードにないため人口は引けないが、
+      // 平均寿命の母数(1,887)には含める。人口不明は NaN にして、
+      // 人口規模別・相関の集計からは自然に外れるようにする。
+      return getLifeExpectancyUnits().map((u) => ({
+        name: u.name,
+        population: popByCode.get(u.code) ?? NaN,
+        value: u.male,
+      }));
     },
     facts: () => {
       const units = getLifeExpectancyUnits();

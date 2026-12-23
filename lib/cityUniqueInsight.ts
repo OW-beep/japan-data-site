@@ -98,9 +98,9 @@ const SPECS: Spec[] = [
         : null,
     format: (v) => `${f1(v)}%`,
     guessHigh:
-      "山林や湖沼が少なく、市域の大部分を宅地・農地・市街地として使える地形であると考えられます",
+      "山林や湖沼が少なく、区域の大部分を宅地・農地・市街地として使える地形であると考えられます",
     guessLow:
-      "山地や水面が市域の多くを占め、住める土地が限られた場所に人口が集まる地形であると考えられます",
+      "山地や水面が区域の多くを占め、住める土地が限られた場所に人口が集まる地形であると考えられます",
   },
   {
     key: "primaryShare",
@@ -119,7 +119,7 @@ const SPECS: Spec[] = [
     guessHigh:
       "人口規模の割に農業・漁業などの基盤が残っており、食料生産の担い手としての性格が強いと推察されます",
     guessLow:
-      "就業の中心が製造業やサービス業に移っており、農地や漁港が市域にあっても働く人の割合としては小さいと推察されます",
+      "就業の中心が製造業やサービス業に移っており、農地や漁港が区域内にあっても働く人の割合としては小さいと推察されます",
   },
   {
     key: "tertiaryShare",
@@ -192,7 +192,7 @@ const SPECS: Spec[] = [
     format: (v) => `${n(v)}人`,
     scaleSensitive: true,
     guessHigh:
-      "歯科診療所の集積があり、通院圏が市域を越えて広がっている可能性があります",
+      "歯科診療所の集積があり、通院圏が区域を越えて広がっている可能性があります",
     guessLow:
       "歯科の受診先が近隣自治体に広がっているか、開業の集積が進んでいない可能性があります",
   },
@@ -356,6 +356,8 @@ function buildCache(): Cache {
 type Material = {
   spec: Spec;
   value: number;
+  /** この指標で同規模比較できた自治体数(欠落のある指標では peerCount より少ない) */
+  peerN: number;
   /** 同規模自治体の中で v より小さい値の割合(%) */
   peerPct: number;
   /** 同規模自治体の中で v より大きい値の割合(%) */
@@ -375,6 +377,7 @@ function pickMaterials(c: Cache, row: AgeRow): Material[] {
     all.push({
       spec,
       value,
+      peerN: c.peers.get(spec.key)!.sorted.length,
       peerPct,
       peerAbovePct: pctAbove(c.peers.get(spec.key)!, value),
       nationalMedian: c.national.get(spec.key)!.median,
@@ -405,16 +408,16 @@ function hashOf(s: string): number {
 
 /* ---------- 文章生成 ---------- */
 
-function positionPhrase(m: Material, peerCount: number): string {
+function positionPhrase(m: Material): string {
   if (m.high) {
     const top = Math.max(1, Math.ceil(100 - m.peerPct));
-    return `人口10万人以上の${n(peerCount)}自治体の中で上位約${top}%に入ります`;
+    return `人口10万人以上でこの指標のデータがある${n(m.peerN)}自治体の中で上位約${top}%に入ります`;
   }
   const above = Math.max(1, Math.round(m.peerAbovePct));
   return `人口10万人以上の自治体の中では控えめな水準で、同規模自治体の約${above}%がこれを上回ります`;
 }
 
-function materialText(m: Material, peerCount: number, variant: number): string {
+function materialText(m: Material, variant: number): string {
   const { spec } = m;
   const valueTxt = spec.format(m.value);
   const medianTxt = spec.format(m.nationalMedian);
@@ -426,18 +429,18 @@ function materialText(m: Material, peerCount: number, variant: number): string {
 
   if (variant === 0) {
     return (
-      `${spec.label}は${valueTxt}で、${positionPhrase(m, peerCount)}` +
+      `${spec.label}は${valueTxt}で、${positionPhrase(m)}` +
       `(全国の市区町村の中央値は${medianTxt})。${guess}。${scaleNote}${room}`
     );
   }
   if (variant === 1) {
     return (
-      `${spec.label}が${valueTxt}と、${positionPhrase(m, peerCount)}` +
+      `${spec.label}が${valueTxt}と、${positionPhrase(m)}` +
       `点が目を引きます(全国の市区町村の中央値は${medianTxt})。理由は統計だけでは確定できませんが、${guess}。${scaleNote}${room}`
     );
   }
   return (
-    `${spec.label}(${valueTxt})は、${positionPhrase(m, peerCount)}` +
+    `${spec.label}(${valueTxt})は、${positionPhrase(m)}` +
     `。全国の市区町村の中央値${medianTxt}と比べても${m.value >= m.nationalMedian ? "高い" : "控えめな"}側にあり、` +
     `${guess}。${scaleNote}${room}` +
     ((m.value >= m.nationalMedian) !== m.high
@@ -613,7 +616,7 @@ export function getCityUniqueInsight(code: string): CityUniqueInsight | null {
       : `${m.spec.label}は伸びしろの分野`;
     sections.push({
       heading,
-      text: materialText(m, c.peerCount, (hashOf(code + m.spec.key) + i) % 3),
+      text: materialText(m, (hashOf(code + m.spec.key) + i) % 3),
     });
   });
 

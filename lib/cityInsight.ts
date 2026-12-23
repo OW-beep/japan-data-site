@@ -21,6 +21,8 @@ export type Insight = {
   popRankInPref: number;
   prefCount: number;
   popChangeRank: number;
+  /** 人口増減率順位の母数(2020年人口0の双葉町を除く) */
+  popChangeTotal: number;
   total: number;
   elderlyRate: number;
   elderlyRate2020: number | null;
@@ -69,13 +71,14 @@ function build(): Map<string, Insight> {
   const change = (r: AgeRow) => (r.population > 0 ? ((r.pop - r.population) / r.population) * 100 : null);
   const density = (r: AgeRow) => (r.area && r.area > 0 ? r.pop / r.area : null);
 
-  // 順位付けの丸めは順位表(lib/getCityRanking.ts・lib/city2025.ts)とそろえる:
-  // 高齢化率・子ども割合・増減率は0.1単位、人口密度は整数に丸めてから順位付けする。
-  // (未丸めで順位付けすると、順位表と1〜4位ずれる自治体があった)
+  // 順位付けの丸めは順位表(lib/getCityRanking.ts)とそろえる:
+  // 高齢化率は未丸めの実数(65歳以上人口÷人口)で順位付けする。
+  // 子ども割合・増減率は0.1単位、人口密度は整数に丸めてから順位付けする。
+  // (高齢化率を0.1単位で丸めると、同点の並び順で順位表と1〜7位ずれる自治体があった)
   const round01 = (v: number) => Math.round(v * 10) / 10;
   const pop = rankMap(rows, (r) => r.pop);
   const chg = rankMap(rows, change, true, round01);
-  const eld = rankMap(rows, (r) => r.elderlyRate, true, round01);
+  const eld = rankMap(rows, (r) => r.elderlyRate, true);
   const chd = rankMap(rows, (r) => r.childRate, true, round01);
   const den = rankMap(rows, density, true, (v) => Math.round(v));
   const fin = rankMap(rows, (r) => r.financeIndex);
@@ -138,6 +141,7 @@ function build(): Map<string, Insight> {
       popRankInPref: prefPopRank.get(r.code)!,
       prefCount: a.codes.length,
       popChangeRank: chg.rank.get(r.code)!,
+      popChangeTotal: chg.n,
       total,
       elderlyRate: r.elderlyRate,
       elderlyRate2020: r.elderlyRate2020,

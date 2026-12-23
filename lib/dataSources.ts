@@ -63,6 +63,7 @@ export const dataSources: Record<string, DataSource> = {
   doctors: {
     ...SSDSE_BASE,
     dataYear: "2022年(医師・歯科医師・薬剤師統計)",
+    scope: "全国1,740市区町村(2020年人口が0の双葉町を除く。分母の人口は2020年国勢調査)",
     notes:
       "医師の「勤務地」ベースの集計です。大学病院がある自治体に数値が集中しやすい点にご注意ください。",
   },

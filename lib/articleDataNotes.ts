@@ -133,6 +133,14 @@ export const ARTICLE_DATA_NOTES: Record<string, ArticleDataNoteData> = {
     limits: "推計は出生中位・死亡中位の仮定に基づく見通し",
     next: "候補地の年齢構成と転入超過の実績を見る",
   },
+  "fiscal-birthrate-cross-analysis": {
+    source: "総務省「地方財政状況調査」、厚生労働省「人口動態保健所・市区町村別統計」",
+    years: "出生率2018〜2022年5年計、財政力指数は当サイト収録値",
+    mother: "両方のデータがある1,660自治体",
+    missing: "出生率・財政力指数の欠測団体は対象外",
+    limits: "財政力指数は税源立地に左右され、子育て支援の手厚さそのものではない",
+    next: "候補地では保育料・医療費助成・待機児童を公式ページで確認する",
+  },
   "birth-rate-income-analysis": {
     source: "厚生労働省「人口動態保健所・市区町村別統計」、総務省「市町村税課税状況等の調」令和7年度",
     years: "出生率2018〜2022年5年計、課税所得は2024年中の所得",
@@ -334,8 +342,8 @@ export const ARTICLE_DATA_NOTES: Record<string, ArticleDataNoteData> = {
     next: "候補地では診療科ごとの医療機関と救急の受け入れ先を確認する",
   },
   "doctors-life-expectancy-analysis": {
-    source: "厚生労働省「令和2年市区町村別生命表」、医師数はSSDSE-市区町村由来の収録値",
-    years: "平均寿命2020年、人口・高齢化率は令和2年国勢調査ベース",
+    source: "厚生労働省「令和2年市区町村別生命表」、医師数は2022年医師・歯科医師・薬剤師統計（SSDSE-市区町村由来の収録値）",
+    years: "平均寿命2020年、医師数2022年、人口・高齢化率は令和2年国勢調査ベース",
     mother: "平均寿命と医師数の両方がある1,732自治体",
     missing: "政令指定都市の区は対象外。生命表の対象外9町村は含まれない",
     limits: "医師数は勤務地ベースで、平均寿命はベイズ推定による推定値",
@@ -343,7 +351,7 @@ export const ARTICLE_DATA_NOTES: Record<string, ArticleDataNoteData> = {
   },
   "duplicate-municipality-names": {
     source: "当サイト収録の自治体名一覧(総務省の市区町村一覧に基づく)",
-    years: "収録時点の自治体名",
+    years: "収録時点の自治体名、人口は2020年国勢調査（朝日町の2025年値は令和7年国勢調査）",
     mother: "全国1,741市区町村(政令指定都市の区と東京都特別区部の集計行を除く)",
     missing: "政令指定都市の区は対象外",
     limits: "同名でも読み・由来は自治体ごとに違う",

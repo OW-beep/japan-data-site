@@ -94,13 +94,13 @@ export default function CityHighlights({
   } else if (popRatio >= 0.3) {
 
     comments.push(
-      `人口規模は全国平均より小さい自治体です（全国平均の約${formatPopPct(popRatio)}）。`
+      `人口規模は全国平均より小さい自治体です（全国平均の${formatPopPct(popRatio)}）。`
     );
 
   } else {
 
     comments.push(
-      `人口規模は全国平均よりかなり小さい自治体です（全国平均の約${formatPopPct(popRatio)}）。`
+      `人口規模は全国平均よりかなり小さい自治体です（全国平均の${formatPopPct(popRatio)}）。`
     );
 
   }

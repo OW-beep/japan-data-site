@@ -281,6 +281,7 @@ function buildDataNotes(use2025: boolean): string[] {
   const migYear = estatLatestYear("migration");
   if (migYear) notes.push(`転入・転出（社会増減）は${migYear}年の住民基本台帳人口移動報告の値です。`);
   notes.push("昼間人口比率は2020年国勢調査（従業地・通学地集計）の値です。新しい調査結果がないため、2020年基準のまま表示しています。");
+  notes.push("単身世帯率は2020年国勢調査ベース、20代の転入超過は2025年の住民基本台帳人口移動報告の値です。");
   return notes;
 }
 

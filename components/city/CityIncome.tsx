@@ -86,6 +86,14 @@ export default function CityIncome({ code, name, population }: { code: string; n
         </table>
       </div>
 
+      {t.all > population * 2 && (
+        <p style={cap}>
+          ※納税義務者数（{t.all.toLocaleString()}人）が現在の人口（{population.toLocaleString()}人）を
+          大きく上回っています。住民登録と現在の居住実態が大きくずれている自治体では、
+          人口で割った軽自動車の台数などの値は、通常の自治体と単純には比較できません。
+        </p>
+      )}
+
       <p style={cap}>
         課税対象所得は、年収(収入)ではなく所得で、所得控除の前の金額です。住民税は1月1日の住所で課税されるので、勤務地ではなく、
         住んでいる場所の統計です。住民全員の平均ではありません。{TAX_META.fiscalYear === 2025 && "令和7年度の課税は、令和6年中の所得にもとづきます。"}

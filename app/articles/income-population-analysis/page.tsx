@@ -17,7 +17,7 @@ const QUARTILES = [
 ];
 
 const GROW_HIGH = [
-  { name: "つくば市(茨城県)", inc: 452, chg: 11.3 },
+  { name: "つくば市(茨城県)", inc: 452, chg: 11.2 },
   { name: "中央区(東京都)", inc: 882, chg: 7.5 },
   { name: "流山市(千葉県)", inc: 452, chg: 7.6 },
   { name: "印西市(千葉県)", inc: 418, chg: 7.5 },
@@ -34,9 +34,9 @@ const HIGH_SHRINK = [
 
 const LOW_GROW = [
   { name: "占冠村(北海道)", inc: 280, chg: 13.8 },
-  { name: "宜野座村(沖縄県)", inc: 273, chg: 7.7 },
-  { name: "八重瀬町(沖縄県)", inc: 293, chg: 5.6 },
-  { name: "名護市(沖縄県)", inc: 287, chg: 3.9 },
+  { name: "宜野座村(沖縄県)", inc: 272, chg: 7.6 },
+  { name: "八重瀬町(沖縄県)", inc: 292, chg: 5.6 },
+  { name: "名護市(沖縄県)", inc: 286, chg: 3.9 },
   { name: "海士町(島根県)", inc: 299, chg: 3.5 },
 ];
 
