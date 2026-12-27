@@ -123,7 +123,7 @@ export default function Page() {
   return (
     <ArticleLayout
       title={`日本の100万人都市一覧｜人口100万人以上の都市は${ranking.length}市`}
-      summary={`日本で人口100万人を超える都市は${ranking.length}市(${label}、東京23区は1市として計算)。政令指定都市20市のうち、実際に100万人を超えているのは半数程度にとどまり、${shortName(chiba.name)}はあと${chibaGap.toLocaleString()}人です。人口順に一覧で紹介します。`}
+      summary={`日本で人口100万人を超える都市は${ranking.length}都市(${label}、東京23区を1都市として計算)。政令指定都市20市のうち、実際に100万人を超えているのは半数程度にとどまり、${shortName(chiba.name)}はあと${chibaGap.toLocaleString()}人です。人口順に一覧で紹介します。`}
       heroLabel="100万人超自治体数"
       heroValue={`${ranking.length}自治体`}
       rankingLink="/ranking/population"
@@ -155,7 +155,7 @@ export default function Page() {
         <p>
           100万人都市とは、人口が100万人以上の都市のことです。2025年
           (令和7年)国勢調査では、日本の100万人都市は
-          <strong>12</strong>あります(東京都特別区部を1つの都市として
+          <strong>12都市</strong>あります(東京都特別区部を1つの都市として
           数えた場合)。横浜市・大阪市・名古屋市・札幌市・福岡市・
           川崎市・神戸市・京都市・さいたま市・広島市・仙台市の11市と
           東京都特別区部です。政令指定都市20市のうち、100万人を

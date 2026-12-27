@@ -1,4 +1,5 @@
 import { getCityInsight } from "@/lib/cityInsight";
+import { prefWithin } from "@/lib/municipalities";
 
 type Props = {
   city: {
@@ -54,6 +55,7 @@ const signed = (v: number, digits = 1) =>
  */
 export default function CitySummary({ city }: Props) {
   const pref = city.name.split(" ")[0];
+  const within = prefWithin(pref);
   const cityName = city.name.replace(pref, "").trim();
   const ins = getCityInsight(city.code);
 
@@ -72,8 +74,10 @@ export default function CitySummary({ city }: Props) {
             <>
               。区域は{city.area.toLocaleString()}㎢で、単純に割ると1㎢あたり
               {density ? n(density) : "—"}人です。この平均は、住んでいる場所の
-              混み具合そのものではありません。山林や水面を含む区域では、
-              実際の居住地は平均よりずっと密になります
+              混み具合そのものではありません。
+              {city.area >= 100
+                ? "山林や水面を含む区域では、実際の居住地は平均よりずっと密になります"
+                : "区域の中でも場所によって住み方の密度は異なります"}
             </>
           ) : null}
           。
@@ -244,14 +248,20 @@ export default function CitySummary({ city }: Props) {
     cands.push({
       kind: "density",
       score: ins.densityRank <= 60 ? 90 - ins.densityRank / 4 : 60,
-      text: `住まい方の密度も特徴です。人口密度は1㎢あたり${n(density)}人（全国${ins.densityRank}位）で、区域全体の平均としてはかなり密な側に入ります。ただしこれは山林・水面を含む平均なので、駅前と郊外では体感が大きく違います。面積${city.area?.toLocaleString()}㎢のどこに人が集まっているかは、下の地図とあわせて読んでください。`,
+      text:
+        city.area != null && city.area >= 100
+          ? `住まい方の密度も特徴です。人口密度は1㎢あたり${n(density)}人（全国${ins.densityRank}位）で、区域全体の平均としてはかなり密な側に入ります。ただしこれは山林・水面を含む平均なので、駅前と郊外では体感が大きく違います。面積${city.area.toLocaleString()}㎢のどこに人が集まっているかは、下の地図とあわせて読んでください。`
+          : `住まい方の密度も特徴です。人口密度は1㎢あたり${n(density)}人（全国${ins.densityRank}位）で、区域全体の平均としてはかなり密な側に入ります。ただしこれは区域全体の平均なので、場所によって体感は異なります。面積${city.area?.toLocaleString()}㎢のどこに人が集まっているかは、下の地図とあわせて読んでください。`,
     });
   }
   if (density != null && density <= 150) {
     cands.push({
       kind: "density",
       score: density <= 50 ? 58 : 36,
-      text: `面積${city.area?.toLocaleString()}㎢に対して人口密度は1㎢あたり${n(density)}人です。広い区域に人が散らばる形なので、役所・病院・買い物先までの距離は、住む場所ごとに大きく変わります。平均の密度より、集落の位置と移動手段が暮らしを決めます。`,
+      text:
+        city.area != null && city.area >= 100
+          ? `面積${city.area.toLocaleString()}㎢に対して人口密度は1㎢あたり${n(density)}人です。広い区域に人が散らばる形なので、役所・医療機関・買い物先までの距離は、住む場所ごとに大きく変わります。平均の密度より、集落の位置と移動手段が暮らしを決めます。`
+          : `面積${city.area?.toLocaleString()}㎢に対して人口密度は1㎢あたり${n(density)}人と、密度は控えめな側です。役所・医療機関・買い物先までの距離や移動手段は、住む場所ごとに確認したい点です。平均の密度だけでなく、日常の移動のしやすさとあわせて読んでください。`,
     });
   }
   if (ins.popRank <= 30) {
@@ -265,14 +275,14 @@ export default function CitySummary({ city }: Props) {
     cands.push({
       kind: "prefHeavy",
       score: 52,
-      text: `${pref}の中では${ins.prefCount}市区町村中${ins.popRankInPref}位の規模で、県の人口の動きを左右する側の自治体です。全国では${n(ins.total)}市区町村中${ins.popRank}位。高齢化率は${pref}平均${ins.elderlyPref.toFixed(1)}%と比べて${Math.abs(eldGapPref).toFixed(1)}ポイント${eldGapPref >= 0 ? "高く" : "低く"}、県全体の姿とこの街の姿は同じではありません。`,
+      text: `${pref}の中では${ins.prefCount}市区町村中${ins.popRankInPref}位の規模で、${pref}の人口の動きを左右する側の自治体です。全国では${n(ins.total)}市区町村中${ins.popRank}位。高齢化率は${pref}平均${ins.elderlyPref.toFixed(1)}%と比べて${Math.abs(eldGapPref).toFixed(1)}ポイント${eldGapPref >= 0 ? "高く" : "低く"}、${pref}全体の姿とこの街の姿は同じではありません。`,
     });
   }
   if (Math.abs(eldGapPref) >= 5) {
     cands.push({
       kind: "prefGap",
       score: 48,
-      text: `県の中での立ち位置も、全国平均との差とは別の顔を見せます。高齢化率${ins.elderlyRate.toFixed(1)}%は${pref}平均${ins.elderlyPref.toFixed(1)}%に対して${Math.abs(eldGapPref).toFixed(1)}ポイント${eldGapPref >= 0 ? "高く" : "低い"}水準で、全国${n(ins.total)}市区町村中${ins.popRank}位・${pref}内${ins.popRankInPref}位という規模とあわせて読むと、県内での役割が見えてきます。`,
+      text: `${pref}の中での立ち位置も、全国平均との差とは別の顔を見せます。高齢化率${ins.elderlyRate.toFixed(1)}%は${pref}平均${ins.elderlyPref.toFixed(1)}%に対して${Math.abs(eldGapPref).toFixed(1)}ポイント${eldGapPref >= 0 ? "高く" : "低い"}水準で、全国${n(ins.total)}市区町村中${ins.popRank}位・${pref}内${ins.popRankInPref}位という規模とあわせて読むと、${within}での役割が見えてきます。`,
     });
   }
   const second =
@@ -334,7 +344,7 @@ export default function CitySummary({ city }: Props) {
   if (density != null && density <= 50)
     triggers.push({
       score: 62,
-      text: "集落ごとの移動手段と、通院先までの実際の移動時間",
+      text: "住む場所ごとの移動手段と、通院先までの実際の移動時間",
     });
   const question = triggers.sort((a, b) => b.score - a.score)[0]?.text;
 

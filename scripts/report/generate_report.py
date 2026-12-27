@@ -71,9 +71,9 @@ def rank_asc(rows, key, code):
     return None, len(vals)
 
 def percentile_desc(rows, key, code):
-    """上位何%か(小さいほど上位)"""
+    """上位何%か(小さいほど上位)。表示で「上位0%」「上位100%」にならないよう1〜99に収める"""
     r, n = rank_desc(rows, key, code)
-    return (r / n * 100) if r else None
+    return min(99.0, max(1.0, r / n * 100)) if r else None
 
 def avg_of(rows, key):
     vals = [key(r) for r in rows if key(r) is not None]

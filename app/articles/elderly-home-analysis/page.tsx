@@ -52,7 +52,7 @@ export default function Page() {
       title="高齢者施設数ランキング分析:旭川市が「福祉の街」と呼ばれる理由、東京23区が手薄になりがちな背景"
       summary={`老人ホーム1施設あたりの高齢者人口を全国${base.length.toLocaleString()}自治体で比較すると、全国平均${Math.round(
         average
-      ).toLocaleString()}人に対し、人口20万人以上の都市に絞ると北海道旭川市が最も余裕があり、東京23区の多くが施設の手薄さで下位に沈む結果になりました。老人ホームが1つもない自治体も全国に${zeroCount}あります。`}
+      ).toLocaleString()}人に対し、人口20万人以上の都市に絞ると北海道旭川市が最も余裕があり、東京23区の多くは施設あたりの人数が多く、手薄になりやすい結果になりました。老人ホームが1つもない自治体も全国に${zeroCount}あります。`}
       heroLabel="高齢者施設 余裕度 全国1位"
       heroValue={`${top15[0].name} ${Math.round(top15[0].elderlyPerFacility).toLocaleString()}人/施設`}
       path="/articles/elderly-home-analysis"
@@ -66,6 +66,11 @@ export default function Page() {
       ]}
     >
       <ArticleDataNote slug="elderly-home-analysis" />
+      <div style={box}>
+        <h2>困りごとへの結論：親の介護先を探すなら、施設数より「待機と在宅サービス」を先に確認してください</h2>
+        <p>「親が介護施設に入れる街はどこか」。施設あたりの高齢者人口では、地方の福祉拠点都市に余裕が見え、地価の高い大都市中心部は手薄になりやすい構造でした。ただし施設数が多くても、入れるかどうかは待機状況と要介護度、費用で決まります。</p>
+        <p><strong>次の一手：</strong>①地域包括支援センターへ、希望する施設種別の待機期間を聞く、②在宅介護・訪問看護の事業所が生活圏にあるか確認する、③医療機関への通院手段を家族の通いやすさと合わせて見る。この3点を確認してから、施設数の順位を補助材料にしてください。</p>
+      </div>
       <div style={box}>
         <p style={lead}>
           老人ホーム(介護老人福祉施設・養護老人ホーム・有料

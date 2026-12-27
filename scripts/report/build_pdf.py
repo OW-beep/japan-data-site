@@ -256,13 +256,13 @@ def build(code, out_path):
     def add_pct(label, rows, key, code_, asc=False):
         r, n = (G.rank_asc(rows, key, code_) if asc else G.rank_desc(rows, key, code_))
         if r:
-            pct_items.append((label, r / n * 100))
+            pct_items.append((label, min(99.0, max(1.0, r / n * 100))))
     add_pct("財政力指数", G.MUNIS, lambda c: c.get("financeIndex") or -1, code)
     add_pct("高齢化率", G.MUNIS, lambda c: G.aging_rate(c) or -1, code)
     add_pct("人口増減率(20→25)", G.MUNIS, lambda c: G.pop_change_2020_2025(c) if G.pop_change_2020_2025(c) is not None else -999, code)
     add_pct("医師数/10万人", G.MUNIS, lambda c: G.doctors_per_100k(c) or -1, code)
     if income_rank:
-        pct_items.append(("課税所得/納税者", income_rank / len(income_vals) * 100))
+        pct_items.append(("課税所得/納税者", min(99.0, max(1.0, income_rank / len(income_vals) * 100))))
     p = os.path.join(tmp, "pct.png")
     charts.percentile_strip(pct_items, p)
     chart_files["pct"] = p

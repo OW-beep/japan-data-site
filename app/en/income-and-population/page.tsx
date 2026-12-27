@@ -61,7 +61,7 @@ export default function Page() {
   const pop2020 = new Map(getMunicipalities().map((c) => [c.code, c.population]));
   const pop2025 = new Map(getCities2025().map((c) => [c.code, c.population]));
   const rows = allTax()
-    .filter((t) => t.code !== "13100" && pop2020.has(t.code) && pop2025.has(t.code))
+    .filter((t) => t.code !== "13100" && (pop2020.get(t.code) ?? 0) > 0 && pop2025.has(t.code))
     .map((t) => {
       const p20 = pop2020.get(t.code) as number;
       const p25 = pop2025.get(t.code) as number;

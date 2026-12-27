@@ -38,6 +38,20 @@ export function getMunicipalities(): City[] {
 }
 
 /**
+ * 都道府県名から「県内」に相当する語を返す。
+ * 「県内」と固定すると東京都・北海道・大阪府・京都府の自治体で誤るため、
+ * 表示文では必ずこれを使う(例: 東京都→都内、北海道→道内、大阪府→府内)。
+ * 「県人口」「県全体」「県の政策」相当は `${pref}人口` のように
+ * 都道府県名をそのまま前置すれば都・道・府でも正しくなる。
+ */
+export function prefWithin(pref: string): string {
+  if (pref.endsWith("都")) return "都内";
+  if (pref.endsWith("道")) return "道内";
+  if (pref.endsWith("府")) return "府内";
+  return "県内";
+}
+
+/**
  * 指定した市(例: "神奈川県 横浜市")に属する区の一覧を返す。
  * 市の個別ページで「区ごとの内訳」として使う。
  */

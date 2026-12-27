@@ -1,5 +1,6 @@
 import { getCityInsight } from "@/lib/cityInsight";
 import { getPrefectureContext, getWardContext, type PrefMetric } from "@/lib/cityPrefecture";
+import { prefWithin } from "@/lib/municipalities";
 
 const n = (v: number) => v.toLocaleString("ja-JP");
 
@@ -60,10 +61,11 @@ export default function CityPrefectureContext({ code }: { code: string }) {
   const metrics = [ctx.tax, ctx.futureIndex, ctx.furusatoPerCapita, ctx.daytimeRatio].filter(Boolean);
   if (metrics.length < 2) return null;
 
+  const within = prefWithin(ctx.pref);
   const vsMedian = (m: PrefMetric) => {
     const pctDiff = (m.value / m.median - 1) * 100;
-    if (Math.abs(pctDiff) < 3) return "県内中央値とほぼ同じ水準です";
-    return `県内中央値(${n(Math.round(m.median))}万円)を約${Math.abs(pctDiff).toFixed(0)}%${
+    if (Math.abs(pctDiff) < 3) return `${within}中央値とほぼ同じ水準です`;
+    return `${within}中央値(${n(Math.round(m.median))}万円)を約${Math.abs(pctDiff).toFixed(0)}%${
       pctDiff > 0 ? "上回っています" : "下回っています"
     }`;
   };
@@ -86,7 +88,7 @@ export default function CityPrefectureContext({ code }: { code: string }) {
       {best && (
         <p style={p}>
           {ctx.pref}の{n(ctx.prefCount)}自治体の中では、{best.label}が{n(best.m.rank)}位と
-          上位に位置します。全国順位だけでは見えにくい、県内での立ち位置を指標ごとに見ていきます。
+          上位に位置します。全国順位だけでは見えにくい、{within}での立ち位置を指標ごとに見ていきます。
         </p>
       )}
       <p style={p}>
@@ -99,13 +101,13 @@ export default function CityPrefectureContext({ code }: { code: string }) {
         {ctx.futureIndex && (
           <>
             将来推計では、2050年の人口は2020年の{ctx.futureIndex.value.toFixed(1)}%となる見通しで、
-            {ctx.pref}内{n(ctx.futureIndex.rank)}位です。県内中央値({ctx.futureIndex.median.toFixed(1)}%)
+            {ctx.pref}内{n(ctx.futureIndex.rank)}位です。{within}中央値({ctx.futureIndex.median.toFixed(1)}%)
             と比べると、
             {ctx.futureIndex.value >= ctx.futureIndex.median + 2
               ? "人口が保たれる側にあります"
               : ctx.futureIndex.value <= ctx.futureIndex.median - 2
                 ? "減少のペースが速い側にあります"
-                : "県内の標準的なペースです"}
+                : `${within}の標準的なペースです`}
             。
           </>
         )}
@@ -114,7 +116,7 @@ export default function CityPrefectureContext({ code }: { code: string }) {
         {ctx.furusatoPerCapita && ctx.furusatoPerCapita.median > 0 && (
           <>
             ふるさと納税の受入額は住民1人あたり約{n(Math.round(ctx.furusatoPerCapita.value))}円（令和7年度の受入額を2020年国勢調査人口で割った値）で、
-            {ctx.pref}内{n(ctx.furusatoPerCapita.rank)}位、県内中央値の約
+            {ctx.pref}内{n(ctx.furusatoPerCapita.rank)}位、{within}中央値の約
             {(ctx.furusatoPerCapita.value / ctx.furusatoPerCapita.median).toFixed(1)}倍にあたります。
           </>
         )}
@@ -129,7 +131,7 @@ export default function CityPrefectureContext({ code }: { code: string }) {
         )}
       </p>
       <p style={note}>
-        県内の順位と中央値は当サイトの収録データから算出しています(課税所得は総務省「市町村税課税状況等の調」
+        {within}の順位と中央値は当サイトの収録データから算出しています(課税所得は総務省「市町村税課税状況等の調」
         令和7年度、将来人口は国立社会保障・人口問題研究所の令和5年推計、ふるさと納税は総務省の現況調査（1人あたり額の分母は2020年国勢調査人口）、
         昼夜間人口は国勢調査)。
       </p>

@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const featured = [
   {
-    title: "人口100万人以上の都市は12市｜全国一覧とランキング",
+    title: "人口100万人以上の都市は11市＋東京23区｜全国一覧とランキング",
     href: "/articles/million-cities",
     emoji: "🏙️",
     desc: "三大都市圏だけで何市を占めるのか、地域別の内訳まで分析。",

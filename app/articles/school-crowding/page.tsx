@@ -48,7 +48,7 @@ export default function Page() {
         average
       ).toLocaleString()}人に対し、1位の静岡県長泉町は${Math.round(
         top15[0].perSchool
-      ).toLocaleString()}人と平均の4倍近くに達しました。一方で最下位の東京都青ヶ島村はわずか21人。子育て世代急増の町と、児童数十人でも学校を守り続ける離島、対照的な2つの姿を紹介します。`}
+      ).toLocaleString()}人と平均の4倍近くに達しました。一方で最も少ない東京都青ヶ島村は21人。子育て世代急増の町と、児童数十人でも学校を守り続ける離島、対照的な2つの姿を紹介します。`}
       heroLabel="小学校1校あたり子ども人口 全国1位"
       heroValue={`${top15[0].name} ${Math.round(top15[0].perSchool).toLocaleString()}人`}
       path="/articles/school-crowding"
@@ -62,6 +62,11 @@ export default function Page() {
       ]}
     >
       <ArticleDataNote slug="school-crowding" />
+      <div style={box}>
+        <h2>困りごとへの結論：学校選びで見るべきは「1校あたりの人数」より、通学区域の実人数と増減です</h2>
+        <p>「子どもの学校が混みすぎていないか、逆に小規模すぎないか」。1校あたり子ども人口は全国平均に対して上位が約4倍、下位は数十人と極端に開きますが、これは0〜14歳人口を小学校数で割った目安で、実際の1学級の人数ではありません。</p>
+        <p><strong>次の一手：</strong>引っ越し候補では、①通学区域の小学校の児童数と学級数、②今後数年の新入生見込み（自治体の就学人口推計）、③統廃合や新設の計画の有無、を教育委員会の公表資料で確認してください。数字の大小そのものより、増えているのか減っているのかが学校生活の姿を決めます。</p>
+      </div>
       <div style={box}>
         <p style={lead}>
           子育て世代の人口が増えている自治体では、学校の

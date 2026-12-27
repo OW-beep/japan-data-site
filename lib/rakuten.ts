@@ -76,6 +76,11 @@ const IMAGE_SIZE = 300;
  *  - 残りが長すぎる場合は途中で切る
  * 元の商品名はリンク先の商品ページで確認できる。
  */
+/** コードポイント単位で先頭 limit 文字を切り取る(絵文字などのサロゲートペアを割らない) */
+function sliceCodePoints(text: string, limit: number): string {
+  return Array.from(text).slice(0, limit).join("");
+}
+
 export function cleanRakutenItemName(raw: string): string {
   const cleaned = raw
     .replace(/【[^】]*】/g, " ")
@@ -86,7 +91,7 @@ export function cleanRakutenItemName(raw: string): string {
     .replace(/\s+/g, " ")
     .trim();
   const name = cleaned || raw.trim();
-  return name.length > 56 ? `${name.slice(0, 56)}…` : name;
+  return Array.from(name).length > 56 ? `${sliceCodePoints(name, 56)}…` : name;
 }
 
 function hiResImage(url: string | undefined | null): string | null {
@@ -210,7 +215,7 @@ export async function searchRakutenItems(
 
     if (!rawText || (status === 0)) return null;
     if (Object.keys(data).length === 0) {
-      console.warn(`[rakuten] 「${keyword}」のレスポンスがJSONとして解釈できませんでした。status=${status} body=${rawText.slice(0, 500)}`);
+      console.warn(`[rakuten] 「${keyword}」のレスポンスがJSONとして解釈できませんでした。status=${status} body=${sliceCodePoints(rawText, 500)}`);
       return null;
     }
 
@@ -224,7 +229,7 @@ export async function searchRakutenItems(
       // 原因切り分け用に、レスポンスの生の内容をそのままログに出す（countが0件なのか、
       // itemsのキー名自体が想定と違うのかを確認するため）
       console.warn(
-        `[rakuten] 「${keyword}」の検索結果が0件でした。送信keyword=${encodeURIComponent(keyword)} / rawBody=${rawText.slice(0, 800)}`
+        `[rakuten] 「${keyword}」の検索結果が0件でした。送信keyword=${encodeURIComponent(keyword)} / rawBody=${sliceCodePoints(rawText, 800)}`
       );
       return null;
     }

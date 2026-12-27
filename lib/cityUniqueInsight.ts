@@ -23,6 +23,7 @@
  */
 import { getAgeRows, type AgeRow } from "./ageRates";
 import { getCityInsight } from "./cityInsight";
+import { prefWithin } from "./municipalities";
 
 /** 同規模比較の母集団。index対象の基準(lib/indexPolicy.ts)と同じ人口10万人以上 */
 const PEER_MIN_POP = 100_000;
@@ -55,6 +56,8 @@ type Spec = {
   scaleSensitive?: boolean;
   /** 数値が高い側に外れているときの推察(推察と分かる表現で書く) */
   guessHigh: string;
+  /** 自治体の条件(密度・特別区など)で推察を出し分ける場合に使う。あれば guessHigh より優先 */
+  guessHighFor?: (r: AgeRow) => string;
   /** 数値が控えめな側に外れているときの推察 */
   guessLow: string;
   /** 控えめな場合に「伸びしろ」として前向きに読む一文(なければ推察のみ) */
@@ -136,7 +139,7 @@ const SPECS: Spec[] = [
     },
     format: (v) => `${f1(v)}%`,
     guessHigh:
-      "商業・医療・教育などのサービス機能が集積し、市外からも利用者が集まる拠点性があると推察されます",
+      "商業・医療・教育などのサービス機能が集積し、区域外からも利用者が集まる拠点性があると推察されます",
     guessLow:
       "製造業など第2次産業の比重が高く、働く場の軸が工場や事業所にある産業構造と推察されます",
   },
@@ -269,7 +272,16 @@ const SPECS: Spec[] = [
     format: (v) => `${f1(v)}店`,
     scaleSensitive: true,
     guessHigh:
-      "郊外型の大型店が集まり、周辺自治体からも買い物客を集める商業の受け皿になっている可能性があります",
+      "大型店が集まり、周辺自治体からも買い物客を集める商業の受け皿になっている可能性があります",
+    // 「郊外型」は、特別区や高密度の自治体では前提が合わないため、
+    // 特別区でなく人口密度が控えめな場合だけに使う
+    guessHighFor: (r) => {
+      const density = r.area != null && r.area > 0 ? r.pop / r.area : null;
+      const isSpecialWard = r.name.startsWith("東京都 ") && r.name.endsWith("区");
+      return !isSpecialWard && density != null && density < 3000
+        ? "郊外型の大型店が集まり、周辺自治体からも買い物客を集める商業の受け皿になっている可能性があります"
+        : "大型店が集まり、周辺自治体からも買い物客を集める商業の受け皿になっている可能性があります";
+    },
     guessLow:
       "買い物の中心が駅前や近隣自治体の商業地にあり、大型店の集積は控えめである可能性があります",
   },
@@ -417,11 +429,11 @@ function positionPhrase(m: Material): string {
   return `人口10万人以上の自治体の中では控えめな水準で、同規模自治体の約${above}%がこれを上回ります`;
 }
 
-function materialText(m: Material, variant: number): string {
+function materialText(m: Material, variant: number, row: AgeRow): string {
   const { spec } = m;
   const valueTxt = spec.format(m.value);
   const medianTxt = spec.format(m.nationalMedian);
-  const guess = m.high ? spec.guessHigh : spec.guessLow;
+  const guess = m.high ? (spec.guessHighFor?.(row) ?? spec.guessHigh) : spec.guessLow;
   const scaleNote = spec.scaleSensitive
     ? "人口あたりの施設数は、人口規模の小さい自治体ほど高くなりやすいため、全国の中央値との差には規模の影響も含まれます。"
     : "";
@@ -454,6 +466,7 @@ function prefSection(c: Cache, row: AgeRow, short: string, pref: string): Unique
   if (!entry || entry.list.length < 2 || entry.totalPop <= 0) return null;
   const idx = entry.list.findIndex((r) => r.code === row.code);
   if (idx < 0) return null;
+  const within = prefWithin(pref);
   const share = (row.pop / entry.totalPop) * 100;
   const above = idx > 0 ? entry.list[idx - 1] : null;
   const below = idx < entry.list.length - 1 ? entry.list[idx + 1] : null;
@@ -468,27 +481,27 @@ function prefSection(c: Cache, row: AgeRow, short: string, pref: string): Unique
           : `2番目に人口の多い${nameOf(below)}の約${f1(row.pop / below.pop)}倍で、`
         : "";
     text =
-      `${short}は${pref}で最も人口の多い自治体で、県人口の約${f1(share)}%がここに集まっています。` +
-      `${ratioTxt}県内の雇用・商業・行政の機能が集まる中心としての性格が、人口の集中にも表れていると推察されます。` +
+      `${short}は${pref}で最も人口の多い自治体で、${pref}人口の約${f1(share)}%がここに集まっています。` +
+      `${ratioTxt}${within}の雇用・商業・行政の機能が集まる中心としての性格が、人口の集中にも表れていると推察されます。` +
       (share >= 30
-        ? "県全体の動きがこの自治体の動向に左右されやすい構造でもあります。"
-        : "ただし県人口に占める割合は突出して高いわけではなく、県内には人口規模の近い自治体が複数並ぶ形です。");
+        ? `${pref}全体の動きがこの自治体の動向に左右されやすい構造でもあります。`
+        : `ただし${pref}人口に占める割合は突出して高いわけではなく、${within}には人口規模の近い自治体が複数並ぶ形です。`);
   } else if (above && row.pop / above.pop >= 0.8) {
     text =
       `${pref}内では${nameOf(above)}に次ぐ人口規模で、その差は${n(above.pop - row.pop)}人と拮抗しています。` +
-      `県人口に占める割合は約${f1(share)}%です。県内に人口規模の近い自治体が並ぶため、雇用や商業の拠点性は1つの自治体に集中せず、分け合う形になっている可能性があります。` +
+      `${pref}人口に占める割合は約${f1(share)}%です。${within}に人口規模の近い自治体が並ぶため、雇用や商業の拠点性は1つの自治体に集中せず、分け合う形になっている可能性があります。` +
       (below ? `次に人口の多い${nameOf(below)}とは${n(row.pop - below.pop)}人の差があります。` : "");
   } else if (above && below) {
     text =
-      `${pref}人口の約${f1(share)}%を占め、県内では${nameOf(above)}より${n(above.pop - row.pop)}人少なく、` +
+      `${pref}人口の約${f1(share)}%を占め、${within}では${nameOf(above)}より${n(above.pop - row.pop)}人少なく、` +
       `${nameOf(below)}より${n(row.pop - below.pop)}人多い位置にあります。` +
       (share >= 10
-        ? "県内での存在感は大きく、県の政策や交通網の計画でも軸になる規模と推察されます。"
-        : "県全体から見ると人口の集中度は中程度で、周辺自治体との役割分担の中で成り立つ規模と推察されます。");
+        ? `${within}での存在感は大きく、${pref}の政策や交通網の計画でも軸になる規模と推察されます。`
+        : `${pref}全体から見ると人口の集中度は中程度で、周辺自治体との役割分担の中で成り立つ規模と推察されます。`);
   } else if (above) {
     text =
-      `${pref}人口の約${f1(share)}%を占めます。県内で人口が上回るのは${nameOf(above)}など限られた自治体で、` +
-      "県内では大きな規模の側にあります。周辺自治体からの通勤・通学や買い物の受け皿になっている可能性があります。";
+      `${pref}人口の約${f1(share)}%を占めます。${within}で人口が上回るのは${nameOf(above)}など限られた自治体で、` +
+      `${within}では大きな規模の側にあります。周辺自治体からの通勤・通学や買い物の受け皿になっている可能性があります。`;
   } else {
     return null;
   }
@@ -598,11 +611,11 @@ export function getCityUniqueInsight(code: string): CityUniqueInsight | null {
   const top = materials[0];
   const leadVariants = [
     `${ins.short}を人口10万人以上の同規模自治体と比べると、まず目を引くのは${top.spec.label}(${top.spec.format(top.value)})です。` +
-      "全国順位だけでは見えない、この自治体ならではの偏りを、県内での立ち位置とあわせて読み解きます。",
+      `全国順位だけでは見えない、この自治体ならではの偏りを、${prefWithin(ins.pref)}での立ち位置とあわせて読み解きます。`,
     `人口規模の近い自治体同士で比べたとき、${ins.short}で際立つのは${top.spec.label}(${top.spec.format(top.value)})です。` +
       "ここでは、ほかのブロックで扱っていない指標から、この自治体だけの姿を読み解きます。",
     `${ins.short}の特徴は、${top.spec.label}が${top.spec.format(top.value)}と同規模自治体の中で${top.high ? "際立つ" : "控えめな"}点に表れています。` +
-      "県人口に占める割合や、人口の近い自治体との差とあわせて見ていきます。",
+      `${ins.pref}人口に占める割合や、人口の近い自治体との差とあわせて見ていきます。`,
   ];
   const lead = leadVariants[hashOf(code) % leadVariants.length];
 
@@ -616,7 +629,7 @@ export function getCityUniqueInsight(code: string): CityUniqueInsight | null {
       : `${m.spec.label}は伸びしろの分野`;
     sections.push({
       heading,
-      text: materialText(m, (hashOf(code + m.spec.key) + i) % 3),
+      text: materialText(m, (hashOf(code + m.spec.key) + i) % 3, row),
     });
   });
 

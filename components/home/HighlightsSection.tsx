@@ -6,7 +6,7 @@ import Link from "next/link";
  * 検索で最も読まれている記事(100万人都市)への内部リンクは、ここで残している。
  */
 const ITEMS = [
-  { href: "/articles/million-cities", title: "人口100万人以上の都市は12市｜全国一覧とランキング" },
+  { href: "/articles/million-cities", title: "人口100万人以上の都市は11市＋東京23区｜全国一覧とランキング" },
   { href: "/articles/designated-cities-area-analysis", title: "政令指定都市の面積1位は浜松市1,558km²、川崎市の10.9倍" },
   { href: "/articles/birth-rate", title: "出生率ランキング分析：なぜ鹿児島・沖縄の島しょ部が上位なのか" },
   { href: "/articles/doctors-analysis", title: "医師数ランキング分析：千代田区が全国1位" },

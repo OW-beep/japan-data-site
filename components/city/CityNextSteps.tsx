@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getCityInsight } from "@/lib/cityInsight";
+import { prefWithin } from "@/lib/municipalities";
 
 type Props = {
   code: string;
@@ -48,7 +49,7 @@ export default function CityNextSteps({ code, cityName, pref }: Props) {
     {
       icon: "🏘️",
       title: `${pref}の自治体を見る`,
-      desc: `同じ${pref}の自治体のデータと県内順位を一覧できます。近くの街との違いを見る入口に。`,
+      desc: `同じ${pref}の自治体のデータと${prefWithin(pref)}順位を一覧できます。近くの街との違いを見る入口に。`,
       href: `/prefecture/${encodeURIComponent(pref)}`,
     },
   ];

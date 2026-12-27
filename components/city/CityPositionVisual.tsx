@@ -17,12 +17,12 @@ type Row = {
   note?: string;
 };
 
-function pctLabel(rank: number, of: number, fromTop = true): string {
-  // 高い側の順位はそのまま「上位○%以内」、低い側の順位は下からの位置に
-  // 換算して「下位○%以内」にする。計算方法(切り上げ・最小1%)と表記は
-  // CityNarrative の pctOf と完全にそろえ、同一ページで食い違わないようにする。
-  // 例: 1,738位/1,741団体は「低い側の上位100%」ではなく「下位1%以内」。
-  if (!fromTop) {
+function pctLabel(rank: number, of: number): string {
+  // 順位が下位半分なら、下からの位置に換算して自動で「下位○%以内」に反転する。
+  // 上位半分はそのまま「上位○%以内」。どちらも切り上げ・最小1%。
+  // 例: 1,738位/1,741団体は「上位100%以内」ではなく「下位1%以内」、
+  //     1,200位/1,741団体は「上位69%以内」ではなく「下位32%以内」。
+  if (rank > of / 2) {
     const pct = Math.max(1, Math.ceil(((of - rank + 1) / of) * 100));
     return `下位${pct}%以内`;
   }
@@ -176,7 +176,7 @@ export default function CityPositionVisual({ insight }: { insight: Insight }) {
           <>
             全国で際立つのは、
             {insight.standouts
-              .map((s) => `${s.label}（${s.top ? "高い側" : "低い側"}の${pctLabel(s.rank, s.of, s.top)}）`)
+              .map((s) => `${s.label}（${s.top ? "高い側" : "低い側"}の${pctLabel(s.rank, s.of)}）`)
               .join("、")}
             です。
           </>

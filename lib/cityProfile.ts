@@ -81,8 +81,8 @@ function pctBelow(d: Dist, v: number): number {
 function rankDesc(d: Dist, v: number): number {
   return d.sorted.filter((x) => x > v).length + 1;
 }
-/** 「上位○%」の○(最小1) */
-const topPct = (pct: number) => Math.max(1, Math.ceil(100 - pct));
+/** 「上位○%」の○(最小1・最大99。「上位0%」「上位100%」という粗い表示を防ぐ) */
+const topPct = (pct: number) => Math.min(99, Math.max(1, Math.ceil(100 - pct)));
 
 type IndKey =
   | "dayNight" | "doctors" | "secondary" | "retail" | "restaurant" | "accom"
@@ -178,6 +178,13 @@ type Ctx = {
   /** 令和7年国勢調査の実績人口(将来推計の2025年推計値と区別するため) */
   actual2025: number | null;
   dataNotes: string[];
+  /** 「市内/市外」相当。特別区・町・村では「区域内/区域外」と中立化する */
+  areaIn: string;
+  areaOut: string;
+  /** 「市の財政」相当。市以外では「自治体の財政」 */
+  fiscalOwner: string;
+  /** 「大都市」相当。人口50万人以上の市だけ「大都市」、それ以外は「自治体」 */
+  scaleNoun: string;
 };
 
 let cache: { rows: Map<string, AgeRow>; dists: Map<IndKey, Dist>; incomeDist: Dist } | null = null;
@@ -232,9 +239,14 @@ function buildCtx(code: string): Ctx | null {
   const working = r.pop - r.elderly - r.child;
   const f = getFuture(code);
 
+  const isCity = ins.short.endsWith("市");
   return {
     code,
     short: ins.short,
+    areaIn: isCity ? "市内" : "区域内",
+    areaOut: isCity ? "市外" : "区域外",
+    fiscalOwner: isCity ? "市の財政" : "自治体の財政",
+    scaleNoun: isCity && ins.pop >= 500_000 ? "大都市" : "自治体",
     use2025: ins.use2025,
     pop: ins.pop,
     chg: ins.popChangePct,
@@ -376,7 +388,7 @@ const incomeClause = (x: Ctx) =>
 /** 課税所得を、順位と上位割合つきの事実文にする(「中位」等の断定を避けるため) */
 const incomeFactClause = (x: Ctx) =>
   x.income != null && x.incomeRank != null && x.incomeTotal != null
-    ? `納税者1人あたりの課税所得は約${n(x.income)}万円(全国平均は約${n(x.incomeNat)}万円)で、課税所得データのある全国${n(x.incomeTotal)}団体の中で${x.incomeRank}位(上位約${Math.max(1, Math.ceil((x.incomeRank / x.incomeTotal) * 100))}%)に位置します`
+    ? `納税者1人あたりの課税所得は約${n(x.income)}万円(全国平均は約${n(x.incomeNat)}万円)で、課税所得データのある全国${n(x.incomeTotal)}団体の中で${x.incomeRank}位(上位約${Math.min(99, Math.max(1, Math.ceil((x.incomeRank / x.incomeTotal) * 100)))}%)に位置します`
     : incomeClause(x);
 /** 句読点ごと出し分けるための補助(空なら何も出さない) */
 const sent = (s: string) => (s ? `${s}。` : "");
@@ -389,7 +401,7 @@ const PARA: Record<TypeKey, ParaBuilder> = {
     const s = x.short;
     const p1 =
       v === 0
-        ? `${s}は、人口が増えている側の大都市です。${chgClause(x)}。増加の中心は、${socialClause(x)}という社会増にあり、20代の転入超過は${x.young != null ? `${sgnN(x.young)}人` : "プラス"}${x.young != null && x.young >= 1000 ? "と大きく" : ""}、進学・就職の世代を引きつける力が人口の伸びを支えていると読めます。`
+        ? `${s}は、人口が増えている側の${x.scaleNoun}です。${chgClause(x)}。増加の中心は、${socialClause(x)}という社会増にあり、20代の転入超過は${x.young != null ? `${sgnN(x.young)}人` : "プラス"}${x.young != null && x.young >= 1000 ? "と大きく" : ""}、進学・就職の世代を引きつける力が人口の伸びを支えていると読めます。`
         : `${s}の人口は${n(x.pop)}人で、${chgClause(x)}。${x.natural != null && x.natural < 0 ? `出生${n(x.births ?? 0)}人・死亡${n(x.deaths ?? 0)}人と自然減が続く中での増加であり、` : ""}${socialClause(x)}が増加を生んでいます。20代の転入超過は${x.young != null ? `${sgnN(x.young)}人` : "プラス"}で、若い世代に選ばれていることが数字に表れています。`;
     // 「若い側」と言えるのは、高齢化率が全国未満かつ子ども割合が全国以上の
     // ときだけにする(例: 大阪市は高齢化率こそ全国未満だが子ども割合9.5%が
@@ -411,12 +423,12 @@ const PARA: Record<TypeKey, ParaBuilder> = {
     const dn = x.dayNight != null ? f1(x.dayNight) : "";
     const p1 =
       v === 0
-        ? `${s}は、昼間の人口が大きく減る住宅都市です。昼間人口は${x.dayPop != null ? `${n(x.dayPop)}人` : ""}で、夜間人口に対する比率は${dn}%にとどまります。働く場や通学先の多くは市外にある一方、${socialClause(x)}となっていて、「住む場所」として選ばれ続けていることが分かります。`
-        : `昼間人口比率${dn}%が示すように、${s}は市外へ通勤・通学する住民の多いベッドタウン型の自治体です。それでも${socialClause(x)}で、20代の純移動も${x.young != null ? `${sgnN(x.young)}人` : "一定の水準"}と、住宅地としての需要は底堅くあります。昼間の消費や雇用は市外に流れる一方、住宅地としての選ばれ方が人口を支える構造です。`;
+        ? `${s}は、昼間の人口が大きく減る、住宅地としての性格が強い自治体です。昼間人口は${x.dayPop != null ? `${n(x.dayPop)}人` : ""}で、夜間人口に対する比率は${dn}%にとどまります。働く場や通学先の多くは${x.areaOut}にある一方、${socialClause(x)}となっていて、「住む場所」として選ばれ続けていることが分かります。`
+        : `昼間人口比率${dn}%が示すように、${s}は${x.areaOut}へ通勤・通学する住民の多いベッドタウン型の自治体です。それでも${socialClause(x)}で、20代の純移動も${x.young != null ? `${sgnN(x.young)}人` : "一定の水準"}と、住宅地としての需要は底堅くあります。昼間の消費や雇用は${x.areaOut}に流れる一方、住宅地としての選ばれ方が人口を支える構造です。`;
     const p2 =
       v === 0
-        ? `年齢構成は、${ageClause(x)}です。昼間に市外へ出る人が多い構造では、市内の消費は夜間と休日に寄ります。小売店は人口1万人あたり${x.ind.retail ? `${f1(x.ind.retail.v)}店(全国の中央値${f1(x.ind.retail.median)}店)` : "一定数"}あり、日常の買い物の受け皿の厚さが暮らしの利便性を左右します。`
-        : `昼間の消費や雇用が市外に流れる分、市の財政は住民税に支えられる面が強くなります。${finClause(x) ? `${finClause(x)}で、` : ""}${sent(incomeClause(x))}通勤の利便性と住環境のバランスが、このタイプの自治体を見る物差しになります。`;
+        ? `年齢構成は、${ageClause(x)}です。昼間に${x.areaOut}へ出る人が多い構造では、${x.areaIn}の消費は夜間と休日に寄ります。小売店は人口1万人あたり${x.ind.retail ? `${f1(x.ind.retail.v)}店(全国の中央値${f1(x.ind.retail.median)}店)` : "一定数"}あり、日常の買い物の受け皿の厚さが暮らしの利便性を左右します。`
+        : `昼間の消費や雇用が${x.areaOut}に流れる分、${x.fiscalOwner}は住民税に支えられる面が強くなります。${finClause(x) ? `${finClause(x)}で、` : ""}${sent(incomeClause(x))}通勤の利便性と住環境のバランスが、このタイプの自治体を見る物差しになります。`;
     return [p1, p2];
   },
 
@@ -425,8 +437,8 @@ const PARA: Record<TypeKey, ParaBuilder> = {
     const dn = x.dayNight != null ? f1(x.dayNight) : "";
     const p1 =
       x.dayNight != null && x.dayNight >= 100
-        ? `${s}は、昼間人口(${x.dayPop != null ? `${n(x.dayPop)}人` : ""})が夜間人口を上回る、雇用と商業の拠点型の自治体です。昼間人口比率は${dn}%で、市外から働き手や買い物客が集まっています。小売店は人口1万人あたり${x.ind.retail ? `${f1(x.ind.retail.v)}店` : ""}、飲食店は${x.ind.restaurant ? `${f1(x.ind.restaurant.v)}店` : ""}と、商業の集積が数字にも表れています。`
-        : `${s}は商業の集積が際立つ自治体です。小売店は人口1万人あたり${x.ind.retail ? `${f1(x.ind.retail.v)}店で全国の上位${topPct(x.ind.retail.pct)}%` : ""}に入り、飲食店も${x.ind.restaurant ? `${f1(x.ind.restaurant.v)}店` : ""}あります。昼間人口比率は${dn}%で、買い物や仕事で市外から人が集まる構造がうかがえます。`;
+        ? `${s}は、昼間人口(${x.dayPop != null ? `${n(x.dayPop)}人` : ""})が夜間人口を上回る、雇用と商業の拠点型の自治体です。昼間人口比率は${dn}%で、${x.areaOut}から働き手や買い物客が集まっています。小売店は人口1万人あたり${x.ind.retail ? `${f1(x.ind.retail.v)}店` : ""}、飲食店は${x.ind.restaurant ? `${f1(x.ind.restaurant.v)}店` : ""}と、商業の集積が数字にも表れています。`
+        : `${s}は商業の集積が際立つ自治体です。小売店は人口1万人あたり${x.ind.retail ? `${f1(x.ind.retail.v)}店で全国の上位${topPct(x.ind.retail.pct)}%` : ""}に入り、飲食店も${x.ind.restaurant ? `${f1(x.ind.restaurant.v)}店` : ""}あります。昼間人口比率は${dn}%で、買い物や仕事で${x.areaOut}から人が集まる構造がうかがえます。`;
     const p2 =
       v === 0
         ? `拠点性は人口の動きにも表れていて、${chgClause(x)}。${desu(finClause(x))}ただし、住民税は住んでいる自治体に納める仕組みのため、昼間のにぎわいがそのまま住民の税負担力にはつながりません。${incomeClause(x) ? `${incomeClause(x)}と、` : ""}拠点性と住民の所得水準は分けて見る必要があります。`
@@ -439,7 +451,7 @@ const PARA: Record<TypeKey, ParaBuilder> = {
     const doc = x.ind.doctors;
     const p1 =
       v === 0
-        ? `${s}の人口10万人あたり医師数は${doc ? `${n(doc.v)}人` : ""}で、全国の市区町村の上位${doc ? topPct(doc.pct) : ""}%(全国${doc ? doc.rank : ""}位)に入ります。病院や診療所の集積があり、市内の住民だけでなく、周辺自治体からの受診も集める医療の拠点としての性格が強い自治体です。`
+        ? `${s}の人口10万人あたり医師数は${doc ? `${n(doc.v)}人` : ""}で、全国の市区町村の上位${doc ? topPct(doc.pct) : ""}%(全国${doc ? doc.rank : ""}位)に入ります。病院や診療所の集積があり、${x.areaIn}の住民だけでなく、周辺自治体からの受診も集める医療の拠点としての性格が強い自治体です。`
         : `医療資源の厚みが${s}の特徴です。医師数は人口10万人あたり${doc ? `${n(doc.v)}人(全国の中央値は${n(doc.median)}人)` : ""}で、全国${doc ? doc.rank : ""}位です。医療機関の集積は、周辺地域を含めた広域の受け皿になっていることを示しています。`;
     const p2 =
       v === 0
@@ -453,7 +465,7 @@ const PARA: Record<TypeKey, ParaBuilder> = {
     const sec = x.ind.secondary;
     const p1 =
       v === 0
-        ? `${s}は、製造業などの第2次産業が雇用を支える産業都市型の自治体です。就業者に占める第2次産業の割合は${sec ? `${f1(sec.v)}%` : ""}で、全国の上位${sec ? topPct(sec.pct) : ""}%に入ります。昼間人口比率は${x.dayNight != null ? `${f1(x.dayNight)}%` : ""}と、働く場所が市内にあることが数字にも表れています。`
+        ? `${s}は、製造業などの第2次産業が雇用を支える産業型の自治体です。就業者に占める第2次産業の割合は${sec ? `${f1(sec.v)}%` : ""}で、全国の上位${sec ? topPct(sec.pct) : ""}%に入ります。昼間人口比率は${x.dayNight != null ? `${f1(x.dayNight)}%` : ""}と、働く場所が${x.areaIn}にあることが数字にも表れています。`
         : `雇用の軸がはっきりしているのが${s}の特徴で、第2次産業の就業者比率は${sec ? `${f1(sec.v)}%(全国の中央値${f1(sec.median)}%)` : ""}です。${chgClause(x)}。産業の盛衰が人口の動きに直結しやすい構造で、${socialClause(x)}という人の動きも、その表れと読めます。`;
     const p2 =
       v === 0
@@ -479,7 +491,7 @@ const PARA: Record<TypeKey, ParaBuilder> = {
 
   aging: (x, v) => {
     const s = x.short;
-    const eldPctTop = Math.max(1, Math.ceil((x.elderlyRank / x.total) * 100));
+    const eldPctTop = Math.min(99, Math.max(1, Math.ceil((x.elderlyRank / x.total) * 100)));
     const p1 =
       v === 0
         ? `${s}は、年齢構成の変化が先行して進んできた自治体です。高齢化率は${f1(x.elderlyRate)}%で、全国の市区町村の上位${eldPctTop}%に入り、65歳以上は${n(x.elderlyPop)}人です。子ども割合は${f1(x.childRate)}%で、${chgClause(x)}。年齢構成の移り変わりに、地域の仕組みをどう合わせていくかが焦点になるタイプです。`
@@ -620,12 +632,12 @@ function noteFor(key: IndKey | "finance", x: Ctx): { label: string; text: string
       if (!g) return null;
       const text =
         g.v >= 110
-          ? `${f1(g.v)}%と、昼間に市外から多くの人が集まる水準です。雇用や商業の拠点性を示す代表的な指標です。`
+          ? `${f1(g.v)}%と、昼間に${x.areaOut}から多くの人が集まる水準です。雇用や商業の拠点性を示す代表的な指標です。`
           : g.v >= 100
             ? `${f1(g.v)}%と、昼間人口が夜間人口を上回ります。働く場としての性格を持つことを示す指標です。`
             : g.v >= 90
               ? `${f1(g.v)}%と、昼と夜の人口がほぼ釣り合っています。住む場と働く場のバランスを見る指標です。`
-              : `${f1(g.v)}%と、夜間人口を下回ります。通勤・通学で市外に出る住民が多い住宅都市の姿を示し、市内の昼間の消費やサービス需要を読む際の目安になります。`;
+              : `${f1(g.v)}%と、夜間人口を下回ります。通勤・通学で${x.areaOut}に出る住民が多い、住宅地としての性格が強い自治体の姿を示し、${x.areaIn}の昼間の消費やサービス需要を読む際の目安になります。`;
       return { label: "昼間人口比率", text, dist: Math.abs(g.pct - 50), group: "structure" };
     }
     case "income": {

@@ -108,13 +108,22 @@ export default function CityHighlights({
   if (city.area != null) {
 
     comments.push(
-      `面積は全国${rankText(ranking?.national.area)}です。`
+      `面積は${city.area.toLocaleString("ja-JP")}㎢で、全国${rankText(ranking?.national.area)}です。`
     );
 
+    // 平均より大きい/小さいの二値では、平均のすぐ上でも数倍でも同じ文に
+    // なるため、全国平均との比率の帯で表現する
+    const areaRatio = AVG_AREA > 0 ? city.area / AVG_AREA : 0;
     comments.push(
-      city.area > AVG_AREA
-        ? "全国平均より広い面積を持っています。"
-        : "比較的コンパクトな自治体です。"
+      areaRatio >= 2
+        ? `面積は全国平均の約${areaRatio.toFixed(1)}倍と、広い区域を持っています。`
+        : areaRatio >= 1.2
+          ? "面積は全国平均より広い側にあります。"
+          : areaRatio >= 0.8
+            ? "面積は全国平均と同程度です。"
+            : areaRatio >= 0.3
+              ? `面積は全国平均よりコンパクトです（全国平均の${formatPopPct(areaRatio)}）。`
+              : `面積は全国平均と比べてかなりコンパクトです（全国平均の${formatPopPct(areaRatio)}）。`
     );
 
   }
@@ -122,13 +131,24 @@ export default function CityHighlights({
   if (city.populationDensity != null) {
 
     comments.push(
-      `人口密度は全国${rankText(ranking?.national.density)}です。`
+      `人口密度は1㎢あたり${Math.round(city.populationDensity).toLocaleString("ja-JP")}人で、全国${rankText(ranking?.national.density)}です。`
     );
 
+    // 密度も二値判定にせず全国平均との比率の帯で書く。
+    // 「都市型」「ゆとりある住環境」のような、密度だけからは言えない
+    // 性格付けはしない(区域全体の平均であり、場所ごとの体感とは異なる)
+    const densityRatio =
+      AVG_DENSITY > 0 ? city.populationDensity / AVG_DENSITY : 0;
     comments.push(
-      city.populationDensity > AVG_DENSITY
-        ? "人口密度が高く、市街地が発達した都市型自治体です。"
-        : "人口密度は比較的低く、ゆとりある住環境となっています。"
+      densityRatio >= 2
+        ? `人口密度は全国平均の約${densityRatio.toFixed(1)}倍と、かなり密な側に入ります。`
+        : densityRatio >= 1.2
+          ? "人口密度は全国平均を上回る側にあります。"
+          : densityRatio >= 0.8
+            ? "人口密度は全国平均と同程度です。"
+            : densityRatio >= 0.3
+              ? `人口密度は全国平均より控えめな側にあります（全国平均の${formatPopPct(densityRatio)}）。`
+              : `人口密度は全国平均と比べてかなり控えめな側にあります（全国平均の${formatPopPct(densityRatio)}）。`
     );
 
   }
@@ -208,7 +228,7 @@ export default function CityHighlights({
     } else {
 
       comments.push(
-        "地方交付税への依存度が高く、財政基盤は比較的弱い自治体です。"
+        "地方交付税に支えられる構成で、財政の自立度は苦手分野・伸びしろとして読む指標です。"
       );
 
     }

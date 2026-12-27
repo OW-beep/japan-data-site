@@ -59,17 +59,26 @@ export default function RankingCommentary({ slug }: { slug: string }) {
   const scopeText = cfg.scope ? `(${cfg.scope})` : "";
   const N = rows.length.toLocaleString();
   const zeroCount = values.filter((v) => v === 0).length;
-  const skew = med !== 0 ? max / med : 0;
+  // 倍率は分母・分子とも正のときだけ出す。中央値が0以下だと
+  // 「約-2倍」「約0倍」のような粗い倍率になるため。
+  const skew = med > 0 && max > 0 ? max / med : 0;
+  const highSpread = p90 - med;
+  const lowSpread = med - p10;
   const shape =
     zeroCount / rows.length >= 0.05
       ? `まず目立つのは、値が0の${noun}が${zeroCount.toLocaleString()}件（対象の${((zeroCount / rows.length) * 100).toFixed(1)}%）あることです。順位表の上位だけ見ると、この「0の多さ」は見えません。`
       : skew >= 5
         ? `分布は右に長く伸びています。最大${withUnit(max)}は中央値${withUnit(med)}の約${skew.toFixed(skew >= 10 ? 0 : 1)}倍で、少数の${noun}が平均を大きく引っ張る形です。真ん中の姿は中央値で読んでください。`
-        : p90 - med > (med - p10) * 1.8
-          ? `値の高い側に広がりが偏っています。中央値${withUnit(med)}から高い側10%の境目${withUnit(p90)}までの開きは、低い側の境目${withUnit(p10)}までの開きの約${((p90 - med) / Math.max(med - p10, 1e-9)).toFixed(1)}倍です。`
-          : med - p10 > (p90 - med) * 1.8
-            ? `値の低い側に広がりが偏っています。中央値${withUnit(med)}から低い側10%の境目${withUnit(p10)}までの開きは、高い側の境目${withUnit(p90)}までの開きの約${((med - p10) / Math.max(p90 - med, 1e-9)).toFixed(1)}倍です。`
-            : `分布は中央値${withUnit(med)}のまわりに比較的まとまっています。低い側10%の境目は${withUnit(p10)}、高い側10%の境目は${withUnit(p90)}で、最小${withUnit(min)}から最大${withUnit(max)}までの開きは、突出した外れ値よりも全体のばらつきとして読むのが合っています。`;
+        : highSpread > lowSpread * 1.8 && lowSpread > 0
+          ? `値の高い側に広がりが偏っています。中央値${withUnit(med)}から高い側10%の境目${withUnit(p90)}までの開きは、低い側の境目${withUnit(p10)}までの開きの約${(highSpread / lowSpread).toFixed(1)}倍です。`
+          : lowSpread > highSpread * 1.8 && highSpread > 0
+            ? `値の低い側に広がりが偏っています。中央値${withUnit(med)}から低い側10%の境目${withUnit(p10)}までの開きは、高い側の境目${withUnit(p90)}までの開きの約${(lowSpread / highSpread).toFixed(1)}倍です。`
+            : highSpread > 0 && lowSpread === 0
+              ? // 分母(低い側の開き)が0以下では倍率を出さず、同値であることだけを述べる
+                `値の高い側に広がりが偏っています。低い側10%の境目${withUnit(p10)}は中央値${withUnit(med)}と同値で、高い側10%の境目は${withUnit(p90)}です。`
+              : lowSpread > 0 && highSpread === 0
+                ? `値の低い側に広がりが偏っています。高い側10%の境目${withUnit(p90)}は中央値${withUnit(med)}と同値で、低い側10%の境目は${withUnit(p10)}です。`
+                : `分布は中央値${withUnit(med)}のまわりに比較的まとまっています。低い側10%の境目は${withUnit(p10)}、高い側10%の境目は${withUnit(p90)}で、最小${withUnit(min)}から最大${withUnit(max)}までの開きは、突出した外れ値よりも全体のばらつきとして読むのが合っています。`;
   const lead = `対象は${N}${noun}${scopeText}です。${shape}`;
 
   const facts = cfg.facts ? cfg.facts(rows) : [];
@@ -269,7 +278,10 @@ export default function RankingCommentary({ slug }: { slug: string }) {
   return (
     <section style={wrap} aria-labelledby={`commentary-${slug}`}>
       <h2 id={`commentary-${slug}`} style={{ fontSize: 24, marginTop: 0 }}>
-        {cfg.metricName}の分布: 中央値{withUnit(med)}、最大はその{med !== 0 ? `約${(max / med).toFixed(max / med >= 10 ? 0 : 1)}倍` : ""}
+        {cfg.metricName}の分布: 中央値{withUnit(med)}
+        {med > 0 && max > 0
+          ? `、最大はその約${(max / med).toFixed(max / med >= 10 ? 0 : 1)}倍`
+          : `、最小${withUnit(min)}〜最大${withUnit(max)}`}
       </h2>
 
       <p style={p}>{lead}</p>
