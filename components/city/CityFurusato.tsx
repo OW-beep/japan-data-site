@@ -32,12 +32,15 @@ function getRankMap(): Map<string, FurusatoRank> {
   const sorted = [...getFurusatoNozeiRanking()].sort(
     (a, b) => b.amountYen - a.amountYen
   );
-  rankMap = new Map(
-    sorted.map((r, i) => [
-      r.name,
-      { amountYen: r.amountYen, rank: i + 1, total: sorted.length },
-    ])
-  );
+  rankMap = new Map();
+  sorted.forEach((r, i) => {
+    // 同点は同順位(週次ファクトチェック第6週#22)
+    const rank =
+      i > 0 && r.amountYen === sorted[i - 1].amountYen
+        ? rankMap!.get(sorted[i - 1].name)!.rank
+        : i + 1;
+    rankMap!.set(r.name, { amountYen: r.amountYen, rank, total: sorted.length });
+  });
   return rankMap;
 }
 

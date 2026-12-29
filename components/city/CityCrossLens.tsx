@@ -16,7 +16,7 @@ export default function CityCrossLens({ code }: { code: string }) {
       value: `${ins.popChangePct > 0 ? "+" : ""}${ins.popChangePct.toFixed(1)}%`,
       diff: ins.popChangePct,
       scale: 10,
-      note: `全国${ins.total.toLocaleString()}市区町村中${ins.popChangeRank.toLocaleString()}位`,
+      note: `全国${ins.popChangeTotal.toLocaleString()}市区町村中${ins.popChangeRank.toLocaleString()}位（2020年人口が0の双葉町を除く）`,
     },
     {
       label: "高齢化率（全国平均との差）",
@@ -48,7 +48,7 @@ export default function CityCrossLens({ code }: { code: string }) {
   // 読み解きは4択の定型文にせず、最も大きく外れている軸を名指しする。
   // どの軸が主役になるかは自治体ごとに変わる。
   const axes = [
-    { name: "人口の動き", dev: Math.abs(ins.popChangePct) / 10, text: `人口の動き（2020→2025年で${ins.popChangePct > 0 ? "+" : ""}${ins.popChangePct.toFixed(1)}%、全国${ins.popChangeRank}位/${ins.total.toLocaleString()}）` },
+    { name: "人口の動き", dev: Math.abs(ins.popChangePct) / 10, text: `人口の動き（2020→2025年で${ins.popChangePct > 0 ? "+" : ""}${ins.popChangePct.toFixed(1)}%、全国${ins.popChangeRank}位/${ins.popChangeTotal.toLocaleString()}（双葉町を除く））` },
     { name: "高齢化率", dev: Math.abs(ins.elderlyRate - ins.elderlyNat) / 15, text: `高齢化率${ins.elderlyRate.toFixed(1)}%（全国平均との差${ins.elderlyRate - ins.elderlyNat > 0 ? "+" : ""}${(ins.elderlyRate - ins.elderlyNat).toFixed(1)}ポイント、${ins.pref}平均${ins.elderlyPref.toFixed(1)}%）` },
     { name: "子ども割合", dev: Math.abs(ins.childRate - ins.childNat) / 8, text: `子ども割合${ins.childRate.toFixed(1)}%（全国平均との差${ins.childRate - ins.childNat > 0 ? "+" : ""}${(ins.childRate - ins.childNat).toFixed(1)}ポイント）` },
     ...(ins.financeIndex != null ? [{ name: "財政力指数", dev: Math.abs(ins.financeIndex - 0.49) / 0.75, text: `財政力指数${ins.financeIndex.toFixed(2)}（全国平均約0.49との差${ins.financeIndex - 0.49 > 0 ? "+" : ""}${(ins.financeIndex - 0.49).toFixed(2)}）` }] : []),

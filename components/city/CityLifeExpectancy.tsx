@@ -5,6 +5,7 @@ import {
   getLifeExpectancyNational,
   getLifeExpectancyRank,
 } from "@/lib/lifeExpectancy";
+import { getPopulation2025 } from "@/lib/population2025";
 
 /**
  * 「平均寿命」ブロック(v38で追加)。厚生労働省「令和2年市区町村別
@@ -28,6 +29,7 @@ export default function CityLifeExpectancy({ code }: { code: string }) {
       : `全国の参考値より${Math.abs(d).toFixed(1)}年${d > 0 ? "長く" : "短く"}なっています`;
 
   const short = unit.name.split(" ").slice(1).join(" ") || unit.name;
+  const population2025 = getPopulation2025(code);
 
   return (
     <section style={card} aria-label="平均寿命">
@@ -57,6 +59,14 @@ export default function CityLifeExpectancy({ code }: { code: string }) {
         </Link>
         で、平均寿命を含む18項目を横並びに比較できます。
       </p>
+      {population2025 != null && population2025 < 5000 && (
+        <p style={note}>
+          ※人口が少ない自治体では、死亡数の年ごとの変動で平均寿命や順位が動きやすく
+          なります。厚生労働省は小規模自治体の死亡率を安定させるためベイズ推定を用いて
+          いますが、それでも細かな順位の差に意味を持たせすぎない読み方が必要です。
+          同じ平均寿命の自治体は同順位で表示しています。
+        </p>
+      )}
       <p style={note}>
         平均寿命は0歳の平均余命で、令和元年〜3年の死亡状況から算出された
         統計値です。都道府県・全国の値は市区町村との比較のための参考値で、

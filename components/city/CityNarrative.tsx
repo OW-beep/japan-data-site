@@ -38,9 +38,17 @@ export default function CityNarrative({
   const dWork = work2020 != null ? workNow - work2020 : null;
   const dPop = i.pop - i.pop2020;
 
-  // 食い違いの判定: 総数と現役世代、総数と子どもの向きが逆か
-  const workOpposite = dWork != null && Math.sign(dWork) !== Math.sign(dPop) && dPop !== 0;
-  const childOpposite = dChd != null && Math.sign(dChd) !== Math.sign(dPop) && dPop !== 0;
+  // 食い違いの判定: 総数と現役世代、総数と子どもの向きが逆か。
+  // 増減が0人(表示上0人になる丸め・浮動小数の誤差を含む)は「逆向き」ではない。
+  // 例: 利島村は現役世代が2020年197人→2025年197人で増減なしなのに、
+  // 概算の浮動小数誤差の符号で逆向きと判定されていた(週次ファクトチェック第6週#4)。
+  const opposite = (d: number | null) =>
+    d != null &&
+    Math.round(d) !== 0 &&
+    dPop !== 0 &&
+    Math.sign(Math.round(d)) !== Math.sign(dPop);
+  const workOpposite = opposite(dWork);
+  const childOpposite = opposite(dChd);
 
   const heading = workOpposite
     ? `${i.short}は、総数と現役世代の動きが逆向きです`

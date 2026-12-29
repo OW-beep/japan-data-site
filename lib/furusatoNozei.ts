@@ -1,4 +1,4 @@
-import { getMunicipalities } from "@/lib/municipalities";
+import { getMunicipalities2025 } from "@/lib/city2025";
 import raw from "@/data/furusato-nozei-r7.json";
 
 type FurusatoRow = {
@@ -37,8 +37,11 @@ export type FurusatoNozeiCity = {
  *       「ふるさと納税に関する現況調査結果(令和8年度実施)」
  */
 export function getFurusatoNozeiRanking(): FurusatoNozeiCity[] {
+  // 1人あたり受入額の分母は令和7年(2025年)国勢調査人口。
+  // 令和7年度の受入額を2020年人口で割ると、人口が大きく動いた自治体で
+  // 値・順位が実態とずれるため(週次ファクトチェック第6週#9)。
   const populationByName = new Map(
-    getMunicipalities().map((c) => [c.name, c.population])
+    getMunicipalities2025().map((c) => [c.name, c.population])
   );
 
   return RAW.map((r) => {

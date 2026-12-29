@@ -68,9 +68,18 @@ export function incomeRank(code: string): { rank: number; total: number; median:
   if (!incomeRankCache) {
     const rows = allTax().map((r) => ({ code: r.code, v: r.incomePerTaxpayer }));
     rows.sort((a, b) => b.v - a.v);
-    incomeRankCache = { sorted: rows, median: rows.length ? rows[Math.floor(rows.length / 2)].v : 0 };
+    // 中央値は通常の定義(偶数件では中央2値の平均)。上側中央値にしない
+    const mid = Math.floor(rows.length / 2);
+    const median = rows.length
+      ? rows.length % 2
+        ? rows[mid].v
+        : (rows[mid - 1].v + rows[mid].v) / 2
+      : 0;
+    incomeRankCache = { sorted: rows, median };
   }
-  const i = incomeRankCache.sorted.findIndex((r) => r.code === code);
-  if (i < 0) return null;
-  return { rank: i + 1, total: incomeRankCache.sorted.length, median: incomeRankCache.median };
+  const mine = incomeRankCache.sorted.find((r) => r.code === code);
+  if (!mine) return null;
+  // 同点は同順位(週次ファクトチェック第6週#22)
+  const rank = incomeRankCache.sorted.filter((r) => r.v > mine.v).length + 1;
+  return { rank, total: incomeRankCache.sorted.length, median: incomeRankCache.median };
 }

@@ -64,7 +64,14 @@ type Dist = { sorted: number[]; median: number };
 
 function makeDist(values: number[]): Dist {
   const sorted = [...values].sort((a, b) => a - b);
-  return { sorted, median: sorted.length ? sorted[Math.floor(sorted.length / 2)] : 0 };
+  // 中央値は通常の定義(偶数件では中央2値の平均)。上側中央値にしない
+  const mid = Math.floor(sorted.length / 2);
+  const median = sorted.length
+    ? sorted.length % 2
+      ? sorted[mid]
+      : (sorted[mid - 1] + sorted[mid]) / 2
+    : 0;
+  return { sorted, median };
 }
 /** v より小さい値の割合(%)。100に近いほど全国の上位 */
 function pctBelow(d: Dist, v: number): number {
@@ -173,7 +180,7 @@ type Ctx = {
   incomeTotal: number | null;
   incomeNat: number;
   incomeMedian: number | null;
-  ind: Partial<Record<IndKey, { v: number; pct: number; rank: number; median: number }>>;
+  ind: Partial<Record<IndKey, { v: number; pct: number; rank: number; median: number; n: number }>>;
   futureElderly2050: number | null;
   /** 令和7年国勢調査の実績人口(将来推計の2025年推計値と区別するため) */
   actual2025: number | null;
@@ -212,7 +219,7 @@ function buildCtx(code: string): Ctx | null {
     const v = indValue(key, r);
     if (v == null) continue;
     const d = c.dists.get(key)!;
-    ind[key] = { v, pct: pctBelow(d, v), rank: rankDesc(d, v), median: d.median };
+    ind[key] = { v, pct: pctBelow(d, v), rank: rankDesc(d, v), median: d.median, n: d.sorted.length };
   }
 
   const tax = getTax(code);
@@ -223,6 +230,7 @@ function buildCtx(code: string): Ctx | null {
       pct: pctBelow(c.incomeDist, tax.incomePerTaxpayer),
       rank: iRank?.rank ?? rankDesc(c.incomeDist, tax.incomePerTaxpayer),
       median: iRank?.median ?? c.incomeDist.median,
+      n: iRank?.total ?? c.incomeDist.sorted.length,
     };
   }
 
@@ -424,10 +432,10 @@ const PARA: Record<TypeKey, ParaBuilder> = {
     const p1 =
       v === 0
         ? `${s}は、昼間の人口が大きく減る、住宅地としての性格が強い自治体です。昼間人口は${x.dayPop != null ? `${n(x.dayPop)}人` : ""}で、夜間人口に対する比率は${dn}%にとどまります。働く場や通学先の多くは${x.areaOut}にある一方、${socialClause(x)}となっていて、「住む場所」として選ばれ続けていることが分かります。`
-        : `昼間人口比率${dn}%が示すように、${s}は${x.areaOut}へ通勤・通学する住民の多いベッドタウン型の自治体です。それでも${socialClause(x)}で、20代の純移動も${x.young != null ? `${sgnN(x.young)}人` : "一定の水準"}と、住宅地としての需要は底堅くあります。昼間の消費や雇用は${x.areaOut}に流れる一方、住宅地としての選ばれ方が人口を支える構造です。`;
+        : `昼間人口比率（2020年国勢調査）${dn}%が示すように、${s}は${x.areaOut}へ通勤・通学する住民の多いベッドタウン型の自治体です。それでも${socialClause(x)}で、20代の純移動も${x.young != null ? `${sgnN(x.young)}人` : "一定の水準"}と、住宅地としての需要は底堅くあります。昼間の消費や雇用は${x.areaOut}に流れる一方、住宅地としての選ばれ方が人口を支える構造です。`;
     const p2 =
       v === 0
-        ? `年齢構成は、${ageClause(x)}です。昼間に${x.areaOut}へ出る人が多い構造では、${x.areaIn}の消費は夜間と休日に寄ります。小売店は人口1万人あたり${x.ind.retail ? `${f1(x.ind.retail.v)}店(全国の中央値${f1(x.ind.retail.median)}店)` : "一定数"}あり、日常の買い物の受け皿の厚さが暮らしの利便性を左右します。`
+        ? `年齢構成は、${ageClause(x)}です。昼間に${x.areaOut}へ出る人が多い構造では、${x.areaIn}の消費は夜間と休日に寄ります。小売店は人口1万人あたり${x.ind.retail ? `${f1(x.ind.retail.v)}店(全国の中央値${f1(x.ind.retail.median)}店、データのある${n(x.ind.retail.n)}自治体)` : "一定数"}あり、日常の買い物の受け皿の厚さが暮らしの利便性を左右します。`
         : `昼間の消費や雇用が${x.areaOut}に流れる分、${x.fiscalOwner}は住民税に支えられる面が強くなります。${finClause(x) ? `${finClause(x)}で、` : ""}${sent(incomeClause(x))}通勤の利便性と住環境のバランスが、このタイプの自治体を見る物差しになります。`;
     return [p1, p2];
   },
@@ -437,8 +445,8 @@ const PARA: Record<TypeKey, ParaBuilder> = {
     const dn = x.dayNight != null ? f1(x.dayNight) : "";
     const p1 =
       x.dayNight != null && x.dayNight >= 100
-        ? `${s}は、昼間人口(${x.dayPop != null ? `${n(x.dayPop)}人` : ""})が夜間人口を上回る、雇用と商業の拠点型の自治体です。昼間人口比率は${dn}%で、${x.areaOut}から働き手や買い物客が集まっています。小売店は人口1万人あたり${x.ind.retail ? `${f1(x.ind.retail.v)}店` : ""}、飲食店は${x.ind.restaurant ? `${f1(x.ind.restaurant.v)}店` : ""}と、商業の集積が数字にも表れています。`
-        : `${s}は商業の集積が際立つ自治体です。小売店は人口1万人あたり${x.ind.retail ? `${f1(x.ind.retail.v)}店で全国の上位${topPct(x.ind.retail.pct)}%` : ""}に入り、飲食店も${x.ind.restaurant ? `${f1(x.ind.restaurant.v)}店` : ""}あります。昼間人口比率は${dn}%で、買い物や仕事で${x.areaOut}から人が集まる構造がうかがえます。`;
+        ? `${s}は、昼間人口(${x.dayPop != null ? `${n(x.dayPop)}人` : ""})が夜間人口を上回る、雇用と商業の拠点型の自治体です。昼間人口比率（2020年国勢調査）は${dn}%で、${x.areaOut}から働き手や買い物客が集まっています。小売店は人口1万人あたり${x.ind.retail ? `${f1(x.ind.retail.v)}店` : ""}、飲食店は${x.ind.restaurant ? `${f1(x.ind.restaurant.v)}店` : ""}と、商業の集積が数字にも表れています。`
+        : `${s}は商業の集積が際立つ自治体です。小売店は人口1万人あたり${x.ind.retail ? `${f1(x.ind.retail.v)}店で全国の上位${topPct(x.ind.retail.pct)}%` : ""}に入り、飲食店も${x.ind.restaurant ? `${f1(x.ind.restaurant.v)}店` : ""}あります。昼間人口比率（2020年国勢調査）は${dn}%で、買い物や仕事で${x.areaOut}から人が集まる構造がうかがえます。`;
     const p2 =
       v === 0
         ? `拠点性は人口の動きにも表れていて、${chgClause(x)}。${desu(finClause(x))}ただし、住民税は住んでいる自治体に納める仕組みのため、昼間のにぎわいがそのまま住民の税負担力にはつながりません。${incomeClause(x) ? `${incomeClause(x)}と、` : ""}拠点性と住民の所得水準は分けて見る必要があります。`
@@ -452,7 +460,7 @@ const PARA: Record<TypeKey, ParaBuilder> = {
     const p1 =
       v === 0
         ? `${s}の人口10万人あたり医師数は${doc ? `${n(doc.v)}人` : ""}で、全国の市区町村の上位${doc ? topPct(doc.pct) : ""}%(全国${doc ? doc.rank : ""}位)に入ります。病院や診療所の集積があり、${x.areaIn}の住民だけでなく、周辺自治体からの受診も集める医療の拠点としての性格が強い自治体です。`
-        : `医療資源の厚みが${s}の特徴です。医師数は人口10万人あたり${doc ? `${n(doc.v)}人(全国の中央値は${n(doc.median)}人)` : ""}で、全国${doc ? doc.rank : ""}位です。医療機関の集積は、周辺地域を含めた広域の受け皿になっていることを示しています。`;
+        : `医療資源の厚みが${s}の特徴です。医師数は人口10万人あたり${doc ? `${n(doc.v)}人(全国の中央値は${n(doc.median)}人、データのある${n(doc.n)}自治体)` : ""}で、全国${doc ? doc.rank : ""}位です。医療機関の集積は、周辺地域を含めた広域の受け皿になっていることを示しています。`;
     const p2 =
       v === 0
         ? `${ageClause(x)}です。将来推計では2050年に高齢化率が${x.futureElderly2050 != null ? `${f1(x.futureElderly2050)}%` : "さらに上昇"}まで上がる見通しで、医療・介護の需要は今後も高まります。医療の集積はその受け皿として意味を持つ一方、診療科の偏りや医師の年齢構成までは、この統計からは分かりません。`
@@ -465,11 +473,11 @@ const PARA: Record<TypeKey, ParaBuilder> = {
     const sec = x.ind.secondary;
     const p1 =
       v === 0
-        ? `${s}は、製造業などの第2次産業が雇用を支える産業型の自治体です。就業者に占める第2次産業の割合は${sec ? `${f1(sec.v)}%` : ""}で、全国の上位${sec ? topPct(sec.pct) : ""}%に入ります。昼間人口比率は${x.dayNight != null ? `${f1(x.dayNight)}%` : ""}と、働く場所が${x.areaIn}にあることが数字にも表れています。`
-        : `雇用の軸がはっきりしているのが${s}の特徴で、第2次産業の就業者比率は${sec ? `${f1(sec.v)}%(全国の中央値${f1(sec.median)}%)` : ""}です。${chgClause(x)}。産業の盛衰が人口の動きに直結しやすい構造で、${socialClause(x)}という人の動きも、その表れと読めます。`;
+        ? `${s}は、製造業などの第2次産業が雇用を支える産業型の自治体です。就業者に占める第2次産業の割合は${sec ? `${f1(sec.v)}%` : ""}で、全国の上位${sec ? topPct(sec.pct) : ""}%に入ります。昼間人口比率（2020年国勢調査）は${x.dayNight != null ? `${f1(x.dayNight)}%` : ""}と、働く場所が${x.areaIn}にあることが数字にも表れています。`
+        : `雇用の軸がはっきりしているのが${s}の特徴で、第2次産業の就業者比率は${sec ? `${f1(sec.v)}%(全国の中央値${f1(sec.median)}%、データのある${n(sec.n)}自治体)` : ""}です。${chgClause(x)}。産業の盛衰が人口の動きに直結しやすい構造で、${socialClause(x)}という人の動きも、その表れと読めます。`;
     const p2 =
       v === 0
-        ? `完全失業率は${x.ind.unemp ? `${f1(x.ind.unemp.v)}%(全国の中央値${f1(x.ind.unemp.median)}%)` : ""}です。年齢構成は、${ageClause(x)}。産業の集積は財政面の数字の支えにもなっていると読めます。${finClause(x) ? `${finClause(x)}で、` : ""}${sent(incomeClause(x))}ただし、特定の産業の動向に左右されやすい面は、押さえておきたい点です。`
+        ? `完全失業率は${x.ind.unemp ? `${f1(x.ind.unemp.v)}%(全国の中央値${f1(x.ind.unemp.median)}%、データのある${n(x.ind.unemp.n)}自治体)` : ""}です。年齢構成は、${ageClause(x)}。産業の集積は財政面の数字の支えにもなっていると読めます。${finClause(x) ? `${finClause(x)}で、` : ""}${sent(incomeClause(x))}ただし、特定の産業の動向に左右されやすい面は、押さえておきたい点です。`
         : `20代の純移動は${x.young != null ? `${sgnN(x.young)}人` : ""}でした。若い働き手を引きつけ続けられるかが、人口の安定の鍵になります。年齢構成は、${ageClause(x)}。雇用の受け皿の明確さが、このタイプの強みです。`;
     return [p1, p2];
   },
@@ -480,12 +488,12 @@ const PARA: Record<TypeKey, ParaBuilder> = {
     const vac = x.ind.vacant;
     const byVacant = vac != null && vac.pct >= 90 && (acc == null || vac.pct - 90 >= acc.pct - 75);
     const p1 = byVacant
-      ? `${s}の空き家率は${vac ? `${f1(vac.v)}%` : ""}と、全国の中央値(${vac ? `${f1(vac.median)}%` : ""})を大きく上回ります。住宅の総数に対して空き家の割合が高い数字で、別荘やセカンドハウスを含む住宅ストックの厚さがうかがえます。定住人口の統計だけでは、この街の実際の使われ方はつかみきれません。`
+      ? `${s}の空き家率は${vac ? `${f1(vac.v)}%` : ""}と、全国の中央値(${vac ? `${f1(vac.median)}%` : ""}、住宅データのある${vac ? n(vac.n) : ""}自治体)を大きく上回ります。住宅の総数に対して空き家の割合が高い数字で、別荘やセカンドハウスを含む住宅ストックの厚さがうかがえます。定住人口の統計だけでは、この街の実際の使われ方はつかみきれません。`
       : `${s}は、観光や交流の受け皿が厚い自治体です。宿泊・飲食サービス業の事業所は人口1万人あたり${acc ? `${f1(acc.v)}か所` : ""}で、全国の上位${acc ? topPct(acc.pct) : ""}%に入ります。定住人口${n(x.pop)}人に対して飲食店も${x.ind.restaurant ? `${f1(x.ind.restaurant.v)}店(人口1万人あたり)` : ""}あり、訪れる人向けの機能が集積しています。`;
     const p2 =
       v === 0
         ? `交流で訪れる人の多さは、定住人口の統計には表れにくい強みです。一方で、住む人の姿は別にあり、${ageClause(x)}です。訪れる人の動きと定住者の暮らしの両方を見ることが、このタイプの読み解きでは大切です。`
-        : `${finClause(x) ? `${finClause(x)}で、` : ""}昼間人口比率は${x.dayNight != null ? `${f1(x.dayNight)}%` : ""}でした。訪問者の消費のような「外から入るお金」は住民の所得統計とは別の動きをするため、にぎわいと住民サービスの水準は、別の物差しで見る必要があります。`;
+        : `${finClause(x) ? `${finClause(x)}で、` : ""}昼間人口比率（2020年国勢調査）は${x.dayNight != null ? `${f1(x.dayNight)}%` : ""}でした。訪問者の消費のような「外から入るお金」は住民の所得統計とは別の動きをするため、にぎわいと住民サービスの水準は、別の物差しで見る必要があります。`;
     return [p1, p2];
   },
 
@@ -508,7 +516,7 @@ const PARA: Record<TypeKey, ParaBuilder> = {
     const p1 =
       v === 0
         ? `${s}は、タイプ判定で1つの型に強く寄らなかった自治体です。人口は${n(x.pop)}人(全国${x.popRank}位)で、${x.use2025 ? `増減率は${sgn(x.chg)}%、` : ""}高齢化率は${f1(x.elderlyRate)}%(全国平均${f1(x.elderlyNat)}%)です。指標ごとの全国での位置は一様ではなく、際立つ指標と中位前後の指標が混在しているため、全体像は個別の指標ごとに確認する必要があります。`
-        : `${s}は、タイプ判定で1つの型に強く寄らなかった自治体です。昼間人口比率は${x.dayNight != null ? `${f1(x.dayNight)}%` : ""}、${finClause(x) ? `${finClause(x)}、` : ""}医師数は10万人あたり${x.ind.doctors ? `${n(x.ind.doctors.v)}人` : ""}と、働く場・財政・医療の顔をそれぞれ持ちながら、1つの性格に寄り切らない構成です。`;
+        : `${s}は、タイプ判定で1つの型に強く寄らなかった自治体です。昼間人口比率（2020年国勢調査）は${x.dayNight != null ? `${f1(x.dayNight)}%` : ""}、${finClause(x) ? `${finClause(x)}、` : ""}医師数は10万人あたり${x.ind.doctors ? `${n(x.ind.doctors.v)}人` : ""}と、働く場・財政・医療の顔をそれぞれ持ちながら、1つの性格に寄り切らない構成です。`;
     const p2 =
       v === 0
         ? `変化の方向は指標ごとに異なります。${socialClause(x)}で、20代の純移動は${x.young != null ? `${sgnN(x.young)}人` : ""}でした。${incomeFactClause(x) ? `${incomeFactClause(x)}。` : ""}全体のバランスは、将来推計の読み解きとあわせて確認できます。`
@@ -618,14 +626,14 @@ function noteFor(key: IndKey | "finance", x: Ctx): { label: string; text: string
       if (!g) return null;
       const text =
         g.pct >= 90
-          ? `${n(g.v)}人で全国${g.rank}位(中央値${n(g.median)}人)。周辺自治体からも受診が集まる拠点性がうかがえます。施設の数だけでなく、診療科の構成とあわせて見たい指標です。`
-          : `${n(g.v)}人で全国${g.rank}位(中央値${n(g.median)}人)。実際の受診は市町村の境界を越えて行われるため、近隣の医療拠点との関係で読む指標です。`;
+          ? `${n(g.v)}人で全国${n(g.n)}自治体中${g.rank}位(中央値${n(g.median)}人)。周辺自治体からも受診が集まる拠点性がうかがえます。施設の数だけでなく、診療科の構成とあわせて見たい指標です。`
+          : `${n(g.v)}人で全国${n(g.n)}自治体中${g.rank}位(中央値${n(g.median)}人)。実際の受診は市町村の境界を越えて行われるため、近隣の医療拠点との関係で読む指標です。`;
       return { label: "医師数(人口10万人あたり)", text, dist: Math.abs(g.pct - 50), group: "life" };
     }
     case "daycare": {
       if (!g) return null;
       const cmp = g.v > g.median * 1.1 ? "高い" : g.v < g.median * 0.9 ? "低い" : "同程度の";
-      const text = `子ども(15歳未満)1,000人あたり${f1(g.v)}か所で、全国の中央値(${f1(g.median)}か所)と比べて${cmp}水準です。保育の受け皿の量の目安ですが、待機児童の有無や年齢別の定員までは、この数字からは分かりません。`;
+      const text = `子ども(15歳未満)1,000人あたり${f1(g.v)}か所で、全国の中央値(${f1(g.median)}か所、データのある${n(g.n)}自治体)と比べて${cmp}水準です。保育の受け皿の量の目安ですが、待機児童の有無や年齢別の定員までは、この数字からは分かりません。`;
       return { label: "保育所(子ども1,000人あたり)", text, dist: Math.abs(g.pct - 50), group: "life" };
     }
     case "dayNight": {
@@ -638,41 +646,41 @@ function noteFor(key: IndKey | "finance", x: Ctx): { label: string; text: string
             : g.v >= 90
               ? `${f1(g.v)}%と、昼と夜の人口がほぼ釣り合っています。住む場と働く場のバランスを見る指標です。`
               : `${f1(g.v)}%と、夜間人口を下回ります。通勤・通学で${x.areaOut}に出る住民が多い、住宅地としての性格が強い自治体の姿を示し、${x.areaIn}の昼間の消費やサービス需要を読む際の目安になります。`;
-      return { label: "昼間人口比率", text, dist: Math.abs(g.pct - 50), group: "structure" };
+      return { label: "昼間人口比率（2020年国勢調査）", text, dist: Math.abs(g.pct - 50), group: "structure" };
     }
     case "income": {
       if (!g || x.income == null) return null;
-      const text = `納税者1人あたり約${n(g.v)}万円で、全国${g.rank}位(平均は約${n(x.incomeNat)}万円)。住民の所得水準の目安ですが、株式の売却益なども含むため年によってぶれることがあり、給与所得だけを見る「平均年収」とは数字が異なります。`;
+      const text = `納税者1人あたり約${n(g.v)}万円で、全国${n(g.n)}団体中${g.rank}位(平均は約${n(x.incomeNat)}万円)。住民の所得水準の目安ですが、株式の売却益なども含むため年によってぶれることがあり、給与所得だけを見る「平均年収」とは数字が異なります。`;
       return { label: "課税所得(納税者1人あたり)", text, dist: Math.abs(g.pct - 50), group: "fiscal" };
     }
     case "vacant": {
       if (!g) return null;
       const text =
         g.pct >= 75
-          ? `${f1(g.v)}%で、全国の中央値(${f1(g.median)}%)を上回ります。別荘やセカンドハウスが多い地域では高くなりやすく、数字だけで住宅事情は判断できません。活用と管理の両面が焦点になる指標です。`
-          : `${f1(g.v)}%で、全国の中央値(${f1(g.median)}%)と比べて低い側です。住宅の需要と供給のバランスを見る指標で、空き家の心配が小さい状態を示します。`;
+          ? `${f1(g.v)}%で、全国の中央値(${f1(g.median)}%、住宅データのある${n(g.n)}自治体)を上回ります。別荘やセカンドハウスが多い地域では高くなりやすく、数字だけで住宅事情は判断できません。活用と管理の両面が焦点になる指標です。`
+          : `${f1(g.v)}%で、全国の中央値(${f1(g.median)}%、住宅データのある${n(g.n)}自治体)と比べて低い側です。住宅の需要と供給のバランスを見る指標で、空き家の心配が小さい状態を示します。`;
       return { label: "空き家率", text, dist: Math.abs(g.pct - 50), group: "structure" };
     }
     case "unemp": {
       if (!g) return null;
       const cmp = g.v > g.median ? "高い" : g.v < g.median ? "低い" : "同程度の";
-      const text = `${f1(g.v)}%で、全国の中央値(${f1(g.median)}%)と比べて${cmp}水準です。雇用の受け皿の厚さを見る目安で、産業構成(第2次産業の比率など)とあわせて読むと、地域の仕事の姿が見えてきます。`;
+      const text = `${f1(g.v)}%で、全国の中央値(${f1(g.median)}%、データのある${n(g.n)}自治体)と比べて${cmp}水準です。雇用の受け皿の厚さを見る目安で、産業構成(第2次産業の比率など)とあわせて読むと、地域の仕事の姿が見えてきます。`;
       return { label: "完全失業率", text, dist: Math.abs(g.pct - 50), group: "structure" };
     }
     case "foreign": {
       if (!g) return null;
       const text =
         g.pct >= 75
-          ? `${f1(g.v)}%で全国${g.rank}位と、外国人住民の割合が高い自治体です。行政サービスの多言語対応や、多文化共生の取り組みが具体的な論点になる水準です。`
-          : `${f1(g.v)}%で全国${g.rank}位です。工場や学校などの立地と連動して変わりやすい指標で、住民の構成の多様さを見る目安になります。`;
+          ? `${f1(g.v)}%で全国${n(g.n)}自治体中${g.rank}位と、外国人住民の割合が高い自治体です。行政サービスの多言語対応や、多文化共生の取り組みが具体的な論点になる水準です。`
+          : `${f1(g.v)}%で全国${n(g.n)}自治体中${g.rank}位です。工場や学校などの立地と連動して変わりやすい指標で、住民の構成の多様さを見る目安になります。`;
       return { label: "外国人比率", text, dist: Math.abs(g.pct - 50), group: "structure" };
     }
     case "single": {
       if (!g) return null;
       const text =
         g.pct >= 75
-          ? `${f1(g.v)}%で全国${g.rank}位と、単身世帯の割合が高い自治体です。単身向けの住宅需要や、見守り・孤立防止の仕組みが大切になる構成を示します。`
-          : `${f1(g.v)}%で全国${g.rank}位です。世帯の規模は、住宅の広さや買い物の単位にも影響する、暮らしの基本的な構成を示す指標です。`;
+          ? `${f1(g.v)}%で全国${n(g.n)}自治体中${g.rank}位と、単身世帯の割合が高い自治体です。単身向けの住宅需要や、見守り・孤立防止の仕組みが大切になる構成を示します。`
+          : `${f1(g.v)}%で全国${n(g.n)}自治体中${g.rank}位です。世帯の規模は、住宅の広さや買い物の単位にも影響する、暮らしの基本的な構成を示す指標です。`;
       return { label: "単身世帯率", text, dist: Math.abs(g.pct - 50), group: "structure" };
     }
     default:

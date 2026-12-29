@@ -89,12 +89,20 @@ export function futureRank(code: string): { rank: number; total: number; median:
       rows.push({ code: c, v: (r.p[6] / r.p[0]) * 100 });
     }
     rows.sort((a, b) => b.v - a.v);
+    // 中央値は通常の定義(偶数件では中央2値の平均)。上側中央値にしない
     const mid = Math.floor(rows.length / 2);
-    rankCache = { sorted: rows, median: rows.length ? rows[mid].v : 0 };
+    const median = rows.length
+      ? rows.length % 2
+        ? rows[mid].v
+        : (rows[mid - 1].v + rows[mid].v) / 2
+      : 0;
+    rankCache = { sorted: rows, median };
   }
-  const i = rankCache.sorted.findIndex((r) => r.code === code);
-  if (i < 0) return null;
-  return { rank: i + 1, total: rankCache.sorted.length, median: rankCache.median };
+  const mine = rankCache.sorted.find((r) => r.code === code);
+  if (!mine) return null;
+  // 同点は同順位(週次ファクトチェック第6週#22)
+  const rank = rankCache.sorted.filter((r) => r.v > mine.v).length + 1;
+  return { rank, total: rankCache.sorted.length, median: rankCache.median };
 }
 
 export type FutureRow = FutureSeries & {

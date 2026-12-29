@@ -45,21 +45,25 @@ export type Insight = {
 
 let cache: Map<string, Insight> | null = null;
 
+/**
+ * 順位付けは未丸め値で行い、同点は同順位にする(週次ファクトチェック第6週#22・#23)。
+ * 子ども割合・増減率を0.1単位、密度を整数に丸めてから順位付けすると、
+ * 表示値とは整合しても未丸め値の順位と最大で数位ずれるため、丸めは表示だけに使う。
+ */
 function rankMap(
   rows: AgeRow[],
   value: (r: AgeRow) => number | null,
-  desc = true,
-  round?: (v: number) => number
+  desc = true
 ) {
   const list = rows
-    .map((r) => {
-      const raw = value(r);
-      return { code: r.code, v: raw == null ? null : round ? round(raw) : raw };
-    })
+    .map((r) => ({ code: r.code, v: value(r) }))
     .filter((x): x is { code: string; v: number } => x.v != null && Number.isFinite(x.v))
     .sort((a, b) => (desc ? b.v - a.v : a.v - b.v));
   const m = new Map<string, number>();
-  list.forEach((x, i) => m.set(x.code, i + 1));
+  list.forEach((x, i) => {
+    // 同点は同順位(直前と同じ値なら直前の順位を引き継ぐ)
+    m.set(x.code, i > 0 && x.v === list[i - 1].v ? m.get(list[i - 1].code)! : i + 1);
+  });
   return { rank: m, n: list.length };
 }
 
@@ -71,16 +75,12 @@ function build(): Map<string, Insight> {
   const change = (r: AgeRow) => (r.population > 0 ? ((r.pop - r.population) / r.population) * 100 : null);
   const density = (r: AgeRow) => (r.area && r.area > 0 ? r.pop / r.area : null);
 
-  // 順位付けの丸めは順位表(lib/getCityRanking.ts)とそろえる:
-  // 高齢化率は未丸めの実数(65歳以上人口÷人口)で順位付けする。
-  // 子ども割合・増減率は0.1単位、人口密度は整数に丸めてから順位付けする。
-  // (高齢化率を0.1単位で丸めると、同点の並び順で順位表と1〜7位ずれる自治体があった)
-  const round01 = (v: number) => Math.round(v * 10) / 10;
+  // 順位表(lib/getCityRanking.ts)と同じく、すべて未丸め値・同点同順位で順位付けする。
   const pop = rankMap(rows, (r) => r.pop);
-  const chg = rankMap(rows, change, true, round01);
+  const chg = rankMap(rows, change, true);
   const eld = rankMap(rows, (r) => r.elderlyRate, true);
-  const chd = rankMap(rows, (r) => r.childRate, true, round01);
-  const den = rankMap(rows, density, true, (v) => Math.round(v));
+  const chd = rankMap(rows, (r) => r.childRate, true);
+  const den = rankMap(rows, density, true);
   const fin = rankMap(rows, (r) => r.financeIndex);
 
   // 都道府県ごとの合算
@@ -97,7 +97,9 @@ function build(): Map<string, Insight> {
   const prefPopRank = new Map<string, number>();
   for (const [, a] of prefAgg) {
     const sorted = a.codes.map((c) => rows.find((r) => r.code === c)!).sort((x, y) => y.pop - x.pop);
-    sorted.forEach((r, i) => prefPopRank.set(r.code, i + 1));
+    sorted.forEach((r, i) =>
+      prefPopRank.set(r.code, i > 0 && r.pop === sorted[i - 1].pop ? prefPopRank.get(sorted[i - 1].code)! : i + 1)
+    );
   }
 
   const out = new Map<string, Insight>();

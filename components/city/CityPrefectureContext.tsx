@@ -101,7 +101,7 @@ export default function CityPrefectureContext({ code }: { code: string }) {
         {ctx.futureIndex && (
           <>
             将来推計では、2050年の人口は2020年の{ctx.futureIndex.value.toFixed(1)}%となる見通しで、
-            {ctx.pref}内{n(ctx.futureIndex.rank)}位です。{within}中央値({ctx.futureIndex.median.toFixed(1)}%)
+            {ctx.pref}内{n(ctx.futureIndex.total)}自治体のうち{n(ctx.futureIndex.rank)}位です。{within}中央値({ctx.futureIndex.median.toFixed(1)}%)
             と比べると、
             {ctx.futureIndex.value >= ctx.futureIndex.median + 2
               ? "人口が保たれる側にあります"
@@ -115,25 +115,32 @@ export default function CityPrefectureContext({ code }: { code: string }) {
       <p style={p}>
         {ctx.furusatoPerCapita && ctx.furusatoPerCapita.median > 0 && (
           <>
-            ふるさと納税の受入額は住民1人あたり約{n(Math.round(ctx.furusatoPerCapita.value))}円（令和7年度の受入額を2020年国勢調査人口で割った値）で、
-            {ctx.pref}内{n(ctx.furusatoPerCapita.rank)}位、{within}中央値の約
+            ふるさと納税の受入額は住民1人あたり約{n(Math.round(ctx.furusatoPerCapita.value))}円（令和7年度の受入額を2025年国勢調査人口で割った値）で、
+            {ctx.pref}内{n(ctx.furusatoPerCapita.total)}自治体のうち{n(ctx.furusatoPerCapita.rank)}位、{within}中央値の約
             {(ctx.furusatoPerCapita.value / ctx.furusatoPerCapita.median).toFixed(1)}倍にあたります。
           </>
         )}
         {ctx.daytimeRatio && (
           <>
-            昼夜間人口比率は{ctx.daytimeRatio.value.toFixed(1)}%で{ctx.pref}内
-            {n(ctx.daytimeRatio.rank)}位。
+            昼夜間人口比率は{ctx.daytimeRatio.value.toFixed(1)}%（2020年国勢調査）で{ctx.pref}内
+            {n(ctx.daytimeRatio.total)}自治体のうち{n(ctx.daytimeRatio.rank)}位。
             {ctx.daytimeRatio.value >= 100
               ? "昼間の人口が夜間を上回っています(通勤・通学や仕事で流入する人が多い地域に出やすい数値です)。"
               : "夜間の人口が昼間を上回っています(住宅地としての性格が強い地域に出やすい数値です)。"}
           </>
         )}
       </p>
+      {insight.pop < 5000 && (
+        <p style={note}>
+          ※人口が少ない自治体では、ふるさと納税の受入額や課税所得などの1人あたりの値は、
+          少数の寄付・納税者の増減で大きく振れやすく、順位も年ごとに動きやすい点にご注意ください。
+          順位は立ち位置を示す物差しとして読んでください。
+        </p>
+      )}
       <p style={note}>
         {within}の順位と中央値は当サイトの収録データから算出しています(課税所得は総務省「市町村税課税状況等の調」
-        令和7年度、将来人口は国立社会保障・人口問題研究所の令和5年推計、ふるさと納税は総務省の現況調査（1人あたり額の分母は2020年国勢調査人口）、
-        昼夜間人口は国勢調査)。
+        令和7年度、将来人口は国立社会保障・人口問題研究所の令和5年推計、ふるさと納税は総務省の現況調査・令和7年度受入額（1人あたり額の分母は2025年国勢調査人口）、
+        昼夜間人口比率は2020年国勢調査・従業地・通学地集計の値で、新しい調査結果がないため2020年基準のままです)。
       </p>
     </section>
   );

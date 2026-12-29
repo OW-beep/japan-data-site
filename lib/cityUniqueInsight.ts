@@ -22,6 +22,7 @@
  * ページごとの計算は二分探索と県内リストの参照だけに抑える(ビルド時間を増やさない)。
  */
 import { getAgeRows, type AgeRow } from "./ageRates";
+import { applyEstatLatest, estatLatestYear } from "./estatLatest";
 import { getCityInsight } from "./cityInsight";
 import { prefWithin } from "./municipalities";
 
@@ -52,6 +53,10 @@ type Spec = {
   group: string;
   value: (r: AgeRow) => number | null;
   format: (v: number) => string;
+  /** 分子の統計年次と分母の基準年の注記(指標ごとに個別表示する。第6週#12) */
+  yearNote: (use2025: boolean) => string;
+  /** 自分が0のときは材料に選ばない(分布・中央値の母数には0を含める) */
+  skipSelfZero?: boolean;
   /** 人口あたり施設数のように、規模の小さい自治体ほど高くなりやすい指標か */
   scaleSensitive?: boolean;
   /** 数値が高い側に外れているときの推察(推察と分かる表現で書く) */
@@ -72,8 +77,9 @@ const SPECS: Spec[] = [
     key: "birthRate",
     label: "合計特殊出生率",
     group: "family",
-    value: (r) => (r.birthRate != null && r.birthRate > 0 ? r.birthRate : null),
+    value: (r) => r.birthRate ?? null,
     format: (v) => f2(v),
+    yearNote: () => "2018〜2022年の5年計（厚生労働省「人口動態保健所・市区町村別統計」）",
     guessHigh:
       "子育て世代が住み続けやすい住環境や、子どもを持つ世帯の転入が背景にある可能性があります",
     guessLow:
@@ -84,8 +90,17 @@ const SPECS: Spec[] = [
     key: "marriageRate",
     label: "人口1,000人あたり婚姻件数",
     group: "family",
-    value: (r) => ratio(r.marriages, r.population, 1000),
+    // 婚姻件数は人口動態調査の新しい年(2024年)があればそちらを使い、
+    // 分母も2025年国勢調査人口にそろえる(旧値2023年件数÷2020年人口のままにしない)
+    value: (r) =>
+      ratio(r.marriages, estatLatestYear("vital") != null ? r.pop : r.population, 1000),
     format: (v) => `${f1(v)}件`,
+    yearNote: (use2025) => {
+      const y = estatLatestYear("vital");
+      return y != null
+        ? `${y}年の婚姻件数（人口動態調査）を${use2025 ? 2025 : 2020}年国勢調査人口で割った値`
+        : "2023年の婚姻件数を2020年国勢調査人口で割った値";
+    },
     guessHigh:
       "結婚を機に住む場所として選ばれているか、婚姻届の提出先になりやすい立地である可能性があります",
     guessLow:
@@ -100,6 +115,7 @@ const SPECS: Spec[] = [
         ? (r.habitableArea / (r.area * 100)) * 100
         : null,
     format: (v) => `${f1(v)}%`,
+    yearNote: () => "2024年の可住地面積（SSDSE-A-2026年版）と総面積から算出",
     guessHigh:
       "山林や湖沼が少なく、区域の大部分を宅地・農地・市街地として使える地形であると考えられます",
     guessLow:
@@ -119,6 +135,7 @@ const SPECS: Spec[] = [
         : null;
     },
     format: (v) => `${f1(v)}%`,
+    yearNote: () => "2020年国勢調査の産業別就業者数から算出",
     guessHigh:
       "人口規模の割に農業・漁業などの基盤が残っており、食料生産の担い手としての性格が強いと推察されます",
     guessLow:
@@ -138,6 +155,7 @@ const SPECS: Spec[] = [
         : null;
     },
     format: (v) => `${f1(v)}%`,
+    yearNote: () => "2020年国勢調査の産業別就業者数から算出",
     guessHigh:
       "商業・医療・教育などのサービス機能が集積し、区域外からも利用者が集まる拠点性があると推察されます",
     guessLow:
@@ -149,6 +167,7 @@ const SPECS: Spec[] = [
     group: "culture",
     value: (r) => ratio(r.libraryCount, r.population, 100_000),
     format: (v) => `${f1(v)}館`,
+    yearNote: () => "2021年度の図書館数（社会教育調査）を2020年国勢調査人口で割った値",
     scaleSensitive: true,
     guessHigh:
       "分館を地区ごとに置くなど、身近な場所で本に触れられる配置を重視してきた可能性があります",
@@ -160,13 +179,15 @@ const SPECS: Spec[] = [
     key: "communityPer100k",
     label: "人口10万人あたり公民館数",
     group: "culture",
-    // 公民館が0館の自治体は同規模の約3割あり、地区センター等の別名称の施設で
-    // 代替している場合が多いため、0館を「伸びしろ」とは読まず材料から外す
-    value: (r) =>
-      r.communityCenterCount != null && r.communityCenterCount > 0
-        ? ratio(r.communityCenterCount, r.population, 100_000)
-        : null,
+    // 公民館0館の自治体も分布・中央値の母数に含める(0館を除外すると
+    // 「同規模の約96%が上回る」「全国中央値18.8館」と実態より大きく出る。第6週#5)。
+    // ただし0館の自治体自身については、地区センター等の別名称の施設で
+    // 代替している場合が多いため「伸びしろ」の材料には選ばない(skipSelfZero)。
+    value: (r) => ratio(r.communityCenterCount, r.population, 100_000),
     format: (v) => `${f1(v)}館`,
+    yearNote: () =>
+      "2021年度の公民館数（社会教育調査、0館の自治体を含む）を2020年国勢調査人口で割った値",
+    skipSelfZero: true,
     scaleSensitive: true,
     guessHigh:
       "地区ごとの集会・生涯学習の場が細かく配置され、地域活動の受け皿が厚い可能性があります",
@@ -178,8 +199,17 @@ const SPECS: Spec[] = [
     key: "clinicPer100k",
     label: "人口10万人あたり診療所数",
     group: "medicalAccess",
-    value: (r) => ratio(r.clinicCount, r.population, 100_000),
+    // 診療所数は医療施設調査の新しい年(2024年)があればそちらを使い、
+    // 分母も2025年国勢調査人口にそろえる(旧値÷2020年人口のままにしない)
+    value: (r) =>
+      ratio(r.clinicCount, estatLatestYear("medical") != null ? r.pop : r.population, 100_000),
     format: (v) => `${n(v)}か所`,
+    yearNote: (use2025) => {
+      const y = estatLatestYear("medical");
+      return y != null
+        ? `${y}年の診療所数（医療施設調査）を${use2025 ? 2025 : 2020}年国勢調査人口で割った値`
+        : "2023年の診療所数を2020年国勢調査人口で割った値";
+    },
     scaleSensitive: true,
     guessHigh:
       "かかりつけ医の受け皿が厚く、周辺自治体からの受診も集めている可能性があります",
@@ -193,6 +223,8 @@ const SPECS: Spec[] = [
     group: "medicalAccess",
     value: (r) => ratio(r.dentistsCount, r.population, 100_000),
     format: (v) => `${n(v)}人`,
+    yearNote: () =>
+      "2022年の歯科医師数（医師・歯科医師・薬剤師統計）を2020年国勢調査人口で割った値",
     scaleSensitive: true,
     guessHigh:
       "歯科診療所の集積があり、通院圏が区域を越えて広がっている可能性があります",
@@ -203,8 +235,10 @@ const SPECS: Spec[] = [
     key: "elderlyHomePer1000",
     label: "高齢者1,000人あたり老人ホーム数",
     group: "welfare",
-    value: (r) => ratio(r.elderlyHomeCount, r.elderlyPopulation, 1000),
+    value: (r) => ratio(r.elderlyHomeCount, r.elderly, 1000),
     format: (v) => `${f1(v)}か所`,
+    yearNote: (use2025) =>
+      `2023年度の老人ホーム数を${use2025 ? 2025 : 2020}年国勢調査の高齢者人口で割った値`,
     guessHigh:
       "介護施設の受け皿が厚く、周辺地域の高齢者の入居先にもなっている可能性があります",
     guessLow:
@@ -215,8 +249,10 @@ const SPECS: Spec[] = [
     key: "recyclingRate",
     label: "ごみのリサイクル率",
     group: "environment",
-    value: (r) => (r.recyclingRate != null && r.recyclingRate > 0 ? r.recyclingRate : null),
+    // 0.0%の自治体も母数に含める(東京23区は個別値なしで母数から外れる)
+    value: (r) => r.recyclingRate ?? null,
     format: (v) => `${f1(v)}%`,
+    yearNote: () => "2024年度（一般廃棄物処理事業実態調査）",
     guessHigh:
       "分別収集の品目が細かい、資源化施設の処理能力が高いなど、自治体の仕組みの違いが表れている可能性があります",
     guessLow:
@@ -227,8 +263,10 @@ const SPECS: Spec[] = [
     key: "elementaryPerChild",
     label: "子ども1万人あたり小学校数",
     group: "education",
-    value: (r) => ratio(r.elementarySchoolCount, r.childPopulation, 10_000),
+    value: (r) => ratio(r.elementarySchoolCount, r.child, 10_000),
     format: (v) => `${f1(v)}校`,
+    yearNote: (use2025) =>
+      `2024年の小学校数を${use2025 ? 2025 : 2020}年国勢調査の子ども人口で割った値`,
     scaleSensitive: true,
     guessHigh:
       "小規模校が地区ごとに残っており、通学距離の短さが保たれている可能性があります",
@@ -245,6 +283,7 @@ const SPECS: Spec[] = [
         ? (r.educationExpense * 1000) / r.population / 10_000
         : null,
     format: (v) => `約${f1(v)}万円`,
+    yearNote: () => "2022年度決算の教育費を2020年国勢調査人口で割った値",
     guessHigh:
       "学校施設の整備・改修の時期が重なったか、教育分野への配分を厚くしている可能性があります",
     guessLow:
@@ -259,6 +298,7 @@ const SPECS: Spec[] = [
         ? (r.welfareExpense / r.totalRevenue) * 100
         : null,
     format: (v) => `${f1(v)}%`,
+    yearNote: () => "2022年度決算（地方財政状況調査）",
     guessHigh:
       "高齢者・子育て・生活支援など福祉分野の支出比重が高く、年齢構成や支援需要の大きさが表れている可能性があります",
     guessLow:
@@ -270,6 +310,8 @@ const SPECS: Spec[] = [
     group: "commerce",
     value: (r) => ratio(r.largeRetailStoreCount, r.population, 100_000),
     format: (v) => `${f1(v)}店`,
+    yearNote: () =>
+      "2021年の大規模小売店舗数（経済センサス）を2020年国勢調査人口で割った値",
     scaleSensitive: true,
     guessHigh:
       "大型店が集まり、周辺自治体からも買い物客を集める商業の受け皿になっている可能性があります",
@@ -293,7 +335,15 @@ type Dist = { sorted: number[]; median: number };
 
 function makeDist(values: number[]): Dist {
   const sorted = [...values].sort((a, b) => a - b);
-  return { sorted, median: sorted.length ? sorted[Math.floor(sorted.length / 2)] : 0 };
+  // 中央値は通常の定義(偶数件では中央2値の平均)。上側中央値だと
+  // 公民館数の全国中央値が12.3館ではなく12.4館などとずれる
+  const mid = Math.floor(sorted.length / 2);
+  const median = sorted.length
+    ? sorted.length % 2
+      ? sorted[mid]
+      : (sorted[mid - 1] + sorted[mid]) / 2
+    : 0;
+  return { sorted, median };
 }
 
 /** v より大きい値の割合(%)。同値が多い指標でも「上回る割合」を正確に出すため */
@@ -322,6 +372,7 @@ function pctBelow(d: Dist, v: number): number {
 
 type Cache = {
   rows: Map<string, AgeRow>;
+  use2025: boolean;
   peerCount: number;
   national: Map<string, Dist>;
   peers: Map<string, Dist>;
@@ -332,7 +383,11 @@ type Cache = {
 let cache: Cache | null = null;
 
 function buildCache(): Cache {
-  const { rows } = getAgeRows();
+  const { rows: baseRows, use2025 } = getAgeRows();
+  // 診療所数・婚姻件数は新しい年の統計(医療施設調査2024・人口動態調査2024)に
+  // 差し替える。cities.json の旧値のまま2020年人口で割ると、同じページの
+  // 他ブロック(2025年基準)と値が食い違うため
+  const rows = baseRows.map((r) => ({ ...r, ...applyEstatLatest(r) }));
   const peerRows = rows.filter((r) => r.pop >= PEER_MIN_POP);
   const national = new Map<string, Dist>();
   const peers = new Map<string, Dist>();
@@ -355,6 +410,7 @@ function buildCache(): Cache {
   for (const entry of byPref.values()) entry.list.sort((a, b) => b.pop - a.pop);
   cache = {
     rows: new Map(rows.map((r) => [r.code, r])),
+    use2025,
     peerCount: peerRows.length,
     national,
     peers,
@@ -375,6 +431,9 @@ type Material = {
   /** 同規模自治体の中で v より大きい値の割合(%) */
   peerAbovePct: number;
   nationalMedian: number;
+  /** 全国中央値の母数(この指標のデータがある自治体数) */
+  nationalN: number;
+  yearNote: string;
   /** 中央からの外れ具合 */
   score: number;
   high: boolean;
@@ -385,6 +444,7 @@ function pickMaterials(c: Cache, row: AgeRow): Material[] {
   for (const spec of SPECS) {
     const value = spec.value(row);
     if (value == null || !Number.isFinite(value)) continue;
+    if (spec.skipSelfZero && value === 0) continue;
     const peerPct = pctBelow(c.peers.get(spec.key)!, value);
     all.push({
       spec,
@@ -393,6 +453,8 @@ function pickMaterials(c: Cache, row: AgeRow): Material[] {
       peerPct,
       peerAbovePct: pctAbove(c.peers.get(spec.key)!, value),
       nationalMedian: c.national.get(spec.key)!.median,
+      nationalN: c.national.get(spec.key)!.sorted.length,
+      yearNote: spec.yearNote(c.use2025),
       score: Math.abs(peerPct - 50),
       high: peerPct >= 50,
     });
@@ -426,7 +488,7 @@ function positionPhrase(m: Material): string {
     return `人口10万人以上でこの指標のデータがある${n(m.peerN)}自治体の中で上位約${top}%に入ります`;
   }
   const above = Math.max(1, Math.round(m.peerAbovePct));
-  return `人口10万人以上の自治体の中では控えめな水準で、同規模自治体の約${above}%がこれを上回ります`;
+  return `人口10万人以上の自治体の中では控えめな水準で、この指標のデータがある同規模${n(m.peerN)}自治体の約${above}%がこれを上回ります`;
 }
 
 function materialText(m: Material, variant: number, row: AgeRow): string {
@@ -442,18 +504,18 @@ function materialText(m: Material, variant: number, row: AgeRow): string {
   if (variant === 0) {
     return (
       `${spec.label}は${valueTxt}で、${positionPhrase(m)}` +
-      `(全国の市区町村の中央値は${medianTxt})。${guess}。${scaleNote}${room}`
+      `(全国の市区町村の中央値は${medianTxt}、データのある${n(m.nationalN)}自治体。${m.yearNote})。${guess}。${scaleNote}${room}`
     );
   }
   if (variant === 1) {
     return (
       `${spec.label}が${valueTxt}と、${positionPhrase(m)}` +
-      `点が目を引きます(全国の市区町村の中央値は${medianTxt})。理由は統計だけでは確定できませんが、${guess}。${scaleNote}${room}`
+      `点が目を引きます(全国の市区町村の中央値は${medianTxt}、データのある${n(m.nationalN)}自治体。${m.yearNote})。理由は統計だけでは確定できませんが、${guess}。${scaleNote}${room}`
     );
   }
   return (
     `${spec.label}(${valueTxt})は、${positionPhrase(m)}` +
-    `。全国の市区町村の中央値${medianTxt}と比べても${m.value >= m.nationalMedian ? "高い" : "控えめな"}側にあり、` +
+    `。全国の市区町村の中央値${medianTxt}(データのある${n(m.nationalN)}自治体。${m.yearNote})と比べても${m.value >= m.nationalMedian ? "高い" : "控えめな"}側にあり、` +
     `${guess}。${scaleNote}${room}` +
     ((m.value >= m.nationalMedian) !== m.high
       ? "全国の市区町村全体には高齢化の進んだ小規模自治体も含まれるため、同規模同士の比較とは見え方が異なります。"
@@ -556,7 +618,7 @@ function peerDiffSection(
   const higher = mine > theirs;
   const ratioTxt = higher ? `約${f1(mine / theirs)}倍` : `約${f1(theirs / mine)}倍の開き`;
   const text =
-    `人口規模が近い自治体と比べると、違いがはっきりするのが${spec.label}です。` +
+    `人口規模が近い自治体と比べると、違いがはっきりするのが${spec.label}です(${spec.yearNote(c.use2025)})。` +
     `${scope}人口が最も近い${otherName}(人口${n(other.pop)}人)では${spec.format(theirs)}なのに対し、` +
     `${short}は${spec.format(mine)}で、${higher ? `${otherName}の${ratioTxt}` : ratioTxt}があります。` +
     (scope.includes("県") || scope.includes("都") || scope.includes("府") || scope.includes("道")
@@ -610,11 +672,11 @@ export function getCityUniqueInsight(code: string): CityUniqueInsight | null {
 
   const top = materials[0];
   const leadVariants = [
-    `${ins.short}を人口10万人以上の同規模自治体と比べると、まず目を引くのは${top.spec.label}(${top.spec.format(top.value)})です。` +
+    `${ins.short}を人口10万人以上の同規模自治体と比べると、まず目を引くのは${top.spec.label}(${top.spec.format(top.value)}、${top.yearNote})です。` +
       `全国順位だけでは見えない、この自治体ならではの偏りを、${prefWithin(ins.pref)}での立ち位置とあわせて読み解きます。`,
-    `人口規模の近い自治体同士で比べたとき、${ins.short}で際立つのは${top.spec.label}(${top.spec.format(top.value)})です。` +
+    `人口規模の近い自治体同士で比べたとき、${ins.short}で際立つのは${top.spec.label}(${top.spec.format(top.value)}、${top.yearNote})です。` +
       "ここでは、ほかのブロックで扱っていない指標から、この自治体だけの姿を読み解きます。",
-    `${ins.short}の特徴は、${top.spec.label}が${top.spec.format(top.value)}と同規模自治体の中で${top.high ? "際立つ" : "控えめな"}点に表れています。` +
+    `${ins.short}の特徴は、${top.spec.label}が${top.spec.format(top.value)}(${top.yearNote})と同規模自治体の中で${top.high ? "際立つ" : "控えめな"}点に表れています。` +
       `${ins.pref}人口に占める割合や、人口の近い自治体との差とあわせて見ていきます。`,
   ];
   const lead = leadVariants[hashOf(code) % leadVariants.length];

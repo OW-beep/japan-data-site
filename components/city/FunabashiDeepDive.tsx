@@ -216,7 +216,7 @@ export default function FunabashiDeepDive() {
         ]
       : []),
     ...(vacantRate != null
-      ? [{ label: "空き家率", value: `${vacantRate.toFixed(1)}%(全国平均${natVacant.toFixed(1)}%)` }]
+      ? [{ label: "空き家率", value: `${vacantRate.toFixed(1)}%(全国平均${natVacant.toFixed(1)}%、住宅データのある${num(housingRows.length)}自治体の合計から算出)` }]
       : []),
     ...(singleRate != null ? [{ label: "単身世帯率", value: `${singleRate.toFixed(1)}%` }] : []),
     ...(me.foreignPopulation != null && foreignRate != null

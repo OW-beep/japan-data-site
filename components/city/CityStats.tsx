@@ -178,6 +178,13 @@ export default function CityStats({ city }: Props) {
           </div>
         ))}
       </div>
+      {city.population < 5000 && city.birthRate != null && (
+        <p style={{ fontSize: 13, color: "#6b7280", lineHeight: 1.8, marginTop: 14 }}>
+          ※人口が少ない自治体では、合計特殊出生率は少数の出生の増減で大きく振れやすく、
+          順位も年ごとに動きやすい点にご注意ください。5年計の値であることも含め、
+          細かな順位の差に意味を持たせすぎない読み方が必要です。
+        </p>
+      )}
     </section>
   );
 }

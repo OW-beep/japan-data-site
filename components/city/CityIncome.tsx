@@ -78,7 +78,7 @@ export default function CityIncome({ code, name, population }: { code: string; n
             </tr>
             {kei != null && (
               <tr>
-                <th style={thL}>軽自動車(四輪乗用・自家用)の台数(人口100人あたり)</th>
+                <th style={thL}>軽自動車(四輪乗用・自家用)の台数(2025年国勢調査人口100人あたり)</th>
                 <td style={td}>{kei.toFixed(1)}台</td>
               </tr>
             )}
@@ -94,7 +94,16 @@ export default function CityIncome({ code, name, population }: { code: string; n
         </p>
       )}
 
+      {(population < 5000 || t.tp < 500) && (
+        <p style={cap}>
+          ※人口・納税義務者数が少ない自治体では、少数の納税者の所得の増減で
+          1人あたりの課税対象所得や順位が大きく振れやすいため、細かな順位の差に
+          意味を持たせすぎない読み方が必要です。
+        </p>
+      )}
+
       <p style={cap}>
+        軽自動車の台数は令和7年度課税(令和7年4月1日現在の台数)を2025年国勢調査人口で割った値です。
         課税対象所得は、年収(収入)ではなく所得で、所得控除の前の金額です。住民税は1月1日の住所で課税されるので、勤務地ではなく、
         住んでいる場所の統計です。住民全員の平均ではありません。{TAX_META.fiscalYear === 2025 && "令和7年度の課税は、令和6年中の所得にもとづきます。"}
         出典:

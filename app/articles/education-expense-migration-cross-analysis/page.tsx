@@ -50,8 +50,11 @@ export default function Page() {
       plusShare: (sel.filter((c) => c.netRate > 0).length / sel.length) * 100,
     };
   });
+  // 「多い側4分の1」に入る境目(約924千円)。多い側4分の1の中央値(約1,294千円)を
+  // 境目にすると人口5万人以上・転入超過の該当が0件になるため、本文の定義に合わせる。
+  const topQuarterThreshold = rows[Math.floor((3 * rows.length) / 4)]?.perChild ?? Infinity;
   const bothHigh = rows
-    .filter((c) => c.perChild >= bands[3].perChild && c.netRate > 0 && c.population >= 50000)
+    .filter((c) => c.perChild >= topQuarterThreshold && c.netRate > 0 && c.population >= 50000)
     .sort((a, b) => b.netRate - a.netRate)
     .slice(0, 5);
   return (
@@ -64,7 +67,7 @@ export default function Page() {
       path={PATH}
       tags={["child"]}
       publishedAt="2026-12-28"
-      dataNote="教育費は総務省「地方財政状況調査」に基づく当サイト収録値（千円）、子ども人口・転入転出は当サイト収録の国勢調査・住民基本台帳ベースの値です。全1,741自治体のうち、子ども人口が0で1人あたりを定義できない福島県双葉町を除く対象1,740自治体が対象で、時期がずれるため因果関係を示すものではありません。"
+      dataNote="教育費は総務省「地方財政状況調査」2022年度決算に基づく当サイト収録値（千円）、人口・子ども人口は2020年（令和2年）国勢調査、転入・転出は住民基本台帳ベースで2020年を基準年とする当サイト収録値です（転入超過率は2020年人口で割って算出）。全1,741自治体のうち、子ども人口が0で1人あたりを定義できない福島県双葉町を除く対象1,740自治体が対象で、教育費と人口・転入転出では時期がずれるため因果関係を示すものではありません。"
       top3={[
         { rank: 1, name: "教育費が多い側4分の1の転入超過率(中央値)", value: "-0.77%" },
         { rank: 2, name: "教育費が少ない側4分の1の転入超過率(中央値)", value: "-0.09%" },
@@ -82,6 +85,7 @@ export default function Page() {
         <h2>理由は分母です。子どもが少ない街ほど、1人あたりは大きく見えます</h2>
         <div style={{ overflowX: "auto" }}><table style={tbl}><thead><tr><th style={th}>子ども1人あたり教育費</th><th style={thR}>自治体数</th><th style={thR}>教育費中央値</th><th style={thR}>転入超過率中央値</th><th style={thR}>人口中央値</th><th style={thR}>子ども割合中央値</th></tr></thead>
         <tbody>{bands.map((b) => (<tr key={b.label}><td style={{ ...td, fontWeight: 600 }}>{b.label}</td><td style={tdR}>{b.n.toLocaleString()}</td><td style={tdR}>{Math.round(b.perChild).toLocaleString()}千円</td><td style={tdR}>{b.net.toFixed(2)}%</td><td style={tdR}>{Math.round(b.pop).toLocaleString()}人</td><td style={tdR}>{b.childShare.toFixed(1)}%</td></tr>))}</tbody></table></div>
+        <p style={{ fontSize: 13, color: "#6b7280" }}>※この記事の「中央値」は、値を小さい順に並べたときに真ん中より大きい側の値（上側中央値）です。対象数が偶数の場合は、真ん中2件の平均で出す通常の中央値とわずかに異なることがあります。基準年は、教育費が2022年度決算、人口・子ども人口が2020年（令和2年）国勢調査、転入・転出が住民基本台帳ベースで2020年を基準年とする収録値です。</p>
         <p>教育費が多い側は、人口中央値が約4,300人、子ども割合の中央値も9.3%と、小規模で子どもの少ない自治体が中心です。学校施設の維持や教職員の配置のように、子どもの人数によらずかかる費用を少ない人数で割るため、1人あたりは自動的に大きくなります。逆に、子育て世帯が集まる大きな街では分母が厚く、1人あたりは小さく見えます。</p>
         <p>つまりこの指標は「手厚さの順位」ではなく、「規模と子ども割合を映す鏡」に近いのです。苦手分野として読むなら、教育費の多さそのものではなく、子どもが減る中で施設をどう維持していくかという伸びしろの課題が見えてきます。</p>
       </div>
@@ -89,7 +93,7 @@ export default function Page() {
         <h2>例外もあります。教育費も転入も厚い大きな街</h2>
         <div style={{ overflowX: "auto" }}><table style={tbl}><thead><tr><th style={th}>自治体</th><th style={thR}>子ども1人あたり教育費</th><th style={thR}>転入超過率</th><th style={thR}>人口</th></tr></thead>
         <tbody>{bothHigh.map((c) => (<tr key={c.code}><td style={{ ...td, fontWeight: 600 }}><Link prefetch={false} href={`/city/${c.code}`} style={link}>{c.name}</Link></td><td style={tdR}>{Math.round(c.perChild).toLocaleString()}千円</td><td style={tdR}>{c.netRate.toFixed(2)}%</td><td style={tdR}>{c.population.toLocaleString()}人</td></tr>))}</tbody></table></div>
-        <p>人口5万人以上で、教育費が多く転入超過でもある自治体は、東京都中央区・文京区や大阪市のような大都市部に限られました。税収の土台が厚く、雇用と住宅供給もある場所では、教育費と転入が両立します。例外の共通点は「教育費」単独ではなく、都市としての集積そのものでした。</p>
+        <p>人口5万人以上で、子ども1人あたり教育費が「多い側4分の1」（約924千円以上）に入り、転入超過でもある自治体は3自治体で、東京都中央区（988千円）・文京区（926千円）と大阪市（967千円）でした。税収の土台が厚く、雇用と住宅供給もある大都市部では、教育費と転入が両立します。例外の共通点は「教育費」単独ではなく、都市としての集積そのものでした。</p>
       </div>
       <div style={box}>
         <h2>次の一手：引っ越し判断では、この3点に置き換えてください</h2>

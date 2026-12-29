@@ -46,7 +46,16 @@ if (rankByName) return rankByName;
 const sorted = [...getFurusatoNozeiRanking()].sort(
 (a, b) => b.amountYen - a.amountYen
 );
-rankByName = new Map(sorted.map((r, i) => [r.name, i + 1]));
+rankByName = new Map();
+sorted.forEach((r, i) => {
+  // 同点は同順位(週次ファクトチェック第6週#22)
+  rankByName!.set(
+    r.name,
+    i > 0 && r.amountYen === sorted[i - 1].amountYen
+      ? rankByName!.get(sorted[i - 1].name)!
+      : i + 1
+  );
+});
 return rankByName;
 }
 

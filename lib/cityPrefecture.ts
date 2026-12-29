@@ -69,7 +69,10 @@ function prefMetrics(rows: Row[]): Map<string, PrefMetric> {
     const median = medianOf(g.map((r) => r.value));
     const sorted = [...g].sort((a, b) => b.value - a.value);
     sorted.forEach((r, i) => {
-      out.set(r.code, { value: r.value, rank: i + 1, total: g.length, median });
+      // 同点は同順位(週次ファクトチェック第6週#22)
+      const rank =
+        i > 0 && r.value === sorted[i - 1].value ? out.get(sorted[i - 1].code)!.rank : i + 1;
+      out.set(r.code, { value: r.value, rank, total: g.length, median });
     });
   }
   return out;
@@ -105,7 +108,7 @@ function buildMunicipalities(): Map<string, PrefectureContext> {
       }))
   );
 
-  // ふるさと納税(住民1人あたり受入額)。元データは自治体名キーのため名前で引く
+  // ふるさと納税(住民1人あたり受入額。分母は2025年国勢調査人口)。元データは自治体名キーのため名前で引く
   const nameToCode = new Map(munis.map((c) => [c.name, c.code]));
   const furusato = prefMetrics(
     getFurusatoNozeiRanking()
@@ -116,7 +119,7 @@ function buildMunicipalities(): Map<string, PrefectureContext> {
       .filter((r): r is Row => r != null)
   );
 
-  // 昼夜間人口比率(昼間人口 ÷ 夜間人口 × 100)
+  // 昼夜間人口比率(昼間人口 ÷ 夜間人口 × 100)。2020年国勢調査(従業地・通学地集計)の値
   const daytime = prefMetrics(
     getCities()
       .filter(

@@ -1,14 +1,18 @@
 import Link from "next/link";
 import { getWardsOf } from "@/lib/municipalities";
+import { getPopulation2025 } from "@/lib/population2025";
 
 type Props = {
   cityFullName: string; // 例: "神奈川県 横浜市"
 };
 
 export default function CityWards({ cityFullName }: Props) {
-  const wards = getWardsOf(cityFullName).sort(
-    (a, b) => b.population - a.population
-  );
+  // 区の人口も2025年国勢調査の値を使う(population-2025.json に区単位の値があり、
+  // 合計は市の2025年人口と一致する)。2020年値のままだと市の合計と合わない(#16)。
+  const wards = getWardsOf(cityFullName)
+    .map((w) => ({ ...w, population: getPopulation2025(w.code) ?? w.population }))
+    .sort((a, b) => b.population - a.population);
+  const areaMissing = wards.filter((w) => w.area == null).length;
 
   // 区がない自治体(政令指定都市以外)では何も表示しない
   if (wards.length === 0) return null;
@@ -49,8 +53,12 @@ export default function CityWards({ cityFullName }: Props) {
           marginBottom: 20,
         }}
       >
-        ※区の人口は2020年国勢調査の値です（市の合計は2025年国勢調査の人口です）。
-        面積・人口密度はデータがない区があるため「-」表示です。
+        ※区の人口は2025年国勢調査の値です（区の合計は市の2025年人口と一致します）。
+        {areaMissing === wards.length
+          ? "区ごとの面積・人口密度は収録データがないため、全区「-」表示です。"
+          : areaMissing > 0
+            ? `面積・人口密度はデータがない区（${areaMissing}区）があるため、その区は「-」表示です。`
+            : ""}
       </p>
 
       <div
@@ -81,6 +89,11 @@ export default function CityWards({ cityFullName }: Props) {
         </div>
 
         {wards.map((ward, i) => {
+          // 同点(同人口)は同順位
+          const rank =
+            i > 0 && ward.population === wards[i - 1].population
+              ? wards.filter((w) => w.population > ward.population).length + 1
+              : i + 1;
           const wardName = ward.name
             .replace(cityFullName, "")
             .trim();
@@ -108,7 +121,7 @@ export default function CityWards({ cityFullName }: Props) {
                   fontSize: 14,
                 }}
               >
-                {i + 1}
+                {rank}
               </div>
 
               <div style={{ fontWeight: 700 }}>
