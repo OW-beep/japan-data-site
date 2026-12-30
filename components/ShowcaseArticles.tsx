@@ -44,9 +44,9 @@ export const SHOWCASE_ARTICLES = [
     point: "財政調整基金×人口・財政力。貯金の多さは豊かさではなく小ささと備えの表れ",
   },
   {
-    href: "/articles/pharmacist-access-analysis",
-    title: "薬剤師が多い街・少ない街",
-    point: "薬剤師数×高齢化率・医師数。医療資源の偏りは医師だけでは見えない",
+    href: "/articles/fiscal-birthrate-cross-analysis",
+    title: "財政に余裕がある街ほど子どもが生まれるのか",
+    point: "財政力指数×合計特殊出生率を1,660自治体で掛け合わせ。相関-0.10とほぼ無関係で、税源の立地と子育て環境は別物だった",
   },
   {
     href: "/articles/single-household-crime-analysis",
@@ -54,9 +54,9 @@ export const SHOWCASE_ARTICLES = [
     point: "単独世帯割合×昼夜間人口比率など。都市の姿を世帯構成から読み直す",
   },
   {
-    href: "/articles/recycling-rate-analysis",
-    title: "ごみのリサイクル率ランキング分析",
-    point: "リサイクル率×人口規模・高齢化率。率の高さの裏にある集計の前提まで確認する",
+    href: "/articles/vacant-house-migration-cross-analysis",
+    title: "空き家が多い街に人は戻ってくるのか",
+    point: "空き家率×転入超過を1,059自治体で掛け合わせ。順位相関-0.54で、別荘地の例外が空き家の中身の見分け方を示す",
   },
 ];
 

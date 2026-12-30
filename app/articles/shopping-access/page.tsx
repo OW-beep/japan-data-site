@@ -301,6 +301,17 @@ export default function Page() {
           複数の指標を掛け合わせて初めて、まだ表面化して
           いない地域課題の兆候が見えてくることがあります。
         </p>
+
+        <p>
+          なお、住民千人あたりの小売店数を空き家率と掛け合わせると、
+          店が多い街ほど空き家率も高いという逆向きの姿が見えました
+          （1,059自治体、順位相関+0.63）。買い物の選択肢と住宅の空きが
+          両立する理由は、
+          <Link prefetch={false} href="/articles/retail-stores-vacant-house-cross-analysis" style={link}>
+            店が多い街ほど空き家も多いのか
+          </Link>
+          で読み解いています。
+        </p>
       </div>
     </ArticleLayout>
   );

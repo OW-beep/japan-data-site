@@ -310,6 +310,10 @@ export default function Page() {
           <Link prefetch={false} href="/articles/vacant-house-analysis" style={link}>
             空き家率ランキング分析を見る
           </Link>
+          {" ｜ "}
+          <Link prefetch={false} href="/articles/recycling-fiscal-cross-analysis" style={link}>
+            財政力指数との掛け合わせを見る
+          </Link>
         </p>
       </div>
     </ArticleLayout>

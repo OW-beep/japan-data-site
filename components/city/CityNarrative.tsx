@@ -123,6 +123,56 @@ export default function CityNarrative({
         </p>
       )}
 
+      {(() => {
+        // 運営者の読み方: 指標の組み合わせが「直感とずれる」自治体では、
+        // そのずれを主役にして、次に確認すべき点を具体的に示す。
+        // 組み合わせは自治体ごとに違うため、同じ文型の繰り返しにならない。
+        const notes: string[] = [];
+        if (i.financeIndex != null && i.financeIndex >= 1 && dPop < 0) {
+          notes.push(
+            `財政力指数は${i.financeIndex.toFixed(2)}と1.0以上で財政の土台は強いのに対し、人口は5年で${signed(dPop)}人と減っています。発電所・工場・観光など税源の立地で財政が支えられている型では、財政の強さと人の動きは別々に読む必要があります。移住や事業の判断では、財政力指数よりも現役世代の実数の動きを先に見てください。`
+          );
+        } else if (i.financeIndex != null && i.financeIndex < 0.35 && dPop > 0) {
+          notes.push(
+            `財政力指数は${i.financeIndex.toFixed(2)}と財政の土台は薄い側ですが、人口は5年で${signed(dPop)}人と増えています。人の動きと財政の土台は必ずしも連動せず、交付税など国の財政調整で支えられている部分が大きい型です。暮らしの判断では、財政力指数の低さだけで候補から外さず、保育・医療・買い物の実態を確認してください。`
+          );
+        }
+        if (i.elderlyRate > i.elderlyNat + 5 && i.childRate >= i.childNat) {
+          notes.push(
+            `高齢化率は${i.elderlyRate.toFixed(1)}%と全国平均${i.elderlyNat.toFixed(1)}%を大きく上回る一方、子ども人口割合は${i.childRate.toFixed(1)}%と全国平均${i.childNat.toFixed(1)}%を下回っていません。高齢層と子育て層が同居する構成で、介護と保育の両方の需要が同時に立つ街です。どちらか一方の指標だけで「高齢の街」「子育ての街」と決めない読み方が合います。`
+          );
+        } else if (i.elderlyRate < i.elderlyNat - 3 && dPop < 0) {
+          notes.push(
+            `高齢化率は${i.elderlyRate.toFixed(1)}%と全国平均${i.elderlyNat.toFixed(1)}%より低く年齢構成は若い側なのに、人口は5年で${signed(dPop)}人と減っています。若さが人の定着に直結していない型で、仕事・進学での転出先がどこかを確認すると、この街の伸びしろが見えてきます。`
+          );
+        }
+        if (notes.length === 0 && i.popChangePct >= 2) {
+          notes.push(
+            `人口は5年で${i.popChangePct.toFixed(1)}%増え、全国でも伸びが大きい側です。増えた中身が現役世代か高齢層かで、保育・学校・介護の需要の出方は正反対になります。上の年代別表で、どの年代が増えたかを先に確認してください。`
+          );
+        } else if (notes.length === 0 && i.popChangePct <= -5) {
+          notes.push(
+            `人口は5年で${i.popChangePct.toFixed(1)}%減り、全国でも減り幅が大きい側です。順位よりも、買い物・医療・交通といった変わりにくい基盤が保たれているかと、現役世代の実数がどれだけ残っているかで読むのが運営者の勧めです。`
+          );
+        }
+        if (i.pop < 10000) {
+          notes.push(
+            `人口${n(i.pop)}人の小規模自治体では、数世帯の転入・転出で率が大きく動きます。順位や増減率は1年単位で追わず、5年の実数の動きと、買い物・医療までの距離のような変わりにくい条件で読むのが運営者の勧めです。`
+          );
+        }
+        if (notes.length === 0) return null;
+        return (
+          <div style={{ background: "#f8fafc", border: "1px solid #e5e7eb", borderRadius: 12, padding: "16px 20px", marginTop: 18 }}>
+            <h3 style={{ fontSize: 17, fontWeight: 800, marginBottom: 8 }}>
+              運営者の読み方：{i.short}で次に見る点
+            </h3>
+            {notes.map((t) => (
+              <p key={t.slice(0, 24)} style={{ lineHeight: 2, color: "#374151", margin: "6px 0" }}>{t}</p>
+            ))}
+          </div>
+        );
+      })()}
+
       {!compact && i.standouts.length > 0 && (
         <p style={{ lineHeight: 2, color: "#374151" }}>
           全国の分布で両端に寄っているのは、
